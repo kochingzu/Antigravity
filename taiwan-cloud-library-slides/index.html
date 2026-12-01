@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣雲端書庫線上推廣｜教師・家長・志工互動簡報</title>
+  <meta name="description" content="專為教師、家長與故事志工設計的 60 分鐘台灣雲端書庫互動式線上推廣簡報，內建倒數計時器、O/X 迷思破解、身分實戰分頁、書單篩選與動態 QR Code。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23215241'/%3E%3Cpath d='M7 10c4-1 7 0 9 2 2-2 5-3 9-2v13c-4-1-7 0-9 2-2-2-5-3-9-2V10z' fill='%23FAF6EE'/%3E%3Cpath d='M16 12v13' stroke='%23D97236' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/slides.css" />
+</head>
+<body>
+  <!-- Top Reading Progress Indicator -->
+  <div class="top-progress" aria-hidden="true">
+    <div id="top-progress-fill" class="top-progress-fill"></div>
+  </div>
+
+  <!-- Main 16:9 Scaled Stage -->
+  <main class="stage-viewport">
+    <div class="slide-deck" id="slide-deck" role="region" aria-label="台灣雲端書庫線上推廣互動簡報">
+
+      <!-- =================================================================
+           SLIDE 01｜封面：溫暖書香主視覺
+           ================================================================= -->
+      <section class="slide slide--cover is-active" id="slide-1" data-act="第一幕・破冰" data-title="免費借電子書，把雲端圖書館帶進教室與客廳">
+        <div class="cover-grid">
+          <div>
+            <div id="cover-kicker-display" class="cover-kicker">台灣雲端書庫｜教師・家長・志工線上分享</div>
+            <h1 class="cover-h1">免排隊、免花錢，<br />今天就把整座雲端圖書館帶回家</h1>
+            <p class="cover-lead">一場專為<strong>老師、家長與故事志工</strong>設計的 60 分鐘實作分享：<br />從認識免費電子書，到現場親手借出你的第一本好書。</p>
+
+            <div class="cover-meta-row">
+              <span id="cover-speaker-display" class="cover-meta-chip">講師：推廣講師</span>
+              <span id="cover-date-display" class="cover-meta-chip">2026 / 線上閱讀推廣場</span>
+              <button type="button" id="cover-edit-settings" class="cover-edit-link">編輯場次資訊與 QR Code</button>
+            </div>
+
+            <div class="bookmark-stats">
+              <div class="bookmark-card">
+                <div class="bookmark-val">0 元</div>
+                <div class="bookmark-label">文化部與縣市支持・免費借閱</div>
+              </div>
+              <div class="bookmark-card">
+                <div class="bookmark-val">10 本</div>
+                <div class="bookmark-label">每張證每月可借（免費區不限）</div>
+              </div>
+              <div class="bookmark-card">
+                <div class="bookmark-val">14 天</div>
+                <div class="bookmark-label">到期自動歸還・免怕逾期罰款</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cover-art-frame">
+            <img src="assets/hero-reading-tree.jpg" alt="溫暖書香大樹與雲端書庫插畫：老師、家長、故事志工與孩子在樹下一起閱讀" />
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>小提示：按鍵盤 ← / → 翻頁・按 N 開啟講師備忘錄・按 S 自訂場次設定</span>
+          <span>01 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 02｜破冰互動：今天現場有哪些閱讀夥伴？
+           ================================================================= -->
+      <section class="slide" id="slide-2" data-act="第一幕・破冰" data-title="破冰暖身：今天現場有哪些閱讀夥伴？">
+        <header class="slide-header">
+          <span class="chapter-tag">第一幕｜破冰與共鳴・請在聊天室報數</span>
+          <span class="chapter-time">02–05 分鐘</span>
+        </header>
+        <h2 class="slide-title">你在哪個位置陪伴孩子閱讀？聊天室打代碼！</h2>
+        <p class="slide-subtitle">請輸入 <strong>1 老師 / 2 家長 / 3 故事志工</strong>（斜槓身分歡迎打 1+2），也點點看右邊哪張閱讀困擾最中你的心！</p>
+
+        <div class="slide-body">
+          <div class="icebreaker-grid">
+            <!-- Left: Live Audience Counter -->
+            <div style="display:flex;flex-direction:column;">
+              <div class="role-counter-list">
+                <div class="role-counter-item">
+                  <div class="role-code">1</div>
+                  <div>
+                    <div class="role-counter-title">學校老師</div>
+                    <div class="role-counter-desc">班級晨讀共讀・跨科備課延伸</div>
+                  </div>
+                  <div class="counter-controls">
+                    <button type="button" class="counter-btn" data-counter-role="teacher" data-counter-delta="-1" aria-label="減少老師人數">−</button>
+                    <span id="count-teacher" class="counter-num">0</span>
+                    <button type="button" class="counter-btn" data-counter-role="teacher" data-counter-delta="1" aria-label="增加老師人數">+</button>
+                  </div>
+                </div>
+
+                <div class="role-counter-item">
+                  <div class="role-code">2</div>
+                  <div>
+                    <div class="role-counter-title">家長夥伴</div>
+                    <div class="role-counter-desc">睡前親子共讀・寒暑假閱讀書單</div>
+                  </div>
+                  <div class="counter-controls">
+                    <button type="button" class="counter-btn" data-counter-role="parent" data-counter-delta="-1" aria-label="減少家長人數">−</button>
+                    <span id="count-parent" class="counter-num">0</span>
+                    <button type="button" class="counter-btn" data-counter-role="parent" data-counter-delta="1" aria-label="增加家長人數">+</button>
+                  </div>
+                </div>
+
+                <div class="role-counter-item">
+                  <div class="role-code">3</div>
+                  <div>
+                    <div class="role-counter-title">故事志工／媽媽</div>
+                    <div class="role-counter-desc">找適齡繪本備課・進班投影說故事</div>
+                  </div>
+                  <div class="counter-controls">
+                    <button type="button" class="counter-btn" data-counter-role="volunteer" data-counter-delta="-1" aria-label="減少志工人數">−</button>
+                    <span id="count-volunteer" class="counter-num">0</span>
+                    <button type="button" class="counter-btn" data-counter-role="volunteer" data-counter-delta="1" aria-label="增加志工人數">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ratio-bar-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;color:var(--ink-secondary);">
+                  <span id="audience-total">已報數 0 位夥伴</span>
+                  <button type="button" id="btn-reset-counts" class="btn btn-soft btn-sm">歸零重計</button>
+                </div>
+                <div class="ratio-track" aria-hidden="true">
+                  <div id="ratio-teacher" class="ratio-seg ratio-seg--teacher" style="width:33.3%"></div>
+                  <div id="ratio-parent" class="ratio-seg ratio-seg--parent" style="width:33.3%"></div>
+                  <div id="ratio-volunteer" class="ratio-seg ratio-seg--volunteer" style="width:33.4%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Clickable Pain-Point Cards -->
+            <div class="pain-grid">
+              <button type="button" class="pain-card">
+                <div>
+                  <div class="pain-badge">常見困擾 #1｜熱門好書搶不到</div>
+                  <div class="pain-q">「全班想一起讀同一本書，圖書館預約排到第 40 位…」</div>
+                  <div class="pain-answer">✓ 雲端書庫<strong>不限同時借閱人數</strong>，全班 30 人同一秒都能借到！</div>
+                </div>
+                <div class="pain-hint">點擊揭露今日解方 →</div>
+              </button>
+
+              <button type="button" class="pain-card">
+                <div>
+                  <div class="pain-badge">常見困擾 #2｜扛書進班好沈重</div>
+                  <div class="pain-q">「每次進班說故事要抱一箱繪本，坐後排的小朋友又看不清楚圖…」</div>
+                  <div class="pain-answer">✓ 一台平板就能裝滿繪本庫，接上單槍用<strong>雙頁跨頁模式</strong>大畫面投影！</div>
+                </div>
+                <div class="pain-hint">點擊揭露今日解方 →</div>
+              </button>
+
+              <button type="button" class="pain-card">
+                <div>
+                  <div class="pain-badge">常見困擾 #3｜忙碌忘記還書</div>
+                  <div class="pain-q">「工作帶娃兩頭燒，借實體書常常過期忘記還、被罰錢或停權…」</div>
+                  <div class="pain-answer">✓ 借期 14 天一到<strong>系統自動歸還</strong>，零逾期、零罰款、不佔手機空間！</div>
+                </div>
+                <div class="pain-hint">點擊揭露今日解方 →</div>
+              </button>
+
+              <button type="button" class="pain-card">
+                <div>
+                  <div class="pain-badge">常見困擾 #4｜不知道挑哪本</div>
+                  <div class="pain-q">「書海茫茫，想找適合孩子年段、又怕借了踩雷不合胃口…」</div>
+                  <div class="pain-answer">✓ 借前可<strong>免費試閱 1/10</strong>，今天還會帶走各年段與認證書單寶庫！</div>
+                </div>
+                <div class="pain-hint">點擊揭露今日解方 →</div>
+              </button>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>台灣雲端書庫線上推廣</span>
+          <span>02 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 03｜今天的 60 分鐘閱讀旅程與約定
+           ================================================================= -->
+      <section class="slide" id="slide-3" data-act="第一幕・破冰" data-title="今天的 60 分鐘閱讀旅程與約定">
+        <header class="slide-header">
+          <span class="chapter-tag">第一幕｜今天的約定</span>
+          <span class="chapter-time">05–07 分鐘</span>
+        </header>
+        <h2 class="slide-title">60 分鐘帶你從「聽說過」變成「馬上會用」</h2>
+
+        <div class="slide-body">
+          <div class="promise-banner">
+            <div>
+              <div style="font-size:13px;opacity:0.86;margin-bottom:3px;">今天唯一的共同目標</div>
+              <strong>結束前，每個人都在聊天室曬出自己的「雲端書櫃截圖」！</strong>
+            </div>
+            <span class="promise-tag">兩段橘色區塊・一起動手做</span>
+          </div>
+
+          <div class="journey-track" role="tablist" aria-label="60 分鐘議程節點">
+            <button type="button" class="journey-node" role="tab">
+              <span class="journey-min">00–07 分</span>
+              <span class="journey-name">破冰共鳴</span>
+              <span class="journey-pill">身分報數</span>
+            </button>
+            <button type="button" class="journey-node" role="tab">
+              <span class="journey-min">07–16 分</span>
+              <span class="journey-name">認識平台</span>
+              <span class="journey-pill">O/X 翻牌</span>
+            </button>
+            <button type="button" class="journey-node is-handson is-selected" role="tab">
+              <span class="journey-min">16–28 分</span>
+              <span class="journey-name">登入診所</span>
+              <span class="journey-pill">動手做 ①</span>
+            </button>
+            <button type="button" class="journey-node is-handson" role="tab">
+              <span class="journey-min">28–42 分</span>
+              <span class="journey-name">借第一本書</span>
+              <span class="journey-pill">動手做 ②</span>
+            </button>
+            <button type="button" class="journey-node" role="tab">
+              <span class="journey-min">42–54 分</span>
+              <span class="journey-name">用在生活裡</span>
+              <span class="journey-pill">分眾密技</span>
+            </button>
+            <button type="button" class="journey-node" role="tab">
+              <span class="journey-min">54–60 分</span>
+              <span class="journey-name">分享收尾</span>
+              <span class="journey-pill">Q&A 約定</span>
+            </button>
+          </div>
+
+          <div class="journey-detail-box">
+            <div>
+              <h3 id="journey-detail-title" class="journey-detail-title">16–28 分鐘｜動手做一：登入診所（關鍵實作）</h3>
+              <p id="journey-detail-desc" class="journey-detail-desc">30 秒找出最適合你的登入路徑，現場開啟 5 分鐘計時一起登入；忘記密碼或過期可立即由助教協助。</p>
+            </div>
+            <div class="journey-prep-box">
+              <div style="font-size:12.5px;font-weight:700;color:var(--amber-600);margin-bottom:4px;">這段需要準備什麼？</div>
+              <div id="journey-prep-text">請先準備好：任一縣市圖書館借閱證（或身分證字號與密碼），臺北市親師生可備妥學校帳號。</div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>點擊上方任一時間卡片，即可預覽該階段重點</span>
+          <span>03 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 04｜認識平台：9 元閱讀善循環模擬器
+           ================================================================= -->
+      <section class="slide" id="slide-4" data-act="第二幕・認識平台" data-title="每借一本書，都在幫台灣好書按讚！">
+        <header class="slide-header">
+          <span class="chapter-tag">第二幕｜認識平台・準公共借閱權精神</span>
+          <span class="chapter-time">07–10 分鐘</span>
+        </header>
+        <h2 class="slide-title">免費借書，出版社不會虧錢嗎？來看「9 元善循環」</h2>
+
+        <div class="slide-body">
+          <div class="eco-controls">
+            <div style="font-size:16px;color:var(--ink-secondary);">切換不同推廣場景，看看我們每一次借書為創作者帶來多少支持：</div>
+            <div class="eco-toggle-group" role="group" aria-label="模擬借閱情境">
+              <button type="button" class="eco-toggle-btn is-active" data-eco-mode="single">我借 1 本書</button>
+              <button type="button" class="eco-toggle-btn" data-eco-mode="family10">親子月借 10 本</button>
+              <button type="button" class="eco-toggle-btn" data-eco-mode="class30">全班 30 人共讀</button>
+            </div>
+          </div>
+
+          <div class="eco-flow">
+            <article class="eco-card">
+              <span class="eco-step-num">STEP 01</span>
+              <div class="eco-card-title">讀者與孩子</div>
+              <div id="eco-reader-val" class="eco-card-val">0 元</div>
+              <div class="eco-card-desc">用圖書館借閱證<strong id="eco-books-label">借閱 1 本書</strong>，完全免費、免排隊立即讀。</div>
+            </article>
+
+            <div class="eco-arrow" aria-hidden="true">→</div>
+
+            <article class="eco-card">
+              <span class="eco-step-num">STEP 02</span>
+              <div class="eco-card-title">文化部與縣市館</div>
+              <div id="eco-gov-val" class="eco-card-val">12 元</div>
+              <div class="eco-card-desc">涵蓋國臺圖＋全台 21 縣市公共圖書館，由公部門按次共同買單。</div>
+            </article>
+
+            <div class="eco-arrow" aria-hidden="true">→</div>
+
+            <article class="eco-card eco-card--highlight">
+              <span class="eco-step-num">STEP 03</span>
+              <div class="eco-card-title">台灣雲端書庫</div>
+              <div class="eco-card-val">3 元 / 次</div>
+              <div class="eco-card-desc">遠流 2013 年首創「準公共借閱權」平台，提供合法授權書與雜誌。</div>
+            </article>
+
+            <div class="eco-arrow" aria-hidden="true">→</div>
+
+            <article class="eco-card eco-card--reward">
+              <span class="eco-step-num">STEP 04・最重要</span>
+              <div class="eco-card-title">作者與出版社</div>
+              <div id="eco-creator-val" class="eco-card-val">+ 9 元</div>
+              <div class="eco-card-desc">每次借閱實質回饋 <strong>9 元權利金（75%）</strong>，鼓勵創作者持續寫出好書！</div>
+            </article>
+          </div>
+
+          <div class="eco-summary-strip">
+            <div id="eco-summary-text">你免費借 1 本書，政府就替你支持台灣作者與出版社 9 元權利金（＋3 元平台維護費）——越多人借，好書越能持續誕生！</div>
+            <span style="white-space:nowrap;font-weight:700;color:var(--forest-700);">越借越挺台灣創作</span>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>資料來源：台灣雲端書庫官方計次借閱服務說明</span>
+          <span>04 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 05｜三大超能力對照（過去煩惱 vs 雲端解方）
+           ================================================================= -->
+      <section class="slide" id="slide-5" data-act="第二幕・認識平台" data-title="為什麼特別適合老師、家長與志工？三大超能力">
+        <header class="slide-header">
+          <span class="chapter-tag">第二幕｜記住三個超能力</span>
+          <span class="chapter-time">10–12.5 分鐘</span>
+        </header>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;">
+          <div>
+            <h2 class="slide-title" style="margin-bottom:4px;">為什麼老師、家長與志工用過就回不去？</h2>
+            <p class="slide-subtitle" style="margin-bottom:0;">點擊每張卡片，從「過去的閱讀煩惱」翻出「雲端書庫超能力」！</p>
+          </div>
+          <button type="button" id="btn-toggle-compare-all" class="btn btn-warm btn-sm">一鍵全部揭曉超能力</button>
+        </div>
+
+        <div class="slide-body">
+          <div class="compare-grid">
+            <button type="button" class="compare-card"
+              data-before-title="熱門好書總要排隊等幾個月"
+              data-before-copy="實體書或一般館藏電子書只有 1–3 本複本，想帶班級共讀或借熱門繪本，排隊預約等到學期都結束了。"
+              data-after-title="免預約、免排隊、零人數上限"
+              data-after-copy="同一本書不限同時借閱人數！全班 30 位學生、整個志工團同一時間借同一本書共讀都沒問題，到期系統還會自動歸還。">
+              <span class="compare-mode-tag">過去的閱讀煩惱</span>
+              <h3 class="compare-title">熱門好書總要排隊等幾個月</h3>
+              <p class="compare-copy">實體書或一般館藏電子書只有 1–3 本複本，想帶班級共讀或借熱門繪本，排隊預約等到學期都結束了。</p>
+              <div class="compare-highlight">
+                <span class="compare-highlight-text">點擊看雲端書庫解方 →</span>
+                <span>01</span>
+              </div>
+            </button>
+
+            <button type="button" class="compare-card"
+              data-before-title="扛書箱出門重、沒網路就卡住"
+              data-before-copy="志工進班抱一箱繪本手痠腰疼、出門旅行只能帶一兩本書；教室偶爾 Wi-Fi 不穩，線上教材開到一半轉圈圈。"
+              data-after-title="跨載具閱讀＋App 離線帶著走"
+              data-after-copy="電腦瀏覽器大螢幕投影、平板單雙頁翻繪本、手機隨時讀；App 預先下載書檔就能「離線閱讀」，無網路教室或搭車都順暢！">
+              <span class="compare-mode-tag">過去的閱讀煩惱</span>
+              <h3 class="compare-title">扛書箱出門重、沒網路就卡住</h3>
+              <p class="compare-copy">志工進班抱一箱繪本手痠腰疼、出門旅行只能帶一兩本書；教室偶爾 Wi-Fi 不穩，線上教材開到一半轉圈圈。</p>
+              <div class="compare-highlight">
+                <span class="compare-highlight-text">點擊看雲端書庫解方 →</span>
+                <span>02</span>
+              </div>
+            </button>
+
+            <button type="button" class="compare-card"
+              data-before-title="怕借錯浪費點數、額度不夠用"
+              data-before-copy="只看書封就借書，打開發現文字太深不適合孩子；或者書蟲家庭一個月 10 本很快就看完了。"
+              data-after-title="先試閱 1/10＋全台跨館通用"
+              data-after-copy="每本書都能先「免費試閱約 1/10」滿意再扣點！更棒的是涵蓋國臺圖＋21 縣市，註冊會員可綁多張借閱證疊加點數。">
+              <span class="compare-mode-tag">過去的閱讀煩惱</span>
+              <h3 class="compare-title">怕借錯浪費點數、額度不夠用</h3>
+              <p class="compare-copy">只看書封就借書，打開發現文字太深不適合孩子；或者書蟲家庭一個月 10 本很快就看完了。</p>
+              <div class="compare-highlight">
+                <span class="compare-highlight-text">點擊看雲端書庫解方 →</span>
+                <span>03</span>
+              </div>
+            </button>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>台灣雲端書庫支援 Chrome / Safari / Edge 網頁版與 iOS / Android App</span>
+          <span>05 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 06｜互動挑戰：借閱規則 O/X 迷思破解翻牌戰
+           ================================================================= -->
+      <section class="slide slide--warm" id="slide-6" data-act="第二幕・認識平台" data-title="互動挑戰：借閱規則「迷思破解」O / X 翻牌戰">
+        <header class="slide-header">
+          <span class="chapter-tag chapter-tag--warm">第二幕｜互動搶答・聊天室刷 O 或 X</span>
+          <span class="chapter-time">12.5–16 分鐘</span>
+        </header>
+        <div class="quiz-toolbar">
+          <h2 class="slide-title" style="margin:0;">4 題快問快答，一次記牢所有借閱規則！</h2>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span id="quiz-progress-text" style="font-size:14px;font-weight:700;color:var(--forest-700);">已揭曉 0 / 4 題</span>
+            <button type="button" id="btn-quiz-reveal-all" class="btn btn-soft btn-sm">全部揭曉答案</button>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <div class="quiz-grid">
+            <article class="quiz-card">
+              <div>
+                <div class="quiz-q-header">
+                  <span class="quiz-num">Q1｜還書與逾期</span>
+                  <button type="button" class="btn btn-soft btn-sm quiz-reset-one" style="padding:2px 8px;font-size:12px;">重蓋</button>
+                </div>
+                <p class="quiz-q-text">借閱 14 天到期忘記按「歸還」，會被罰款或停權嗎？</p>
+              </div>
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-soft btn-sm quiz-choice-btn">選 O（會罰）</button>
+                <button type="button" class="btn btn-soft btn-sm quiz-choice-btn">選 X（不會）</button>
+              </div>
+              <div class="quiz-answer-box">
+                <span class="quiz-verdict quiz-verdict--x">正解：X</span>
+                14 天到期系統會<strong>自動歸還並移除書檔</strong>，零逾期罰則！部分縣市閱讀滿 24 小時後也可手動提前歸還。
+              </div>
+            </article>
+
+            <article class="quiz-card">
+              <div>
+                <div class="quiz-q-header">
+                  <span class="quiz-num">Q2｜每月額度上限</span>
+                  <button type="button" class="btn btn-soft btn-sm quiz-reset-one" style="padding:2px 8px;font-size:12px;">重蓋</button>
+                </div>
+                <p class="quiz-q-text">每張證每月 10 本額度用完後，這個月就完全沒書看了嗎？</p>
+              </div>
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-soft btn-sm quiz-choice-btn">選 O（沒書看）</button>
+                <button type="button" class="btn btn-soft btn-sm quiz-choice-btn">選 X（還有辦法）</button>
+              </div>
+              <div class="quiz-answer-box">
+                <span class="quiz-verdict quiz-verdict--x">正解：X</span>
+                <strong>「免費專區」書籍完全不扣點數！</strong>而且註冊會員可綁定多張不同縣市或國臺圖借閱證，點數直接疊加！
+              </div>
+            </article>
+
+            <article class="quiz-card">
+              <div>
+                <div class="quiz-q-header">
+                  <span class="quiz-num">Q3｜重複借閱規定</span>
+                  <button type="button" class="btn btn-soft btn-sm quiz-reset-one" style="padding:2px 8px;font-size:12px;">重蓋</button>
+                </div>
+                <p class="quiz-q-text">同一本愛書今年可以無限次重複一直續借嗎？</p>
+              </div>
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-soft btn-sm quiz-choice-btn">選 O（無限次）</button>
+                <button type="button" class="btn btn-soft btn-sm quiz-choice-btn">選 X（有上限）</button>
+              </div>
+              <div class="quiz-answer-box">
+                <span class="quiz-verdict quiz-verdict--x">正解：X</span>
+                <strong>同一本書每年最多可借閱 4 次</strong>（每次 14 天，合計近兩個月），鼓勵大家探索更多不同好書。
+              </div>
+            </article>
+
+            <article class="quiz-card is-warning">
+              <div>
+                <div class="quiz-q-header">
+                  <span class="quiz-num" style="color:var(--rose-600);">Q4｜唯一必記地雷！</span>
+                  <button type="button" class="btn btn-soft btn-sm quiz-reset-one" style="padding:2px 8px;font-size:12px;">重蓋</button>
+                </div>
+                <p class="quiz-q-text">借了 5 本書但「都沒點開來看」就歸還，真的會被停權嗎？</p>
+              </div>
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-soft btn-sm quiz-choice-btn">選 O（會停權！）</button>
+                <button type="button" class="btn btn-soft btn-sm quiz-choice-btn">選 X（不會）</button>
+              </div>
+              <div class="quiz-answer-box">
+                <span class="quiz-verdict quiz-verdict--o">正解：O（超重要）</span>
+                為避免公費點數浪費，<strong>未開啟就歸還累計 5 本，將暫停計次借閱 1 個月</strong>！口訣：<strong>先試閱、借了立刻點開！</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="quiz-footnote">
+            跨縣市備註：參與文化部擴大計次借閱專案之縣市（除國臺圖、彰化等依該館公告為主）多為每月 10 本、隔月 1 日重置，各館細則請以站台「借閱說明」為準。
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>台灣雲端書庫線上推廣</span>
+          <span>06 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 07｜動手做一：30 秒登入決策樹
+           ================================================================= -->
+      <section class="slide slide--warm" id="slide-7" data-act="第三幕・登入診所" data-title="30 秒找到最適合你的登入方式">
+        <header class="slide-header">
+          <span class="chapter-tag chapter-tag--warm">第三幕｜動手做 ①・登入前導</span>
+          <span class="chapter-time">16–19 分鐘</span>
+        </header>
+        <h2 class="slide-title">三種登入方式，點選最像你的情境！</h2>
+        <p class="slide-subtitle">點擊左側最符合你現況的卡片，右側立刻顯示專屬 3 步驟與防踩雷提醒。</p>
+
+        <div class="slide-body">
+          <div class="decision-grid">
+            <div class="decision-options" role="tablist" aria-label="登入情境選擇">
+              <button type="button" class="decision-btn is-active" data-login-path="card" role="tab">
+                <span class="decision-btn-tag">情境 A｜新手最快 30 秒上手</span>
+                <span class="decision-btn-title">我有一張本地圖書館借閱證，想最快開始</span>
+                <span class="decision-btn-sub">直接以「圖書館借閱證」登入，不用先註冊會員</span>
+              </button>
+
+              <button type="button" class="decision-btn" data-login-path="member" role="tab">
+                <span class="decision-btn-tag">情境 B｜點數翻倍行家推薦</span>
+                <span class="decision-btn-title">我有 2 張以上縣市證，或想領會員活動好康</span>
+                <span class="decision-btn-sub">Google / Apple / FB / Email 註冊會員 → 再「綁定借閱證」</span>
+              </button>
+
+              <button type="button" class="decision-btn" data-login-path="taipei" role="tab">
+                <span class="decision-btn-tag">情境 C｜臺北市老師・家長・學生專屬</span>
+                <span class="decision-btn-title">我是臺北市親師生，有校園單一身分帳號</span>
+                <span class="decision-btn-sub">透過臺北市立圖書館電子資源查詢系統登入，免另辦借閱證</span>
+              </button>
+            </div>
+
+            <aside class="decision-result" aria-live="polite">
+              <div>
+                <span id="login-res-badge" class="decision-result-badge">最推薦新手・30 秒最快開始</span>
+                <h3 id="login-res-title" class="decision-result-title">方式 A：直接用「圖書館借閱證」登入</h3>
+                <ol id="login-res-steps" class="step-ol">
+                  <li>打開「台灣雲端書庫」網頁或 App，點選「登入」。</li>
+                  <li>選擇「圖書館借閱證登入」→ 找到你的「台灣雲端書庫@縣市」。</li>
+                  <li>輸入帳號（身分證字號或借閱證號）與圖書館密碼即可直接借書！</li>
+                </ol>
+              </div>
+              <div id="login-res-tip" class="decision-tip-box">
+                提醒：直接以單張借閱證登入最快，但若想一次整合多個縣市點數，之後隨時可以改用方式 B 註冊會員並新增綁定。
+              </div>
+            </aside>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>官方網址：www.ebookservice.tw ｜ App 搜尋「台灣雲端書庫」</span>
+          <span>07 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 08｜動手做一：登入診所開張！（內建 5 分鐘計時器＋急診處方）
+           ================================================================= -->
+      <section class="slide slide--warm" id="slide-8" data-act="第三幕・登入診所" data-title="實作時間：登入診所開張！">
+        <header class="slide-header">
+          <span class="chapter-tag chapter-tag--warm">第三幕｜動手做 ①・現場實作</span>
+          <span class="chapter-time">19–28 分鐘</span>
+        </header>
+        <h2 class="slide-title">現在一起登入！成功請在聊天室打「+1」</h2>
+
+        <div class="slide-body">
+          <div class="clinic-grid">
+            <!-- Left: Built-in 5-Min Countdown Timer + Chatroom Codes -->
+            <div class="timer-card" data-timer-root data-default-sec="300">
+              <div class="timer-label">登入實作倒數計時</div>
+              <div class="timer-display">05:00</div>
+              <div class="timer-btns">
+                <button type="button" class="btn btn-warm btn-sm" data-timer-start>開始倒數</button>
+                <button type="button" class="btn btn-soft btn-sm" data-timer-add>+1 分鐘</button>
+                <button type="button" class="btn btn-soft btn-sm" data-timer-reset>重設</button>
+                <button type="button" class="btn btn-soft btn-sm" data-timer-sound>提示音：開</button>
+              </div>
+
+              <div class="chat-codes">
+                <div class="chat-codes-title">聊天室回報代碼（助教秒懂立刻幫你）</div>
+                <div><span class="code-pill code-pill--ok">+1</span> 已順利登入，看到首頁書單！</div>
+                <div><span class="code-pill">A</span> 忘記圖書館密碼</div>
+                <div><span class="code-pill">B</span> 顯示借閱證過期／未驗證</div>
+                <div><span class="code-pill">C</span> 還沒有任何圖書館借閱證</div>
+                <div><span class="code-pill">D</span> 一直跳出「尚未綁定」視窗</div>
+              </div>
+            </div>
+
+            <!-- Right: Clickable Troubleshooting Prescriptions -->
+            <div>
+              <div style="font-size:15px;font-weight:700;color:var(--forest-900);margin-bottom:10px;">卡關急診處方箋（點擊展開處理方式，如需一對一可移至分組討論室）</div>
+              <div class="rx-list">
+                <div class="rx-item is-open">
+                  <button type="button" class="rx-trigger">
+                    <span style="display:flex;align-items:center;"><span class="rx-code-badge">A</span>忘記圖書館借閱證密碼</span>
+                    <span class="rx-chevron">▾</span>
+                  </button>
+                  <div class="rx-panel">
+                    先試各縣市常見預設密碼（多為<strong>西元生日 8 碼、民國生日 6 碼或身分證後 4–6 碼</strong>）；若改過忘記，有登記 Email 可至該縣市圖書館官網線上重設，或致電圖書館協助重置。
+                  </div>
+                </div>
+
+                <div class="rx-item">
+                  <button type="button" class="rx-trigger">
+                    <span style="display:flex;align-items:center;"><span class="rx-code-badge">B</span>很久沒用、跳出借閱證過期或停權</span>
+                    <span class="rx-chevron">▾</span>
+                  </button>
+                  <div class="rx-panel">
+                    舊借閱證不用重新申辦！可至該縣市圖書館「個人書房」線上申請展期驗證，或洽鄰近分館核對資料展延。若因實體書逾期停權，歸還或期滿後即可恢復。
+                  </div>
+                </div>
+
+                <div class="rx-item">
+                  <button type="button" class="rx-trigger">
+                    <span style="display:flex;align-items:center;"><span class="rx-code-badge">C</span>目前完全沒有任何縣市借閱證</span>
+                    <span class="rx-chevron">▾</span>
+                  </button>
+                  <div class="rx-panel">
+                    全台灣人皆可線上免費申請<strong>「國立臺灣圖書館（國臺圖）」</strong>或居住地縣市網路辦證（審核約 1–3 個工作日）。今天先看講師示範並收藏想看的書單，過幾天一核可就能立刻借！
+                  </div>
+                </div>
+
+                <div class="rx-item">
+                  <button type="button" class="rx-trigger">
+                    <span style="display:flex;align-items:center;"><span class="rx-code-badge">D</span>用 Google/FB 登入後，一直跳出「尚未綁定」</span>
+                    <span class="rx-chevron">▾</span>
+                  </button>
+                  <div class="rx-panel">
+                    這代表網頁左上角目前停留在你<strong>尚未綁定</strong>的縣市館別！請到「會員專區 → 新增綁定」綁定借閱證，或在單書頁面<strong>點左上角「選擇圖書館」</strong>切回已綁定的縣市即可借書。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>助教支援提示：若需排查個人帳號，歡迎進入「登入診所分組討論室」一對一協助</span>
+          <span>08 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 09｜動手做二：四步驟借書互動操作導覽
+           ================================================================= -->
+      <section class="slide slide--warm" id="slide-9" data-act="第四幕・借第一本書" data-title="四步驟借書互動操作導覽">
+        <header class="slide-header">
+          <span class="chapter-tag chapter-tag--warm">第四幕｜動手做 ②・操作導覽</span>
+          <span class="chapter-time">28–32 分鐘</span>
+        </header>
+        <h2 class="slide-title">四個步驟，零失誤借到你的第一本書</h2>
+        <p class="slide-subtitle">依序點擊左側步驟 1 到 4，觀察右側介面高亮處與新手防呆提醒！</p>
+
+        <div class="slide-body">
+          <div class="walkthrough-grid">
+            <div class="step-nav-list">
+              <button type="button" class="step-nav-btn is-active" data-walk-step="0">
+                <span class="step-circle">1</span>
+                <div>
+                  <div class="step-nav-title">選擇圖書館（確認點數）</div>
+                  <div class="step-nav-desc">點擊左上角切換到你已綁定、且本月還有剩餘點數的縣市站台。</div>
+                </div>
+              </button>
+
+              <button type="button" class="step-nav-btn" data-walk-step="1">
+                <span class="step-circle">2</span>
+                <div>
+                  <div class="step-nav-title">搜尋或逛分類找書</div>
+                  <div class="step-nav-desc">點放大鏡輸入書名／作者／出版社，或進「兒童、繪本、有聲書、免費專區」挖寶。</div>
+                </div>
+              </button>
+
+              <button type="button" class="step-nav-btn" data-walk-step="2">
+                <span class="step-circle">3</span>
+                <div>
+                  <div class="step-nav-title">先「免費試閱」，喜歡再按「借閱」</div>
+                  <div class="step-nav-desc">看過約 1/10 試閱頁確認適齡再點借閱；第一次借書需再輸入一次借閱證密碼確認。</div>
+                </div>
+              </button>
+
+              <button type="button" class="step-nav-btn" data-walk-step="3">
+                <span class="step-circle">4</span>
+                <div>
+                  <div class="step-nav-title">進「我的書櫃」立刻打開翻一頁！</div>
+                  <div class="step-nav-desc">App 版點書封下載書檔即可離線讀；iOS 若沒看到新書，<strong>向下滑動重新整理</strong>！</div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Interactive UI Mockup -->
+            <div class="mockup-device" aria-label="台灣雲端書庫操作介面示意圖">
+              <div class="mockup-topbar">
+                <span>台灣雲端書庫</span>
+                <span id="mock-lib" class="mockup-lib-select mockup-highlight">▾ 台灣雲端書庫@我的縣市（剩 10 點）</span>
+              </div>
+
+              <div id="mock-search" class="mockup-search-bar">🔍 搜尋書名、作者、出版社…（例：繪本、共讀）</div>
+
+              <div class="mockup-book-row">
+                <div class="mockup-book-cover">
+                  <span>精選繪本</span>
+                  <span style="font-size:12px;opacity:0.85;">免排隊・可試閱</span>
+                </div>
+                <div style="display:flex;flex-direction:column;justify-content:center;">
+                  <div style="font-family:var(--font-serif);font-size:18px;font-weight:700;">《雲端上的故事森林》</div>
+                  <div style="font-size:13px;color:var(--ink-secondary);margin-top:4px;">適讀對象：親子共讀・教室說故事・借期 14 天</div>
+                  <div id="mock-borrow" class="mockup-book-actions">
+                    <span class="mockup-pill-btn">免費試閱 1/10</span>
+                    <span class="mockup-pill-btn" style="background:var(--forest-700);color:#fff;border-color:var(--forest-700);">我要借閱（扣 1 點）</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="mock-shelf" class="mockup-shelf-bar">
+                <span>📚 我的書櫃（1 本已借閱）</span>
+                <span style="font-size:12.5px;color:var(--forest-700);">點書封立刻開啟閱讀 →</span>
+              </div>
+
+              <div id="mockup-step-tip" class="mockup-tip">
+                步驟 1 小提醒：點左上角「選擇圖書館」，確認切換到你已綁定且還有本月點數的縣市站台！
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>防呆口訣：先試閱不踩雷・借完立刻點開翻一頁</span>
+          <span>09 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 10｜動手做二：5 分鐘主題尋寶借書挑戰
+           ================================================================= -->
+      <section class="slide slide--warm" id="slide-10" data-act="第四幕・借第一本書" data-title="實作挑戰：5 分鐘「主題尋寶」借出第一本書">
+        <header class="slide-header">
+          <span class="chapter-tag chapter-tag--warm">第四幕｜動手做 ②・主題尋寶任務</span>
+          <span class="chapter-time">32–42 分鐘</span>
+        </header>
+        <h2 class="slide-title">5 分鐘尋寶挑戰：借出你的第一本書並曬書櫃！</h2>
+
+        <div class="slide-body">
+          <div class="clinic-grid">
+            <!-- Left: Built-in 5-Min Timer -->
+            <div class="timer-card" data-timer-root data-default-sec="300">
+              <div class="timer-label">尋寶借書倒數計時</div>
+              <div class="timer-display">05:00</div>
+              <div class="timer-btns">
+                <button type="button" class="btn btn-warm btn-sm" data-timer-start>開始倒數</button>
+                <button type="button" class="btn btn-soft btn-sm" data-timer-add>+1 分鐘</button>
+                <button type="button" class="btn btn-soft btn-sm" data-timer-reset>重設</button>
+                <button type="button" class="btn btn-soft btn-sm" data-timer-sound>提示音：開</button>
+              </div>
+              <div class="chat-codes">
+                <div class="chat-codes-title">完成任務曬成果（二選一）</div>
+                <div>1. 把<strong>「我的書櫃」截圖</strong>貼到聊天室（記得遮住姓名／帳號個資）</div>
+                <div>2. 或在聊天室留言：「<strong>我借到了《書名》！</strong>」</div>
+              </div>
+            </div>
+
+            <!-- Right: Role-Based Treasure Hunt Prompt Switcher -->
+            <div style="display:flex;flex-direction:column;">
+              <div style="font-size:14.5px;font-weight:700;color:var(--forest-900);margin-bottom:8px;">不知道要搜什麼書？點選你的身分抽一份尋寶靈感：</div>
+              <div class="hunt-role-tabs" role="tablist">
+                <button type="button" class="hunt-tab is-active" data-hunt-role="teacher" role="tab">👩‍🏫 教師任務</button>
+                <button type="button" class="hunt-tab" data-hunt-role="parent" role="tab">👨‍👩‍👧 家長任務</button>
+                <button type="button" class="hunt-tab" data-hunt-role="volunteer" role="tab">🧚 故事志工任務</button>
+              </div>
+
+              <div class="hunt-mission-card">
+                <div>
+                  <h3 id="hunt-title" style="font-family:var(--font-serif);font-size:22px;margin:0 0 8px;color:var(--forest-900);">教師尋寶任務：挑一本下週能帶進教室的好書</h3>
+                  <p id="hunt-desc" style="margin:0;font-size:15.5px;line-height:1.6;color:var(--ink-secondary);">想想看下週的晨讀、班會或任教科目，搜一本適合全班共讀或自己備課延伸的書／當期雜誌。</p>
+
+                  <div style="font-size:13px;font-weight:700;color:var(--amber-600);margin-top:14px;">推薦搜尋關鍵字（挑一個輸入放大鏡）：</div>
+                  <div id="hunt-keywords" class="keyword-chips">
+                    <span class="keyword-chip"># 班級共讀</span>
+                    <span class="keyword-chip"># 閱讀素養</span>
+                    <span class="keyword-chip"># 情緒教育</span>
+                    <span class="keyword-chip"># 科學實驗</span>
+                    <span class="keyword-chip"># 親子天下</span>
+                  </div>
+                </div>
+
+                <div id="hunt-tip" class="decision-tip-box" style="margin-top:10px;">
+                  進階任務：試著點進書頁看「免費試閱」，再按下借閱並打開第一頁！
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>貼心提醒：借閱完成後一定要點開書封翻閱，才算完成今日挑戰喔！</span>
+          <span>10 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 11｜用在生活裡：老師・家長・志工深度實戰分頁
+           ================================================================= -->
+      <section class="slide" id="slide-11" data-act="第五幕・用在生活裡" data-title="不同身分，超有感實戰密技">
+        <header class="slide-header">
+          <span class="chapter-tag">第五幕｜用在真實生活裡・分眾實戰</span>
+          <span class="chapter-time">42–47 分鐘</span>
+        </header>
+        <h2 class="slide-title">借到書之後，怎麼用才最有感？點選身分看實戰密技</h2>
+
+        <div class="slide-body">
+          <div class="role-tabs-bar" role="tablist" aria-label="身分實戰場景切換">
+            <button type="button" class="role-tab-btn is-active" data-scenario-role="teacher" role="tab">
+              <span class="role-tab-emoji">👩‍🏫</span>
+              <div>
+                <div class="role-tab-name">老師教室實戰</div>
+                <div class="role-tab-sub">班級共讀・備課・閱讀認證</div>
+              </div>
+            </button>
+            <button type="button" class="role-tab-btn" data-scenario-role="parent" role="tab">
+              <span class="role-tab-emoji">👨‍👩‍👧</span>
+              <div>
+                <div class="role-tab-name">家長親子日常</div>
+                <div class="role-tab-sub">睡前共讀・寒暑假・有聲書</div>
+              </div>
+            </button>
+            <button type="button" class="role-tab-btn" data-scenario-role="volunteer" role="tab">
+              <span class="role-tab-emoji">🧚</span>
+              <div>
+                <div class="role-tab-name">志工說故事利器</div>
+                <div class="role-tab-sub">免扛書箱・雙頁投影・離線讀</div>
+              </div>
+            </button>
+          </div>
+
+          <div id="scenario-cards-panel" class="scenario-panel" aria-live="polite">
+            <!-- Populated dynamically by widgets.js -->
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>講師小提示：可依第 2 頁統計出的現場身分比例，決定哪個分頁多聊一點！</span>
+          <span>11 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 12｜互動書單導航台
+           ================================================================= -->
+      <section class="slide" id="slide-12" data-act="第五幕・用在生活裡" data-title="互動書單導航台：不知道借什麼？從這裡開挖">
+        <header class="slide-header">
+          <span class="chapter-tag">第五幕｜精選主題書單導航</span>
+          <span class="chapter-time">47–51 分鐘</span>
+        </header>
+        <h2 class="slide-title">不知道借什麼？依年段或身分一鍵篩選好書單</h2>
+
+        <div class="slide-body">
+          <div class="filter-bar" role="group" aria-label="書單篩選器">
+            <button type="button" class="filter-pill is-active" data-book-filter="all">全部精選（6）</button>
+            <button type="button" class="filter-pill" data-book-filter="elem">國小學童</button>
+            <button type="button" class="filter-pill" data-book-filter="junior">國中青少年</button>
+            <button type="button" class="filter-pill" data-book-filter="teacher">教師備課</button>
+            <button type="button" class="filter-pill" data-book-filter="family">家長＆故事志工</button>
+          </div>
+
+          <div class="booklist-grid">
+            <article class="booklist-card" data-tags="junior,teacher">
+              <span class="booklist-badge">國中閱讀認證</span>
+              <h3 class="booklist-title">布可星球精選書單</h3>
+              <p class="booklist-who">適合國中生與國文／閱讀推動老師，在雲端書庫借完即可銜接線上閱讀理解認證。</p>
+              <div class="booklist-highlight">亮點：免搶實體熱門認證書</div>
+            </article>
+
+            <article class="booklist-card" data-tags="elem,family,teacher">
+              <span class="booklist-badge">國小分級閱讀</span>
+              <h3 class="booklist-title">高雄市喜閱網書單</h3>
+              <p class="booklist-who">適合國小低中高年級學童與家長，依年段分級挑選繪本、橋梁書與青少年小說。</p>
+              <div class="booklist-highlight">亮點：親子照年段挑書不踩雷</div>
+            </article>
+
+            <article class="booklist-card" data-tags="elem,junior,teacher">
+              <span class="booklist-badge">班級共讀套組</span>
+              <h3 class="booklist-title">臺北市校園電子書箱</h3>
+              <p class="booklist-who">適合臺北市及全台師生參考，依年級分組整理班級共讀好書，全班同步借閱零排隊。</p>
+              <div class="booklist-highlight">亮點：開學直接帶入晨讀課</div>
+            </article>
+
+            <article class="booklist-card" data-tags="teacher">
+              <span class="booklist-badge">跨領域備課</span>
+              <h3 class="booklist-title">教師各科教學延伸書單</h3>
+              <p class="booklist-who">涵蓋自然科普、社會人文、SDGs 永續與情緒品格，快速補充課堂提問與學習單素材。</p>
+              <div class="booklist-highlight">亮點：備課找圖表與案例超省時</div>
+            </article>
+
+            <article class="booklist-card" data-tags="elem,family">
+              <span class="booklist-badge">志工與親子最愛</span>
+              <h3 class="booklist-title">得獎繪本與有聲書精選</h3>
+              <p class="booklist-who">適合故事媽媽進班投影說故事，以及家長睡前共讀、通勤車上放給孩子聽有聲故事。</p>
+              <div class="booklist-highlight">亮點：雙頁投影＋App 離線順暢講</div>
+            </article>
+
+            <article class="booklist-card" data-tags="elem,junior,teacher,family">
+              <span class="booklist-badge" style="background:var(--forest-100);color:var(--forest-700);">不扣點加碼區</span>
+              <h3 class="booklist-title">免費專區＆熱門當期雜誌</h3>
+              <p class="booklist-who">平台內建「免費專區」完全不扣每月 10 本額度！另有多本親子教養、科普與語文當期雜誌。</p>
+              <div class="booklist-highlight">亮點：點數用完依然讀到飽</div>
+            </article>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>小提醒：各縣市圖書館站台也會不定期推出在地主題書展，歡迎多逛逛！</span>
+          <span>12 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 13｜行家進階術：多卡疊加點數翻倍＋閱讀器神設定
+           ================================================================= -->
+      <section class="slide" id="slide-13" data-act="第五幕・用在生活裡" data-title="行家進階術：多卡疊加點數翻倍＋護眼設定">
+        <header class="slide-header">
+          <span class="chapter-tag">第五幕｜行家加值彩蛋</span>
+          <span class="chapter-time">51–54 分鐘</span>
+        </header>
+        <h2 class="slide-title">點數不夠借？用「多卡疊加術」＋護眼排版更上手！</h2>
+
+        <div class="slide-body">
+          <div class="protips-grid">
+            <!-- Left: Multi-Card Point Calculator -->
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--amber-600);margin-bottom:4px;">秘技 ①｜單一會員帳號綁定多張借閱證</div>
+                <h3 style="font-family:var(--font-serif);font-size:21px;margin:0 0 6px;">勾選你能申請的借閱證，算算每月免費額度：</h3>
+                <p style="margin:0;font-size:14px;color:var(--ink-secondary);">只要申請「台灣雲端書庫會員」，就能在個人專區把多張縣市證綁在一起，借書前切換圖書館即可！</p>
+
+                <div class="card-stack-options">
+                  <label class="stack-check">
+                    <span><input type="checkbox" class="stack-card-input" value="10" checked />戶籍地縣市圖書館借閱證</span>
+                    <strong>+ 10 本 / 月</strong>
+                  </label>
+                  <label class="stack-check">
+                    <span><input type="checkbox" class="stack-card-input" value="10" checked />工作地／就學縣市圖書館借閱證</span>
+                    <strong>+ 10 本 / 月</strong>
+                  </label>
+                  <label class="stack-check">
+                    <span><input type="checkbox" class="stack-card-input" value="10" />配偶或孩子個人借閱證（家庭共讀）</span>
+                    <strong>+ 10 本 / 月</strong>
+                  </label>
+                  <label class="stack-check">
+                    <span><input type="checkbox" class="stack-card-input" value="6" />國立臺灣圖書館（全台灣人皆可線上辦）</span>
+                    <strong>+ 各館額度</strong>
+                  </label>
+                </div>
+              </div>
+
+              <div class="stack-total-box">
+                <div>
+                  <div style="font-size:13px;opacity:0.85;">試算每月可借額度</div>
+                  <div id="stack-year-points" style="font-size:13.5px;color:hsl(44,78%,78%);margin-top:2px;">一年最高可免費借 240 本（還不含免費專區！）</div>
+                </div>
+                <div id="stack-total-points" class="stack-total-num">20 本 / 月</div>
+              </div>
+            </div>
+
+            <!-- Right: Reader Settings Live Preview -->
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--forest-700);margin-bottom:4px;">秘技 ②｜長輩志工與親子最愛・閱讀器舒適設定</div>
+                <h3 style="font-family:var(--font-serif);font-size:21px;margin:0 0 10px;">點點看：流式文字書可隨心切換底色與字級</h3>
+
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                  <button type="button" class="btn btn-primary btn-sm" data-reader-theme="cream">暖紙護眼</button>
+                  <button type="button" class="btn btn-soft btn-sm" data-reader-theme="night">夜間柔黑</button>
+                  <button type="button" class="btn btn-soft btn-sm" data-reader-theme="white">明亮白紙</button>
+                  <span style="width:1px;background:var(--paper-deep);margin:0 4px;"></span>
+                  <button type="button" class="btn btn-soft btn-sm" data-reader-size="14.5px">標準字</button>
+                  <button type="button" class="btn btn-soft btn-sm" data-reader-size="18.5px">放大字 A+</button>
+                </div>
+
+                <div id="reader-preview-box" class="reader-preview-box theme-cream" style="font-size:15.5px;">
+                  「每一個愛上閱讀的孩子，身旁往往都有一位願意陪他翻開第一頁的大人。」<br />
+                  — 繪本與版式書籍支援<strong>單頁放大／雙頁跨頁</strong>投影；文字書則可自由調整字級與暖紙護眼背景！
+                </div>
+              </div>
+
+              <div class="card--amber-soft" style="padding:12px 15px;border-radius:10px;font-size:13.5px;line-height:1.55;color:var(--ink-primary);">
+                <strong>幫孩子辦借閱證小撇步：</strong>多數縣市圖書館已開放線上填表辦證（上傳身分證／戶口名簿照片），約 1–3 個工作日核發，孩子從小就能擁有自己的雲端書櫃！
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>註：各圖書館點數依各館公告為準，不可跨館合併扣點，借書前切換站台即可使用</span>
+          <span>13 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 14｜Q&A 交流 × 雲端書櫃成果分享
+           ================================================================= -->
+      <section class="slide" id="slide-14" data-act="第六幕・成果與行動" data-title="Q&A 交流 × 雲端書櫃成果回顧">
+        <header class="slide-header">
+          <span class="chapter-tag">第六幕｜成果分享與問答</span>
+          <span class="chapter-time">54–57 分鐘</span>
+        </header>
+        <h2 class="slide-title">一起看看大家的書櫃成果！現場 Q&A 交流時間</h2>
+
+        <div class="slide-body">
+          <div class="qa-grid">
+            <div class="qa-prompt-card">
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--honey-500);letter-spacing:0.08em;">OPEN MIC / 聊天室分享</div>
+                <h3 style="font-family:var(--font-serif);font-size:26px;margin:8px 0 6px;line-height:1.3;">邀請 1–2 位夥伴分享你的第一本書！</h3>
+                <ol class="qa-prompt-list">
+                  <li>你今天借到的第一本書（或雜誌）是什麼？</li>
+                  <li>你打算在哪個時刻讀它？（晨讀、睡前、說故事？）</li>
+                  <li>剛才操作過程中有沒有哪個小發現讓你很驚喜？</li>
+                </ol>
+              </div>
+              <div style="background:hsla(38,46%,96%,0.14);border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.55;">
+                還沒貼出「我的書櫃」截圖的夥伴，現在依然歡迎貼到聊天室，讓我們一起留下一張滿滿的雲端書牆！
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:15px;font-weight:700;color:var(--forest-900);margin-bottom:10px;">現場高頻 FAQ 快捷抽屜（點擊即可展開說明）</div>
+              <div class="rx-list">
+                <div class="rx-item is-open">
+                  <button type="button" class="rx-trigger">
+                    <span>Q1. 借很多本書，會不會把手機或平板容量塞爆？</span>
+                    <span class="rx-chevron">▾</span>
+                  </button>
+                  <div class="rx-panel">
+                    不會！網頁版完全不佔空間；App 版只有下載離線書檔時會暫存，14 天到期自動歸還時系統會<strong>自動移除書檔</strong>，不佔裝置容量。
+                  </div>
+                </div>
+
+                <div class="rx-item">
+                  <button type="button" class="rx-trigger">
+                    <span>Q2. 家裡舊平板、電子紙閱讀器可以用嗎？</span>
+                    <span class="rx-chevron">▾</span>
+                  </button>
+                  <div class="rx-panel">
+                    支援 iOS 15.0 / Android 6.0 以上手機、平板與<strong>開放式 Android 電子紙閱讀器</strong>（安裝台灣雲端書庫 App），電腦則用新版 Chrome / Safari / Edge 即可線上看！
+                  </div>
+                </div>
+
+                <div class="rx-item">
+                  <button type="button" class="rx-trigger">
+                    <span>Q3. 孩子還沒有手機，可以用家長的帳號一起看嗎？</span>
+                    <span class="rx-chevron">▾</span>
+                  </button>
+                  <div class="rx-panel">
+                    可以！非常推薦用家裡共用的平板，或由家長帳號先幫孩子篩選借好書一起共讀。幫孩子另辦一張借閱證後，還能綁進同一個會員或分開輪流切換使用。
+                  </div>
+                </div>
+
+                <div class="rx-item">
+                  <button type="button" class="rx-trigger">
+                    <span>Q4. 我想把今天學到的推廣給其他老師或家長，可以嗎？</span>
+                    <span class="rx-chevron">▾</span>
+                  </button>
+                  <div class="rx-panel">
+                    超級歡迎！這份簡報可直接匯出 PDF 當作推廣講義，也歡迎邀請學校老師與家長一起加入下一頁的 LINE 官方社群獲得最新書單與活動資訊。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>台灣雲端書庫線上推廣</span>
+          <span>14 / 15</span>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 15｜最後 3 分鐘：把今晚的閱讀約定帶回家
+           ================================================================= -->
+      <section class="slide slide--ending" id="slide-15" data-act="第六幕・成果與行動" data-title="最後 3 分鐘：把今晚的閱讀約定帶回家">
+        <header class="slide-header">
+          <span class="chapter-tag chapter-tag--warm">最後 3 分鐘｜帶著書香回家</span>
+          <span class="chapter-time">57–60 分鐘</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="ending-grid">
+            <div>
+              <h2 class="slide-title" style="font-size:38px;margin-bottom:8px;">謝謝你陪孩子打開這扇閱讀的窗</h2>
+              <p class="slide-subtitle" style="margin-bottom:10px;">
+                結束前，邀請你完成這三件溫暖的小事：
+                <button type="button" id="ending-edit-settings" class="cover-edit-link" style="margin-left:6px;">自訂下方 QR Code 連結</button>
+              </p>
+
+              <div class="action-cards-row">
+                <article class="action-card">
+                  <div style="font-size:12px;font-weight:700;color:var(--forest-700);">STEP 01</div>
+                  <div style="font-family:var(--font-serif);font-size:18px;font-weight:700;">填寫回饋建議表</div>
+                  <div id="qr-survey-slot" class="qr-slot"></div>
+                  <a id="qr-survey-url-label" href="https://www.ebookservice.tw/" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:var(--ink-secondary);word-break:break-all;">www.ebookservice.tw/</a>
+                </article>
+
+                <article class="action-card">
+                  <div style="font-size:12px;font-weight:700;color:var(--amber-600);">STEP 02</div>
+                  <div style="font-family:var(--font-serif);font-size:18px;font-weight:700;">加入 LINE 官方社群</div>
+                  <div id="qr-line-slot" class="qr-slot"></div>
+                  <a id="qr-line-url-label" href="https://www.ebookservice.tw/support/faq" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:var(--ink-secondary);word-break:break-all;">www.ebookservice.tw/support/faq</a>
+                </article>
+
+                <article class="action-card" style="background:var(--amber-100);border-color:hsla(23,69%,53%,0.4);justify-content:space-between;">
+                  <div>
+                    <div style="font-size:12px;font-weight:700;color:var(--amber-600);">STEP 03・今晚約定</div>
+                    <div style="font-family:var(--font-serif);font-size:18px;font-weight:700;margin:6px 0 8px;">今晚讀 10 分鐘</div>
+                    <p style="margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-primary);">打開今天借到的第一本書，在睡前陪孩子或自己讀完第一章！</p>
+                  </div>
+                  <button type="button" id="btn-tonight-pledge" class="btn btn-warm btn-sm pledge-btn">點我立下今晚約定</button>
+                </article>
+              </div>
+            </div>
+
+            <div class="ending-art">
+              <img src="assets/scene-ending.jpg" alt="暖燈下家長與孩子在沙發上一起用平板共讀繪本的溫馨插畫" />
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>台灣雲端書庫｜讓每一次免費借閱，成為點亮孩子與台灣創作的光</span>
+          <span>15 / 15</span>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Floating Bottom Presenter Bar -->
+  <nav class="presenter-bar" aria-label="簡報控制列">
+    <div class="bar-group">
+      <button type="button" id="btn-prev" class="bar-btn" title="上一頁 (←)">← 上一頁</button>
+      <span id="slide-counter" class="slide-counter">01 / 15</span>
+      <button type="button" id="btn-next" class="bar-btn" title="下一頁 (→ / Space)">下一頁 →</button>
+      <span id="bar-slide-title" style="font-size:13.5px;color:hsla(38,46%,96%,0.72);margin-left:8px;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>
+    </div>
+
+    <div class="bar-group">
+      <button type="button" id="btn-overview" class="bar-btn" title="15 頁總覽 (G)">總覽 (G)</button>
+      <button type="button" id="btn-notes" class="bar-btn" title="講師備忘錄與聊天室話術 (N)">講師備忘錄 (N)</button>
+      <button type="button" id="btn-settings" class="bar-btn" title="自訂講師姓名與 QR Code (S)">場次設定 (S)</button>
+      <button type="button" id="btn-print-pdf" class="bar-btn" title="列印或匯出 16:9 PDF">匯出 PDF</button>
+      <button type="button" id="btn-fullscreen" class="bar-btn" title="全螢幕簡報 (F)">全螢幕 (F)</button>
+    </div>
+  </nav>
+
+  <!-- Presenter Notes Drawer (Shortcut: N) -->
+  <aside id="notes-drawer" class="notes-drawer" aria-label="講師備忘錄">
+    <div class="drawer-header">
+      <div>
+        <div style="font-size:11.5px;letter-spacing:0.08em;opacity:0.8;">PRESENTER NOTES</div>
+        <div id="notes-slide-heading" style="font-family:var(--font-serif);font-size:16.5px;font-weight:700;margin-top:2px;">第 1 頁</div>
+      </div>
+      <button type="button" id="btn-close-notes" class="bar-btn" style="padding:5px 12px;white-space:nowrap;flex-shrink:0;">關閉</button>
+    </div>
+    <div id="notes-drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- Slide Overview Modal (Shortcut: G) -->
+  <div id="overview-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="overview-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="overview-modal-title">15 頁互動簡報總覽（點擊快速跳頁）</h3>
+        <button type="button" id="btn-close-overview" class="bar-btn">關閉 (Esc)</button>
+      </div>
+      <div class="modal-body">
+        <div id="overview-grid" class="overview-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Settings & Dynamic QR Code Modal (Shortcut: S) -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-panel modal-panel--narrow">
+      <div class="modal-header">
+        <h3 id="settings-modal-title">場次資訊與 QR Code 設定</h3>
+        <button type="button" id="btn-close-settings" class="bar-btn">關閉</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--ink-secondary);">
+          在此輸入的資料會自動儲存在本機瀏覽器，並即時更新第 1 頁封面與第 15 頁的可掃描 QR Code（完全離線生成，無需連網）。
+        </p>
+        <form id="settings-form">
+          <div class="form-field">
+            <label for="input-session-org">活動副標／主辦單位</label>
+            <input type="text" id="input-session-org" placeholder="例：台灣雲端書庫｜教師・家長・志工線上分享" />
+          </div>
+          <div class="form-field">
+            <label for="input-speaker-name">講師姓名</label>
+            <input type="text" id="input-speaker-name" placeholder="例：王小美 老師" />
+          </div>
+          <div class="form-field">
+            <label for="input-session-date">場次日期或名稱</label>
+            <input type="text" id="input-session-date" placeholder="例：2026/12/15 線上場" />
+          </div>
+          <div class="form-field">
+            <label for="input-survey-url">第 15 頁「回饋建議表」網址（自動轉 QR Code）</label>
+            <input type="url" id="input-survey-url" placeholder="https://forms.gle/..." />
+          </div>
+          <div class="form-field">
+            <label for="input-line-url">第 15 頁「LINE 官方社群」網址（自動轉 QR Code）</label>
+            <input type="url" id="input-line-url" placeholder="https://line.me/ti/g2/..." />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;">
+            <button type="button" id="btn-reset-settings" class="btn btn-soft btn-sm">恢復預設值</button>
+            <button type="submit" class="btn btn-primary">儲存並立即更新簡報</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/qrcode.js"></script>
+  <script src="scripts/widgets.js"></script>
+  <script src="scripts/presentation.js"></script>
+</body>
+</html>

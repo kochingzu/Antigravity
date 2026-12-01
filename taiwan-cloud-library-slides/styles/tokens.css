@@ -1,0 +1,59 @@
+/* ==========================================================================
+   台灣雲端書庫線上推廣簡報 — 溫暖書香繪本風 Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Core Warm Paper Palette (HSL) */
+  --paper-bg: hsl(38, 46%, 96%);          /* #FAF6EE 暖米棉紙底 */
+  --paper-surface: hsl(40, 55%, 99%);     /* #FFFDF9 頁紙亮面 */
+  --paper-tint: hsl(37, 38%, 91%);        /* #F2EADF 溫潤卡面 */
+  --paper-deep: hsl(35, 30%, 85%);        /* #E4DACB 紙張邊框層 */
+  --stage-backdrop: hsl(34, 24%, 20%);    /* #3F362B 簡報舞台溫棕底 */
+
+  /* Brand & Accent Palette */
+  --forest-900: hsl(159, 45%, 16%);       /* #163B2F 深松林綠 */
+  --forest-700: hsl(159, 42%, 23%);       /* #215241 森林書香主綠 */
+  --forest-500: hsl(158, 34%, 34%);       /* #397460 柔霧葉綠 */
+  --forest-100: hsl(154, 34%, 92%);       /* #E4F2EC 淡芽綠底 */
+
+  --amber-600: hsl(22, 68%, 47%);         /* #C95E26 暖橘深調 */
+  --amber-500: hsl(23, 69%, 53%);         /* #D97236 書香暖橘主色 */
+  --amber-100: hsl(28, 76%, 93%);         /* #FCEEE2 淡暖橘底 */
+
+  --honey-500: hsl(40, 78%, 55%);         /* #E6AC33 暖陽麥黃 */
+  --honey-100: hsl(44, 78%, 92%);         /* #FBF2D8 淡麥黃底 */
+
+  --rose-600: hsl(6, 58%, 48%);           /* #C24334 提醒磚紅 */
+  --rose-100: hsl(8, 68%, 94%);           /* #FBEAE8 淡磚紅底 */
+
+  /* Typography Ink */
+  --ink-primary: hsl(27, 19%, 15%);       /* #2D251F 暖炭墨黑 */
+  --ink-secondary: hsl(28, 13%, 35%);     /* #65594E 溫棕次文 */
+  --ink-muted: hsl(30, 11%, 52%);         /* #928578 淡墨註解 */
+  --ink-inverse: hsl(38, 46%, 97%);       /* #FBF8F2 淺米反白字 */
+
+  /* Typography Families */
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Elevation Shadows (Warm Brown Tinted) */
+  --shadow-sm: 0 2px 6px hsla(27, 28%, 18%, 0.06), 0 1px 2px hsla(27, 28%, 18%, 0.04);
+  --shadow-md: 0 10px 26px hsla(27, 28%, 18%, 0.09), 0 3px 8px hsla(27, 28%, 18%, 0.05);
+  --shadow-lg: 0 22px 52px hsla(27, 32%, 12%, 0.24), 0 8px 18px hsla(27, 32%, 12%, 0.14);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-med: 320ms;
+
+  /* Slide Logical Dimensions */
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --stage-scale: 1;
+}
