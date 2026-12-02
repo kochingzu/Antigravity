@@ -6,71 +6,77 @@
   <title>《得報》平台導覽與閱讀應用｜國小・國中・高中・家長通用版</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Huninn&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --background: #f8fafc;
-      --content: #f2f5f9;
+      --background: #f6f9fc;
+      --content: #f2f6fa;
       --card: #ffffff;
-      --sidebar: #f8fafc;
-      --border: #e2e8f0;
-      --card-border: #e2e8f0;
-      --foreground: #1e293b;
-      --muted-foreground: #64748b;
-      --primary: #3b76d4;
+      --sidebar: #f6f9fc;
+      --border: #e4ecf4;
+      --card-border: #e4ecf4;
+      --foreground: #3e4c5e;
+      --muted-foreground: #768599;
+      --primary: #5b8fd9;
       --primary-foreground: #ffffff;
-      --secondary: #e2e8f0;
-      --secondary-foreground: #1e293b;
-      --accent: #3888c8;
-      --link: #3b76d4;
-      --success: #2f8f6b;
-      --warning: #c0842d;
-      --error: #cc666c;
-      --chart-1: #3b76d4;
-      --chart-2: #2f8f6b;
-      --chart-3: #c0842d;
-      --chart-4: #7266c7;
-      --chart-5: #cc666c;
-      --chart-6: #3888c8;
+      --secondary: #e8eff7;
+      --secondary-foreground: #3e4c5e;
+      --accent: #63a4d8;
+      --link: #5b8fd9;
+      --success: #4d9e81;
+      --warning: #cf974c;
+      --error: #d48287;
+      --chart-1: #5b8fd9;
+      --chart-2: #4d9e81;
+      --chart-3: #cf974c;
+      --chart-4: #8a83cf;
+      --chart-5: #d48287;
+      --chart-6: #63a4d8;
     }
     [data-theme="dark"] {
-      --background: #0f172a;
-      --content: #162033;
-      --card: #1e293b;
-      --sidebar: #0f172a;
-      --border: #334155;
-      --card-border: #334155;
-      --foreground: #f1f5f9;
-      --muted-foreground: #94a3b8;
-      --primary: #60a5fa;
-      --primary-foreground: #0f172a;
-      --secondary: #334155;
-      --secondary-foreground: #f1f5f9;
-      --accent: #7dd3fc;
-      --link: #60a5fa;
-      --success: #52c498;
-      --warning: #eab65c;
-      --error: #e88a90;
-      --chart-1: #60a5fa;
-      --chart-2: #52c498;
-      --chart-3: #eab65c;
-      --chart-4: #a79cf2;
-      --chart-5: #e88a90;
-      --chart-6: #7dd3fc;
+      --background: #131c2b;
+      --content: #1a2638;
+      --card: #213046;
+      --sidebar: #131c2b;
+      --border: #33455e;
+      --card-border: #33455e;
+      --foreground: #e2eaf4;
+      --muted-foreground: #9fb0c6;
+      --primary: #7eb2f5;
+      --primary-foreground: #131c2b;
+      --secondary: #2b3c54;
+      --secondary-foreground: #e2eaf4;
+      --accent: #8ec5eb;
+      --link: #7eb2f5;
+      --success: #6ec4a4;
+      --warning: #e5b86c;
+      --error: #e39ca0;
+      --chart-1: #7eb2f5;
+      --chart-2: #6ec4a4;
+      --chart-3: #e5b86c;
+      --chart-4: #b2abf0;
+      --chart-5: #e39ca0;
+      --chart-6: #8ec5eb;
     }
 
     * { box-sizing: border-box; }
     body {
       background: var(--background);
       color: var(--foreground);
-      font-family: "Huninn", "Zen Maru Gothic", "Yuanti TC", "Hiragino Maru Gothic ProN", "PingFang TC", "Microsoft JhengHei", ui-rounded, sans-serif;
+      font-family: "Zen Maru Gothic", "Huninn", "Yuanti TC", "Hiragino Maru Gothic ProN", "PingFang TC", "Microsoft JhengHei", ui-rounded, sans-serif;
+      font-weight: 400;
       margin: 0;
       padding: 0;
       font-size: 16px;
-      line-height: 1.65;
-      letter-spacing: 0.015em;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
     }
+
+    /* Soften bold weights across the whole page so rounded type stays airy & light */
+    h1, h2, h3, .font-bold { font-weight: 500 !important; }
+    strong { font-weight: 500; color: var(--foreground); }
+    .slide-h1, .slide-h2 { font-weight: 700 !important; color: var(--foreground); }
 
     /* Projection XL Font Mode */
     body.font-xl { font-size: 18px; }
@@ -78,31 +84,45 @@
     body.font-xl .slide-h2 { font-size: clamp(1.7rem, 3.2vw, 2.65rem); }
     body.font-xl .slide-point { font-size: 1.32rem; }
 
-    /* Calm, Restful Soft-Tinted Surfaces */
-    .box-blue   { background: color-mix(in srgb, var(--primary) 7%, var(--card)); border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border)); }
-    .box-purple { background: color-mix(in srgb, var(--chart-4) 7%, var(--card)); border: 1px solid color-mix(in srgb, var(--chart-4) 22%, var(--border)); }
-    .box-green  { background: color-mix(in srgb, var(--success) 7%, var(--card)); border: 1px solid color-mix(in srgb, var(--success) 22%, var(--border)); }
-    .box-amber  { background: color-mix(in srgb, var(--warning) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--warning) 24%, var(--border)); }
-    .box-rose   { background: color-mix(in srgb, var(--error) 7%, var(--card));   border: 1px solid color-mix(in srgb, var(--error) 22%, var(--border)); }
+    /* Airy, Light Soft-Tinted Surfaces */
+    .box-blue   { background: color-mix(in srgb, var(--primary) 6%, var(--card)); border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border)); }
+    .box-purple { background: color-mix(in srgb, var(--chart-4) 6%, var(--card)); border: 1px solid color-mix(in srgb, var(--chart-4) 18%, var(--border)); }
+    .box-green  { background: color-mix(in srgb, var(--success) 6%, var(--card)); border: 1px solid color-mix(in srgb, var(--success) 18%, var(--border)); }
+    .box-amber  { background: color-mix(in srgb, var(--warning) 7%, var(--card)); border: 1px solid color-mix(in srgb, var(--warning) 20%, var(--border)); }
+    .box-rose   { background: color-mix(in srgb, var(--error) 6%, var(--card));   border: 1px solid color-mix(in srgb, var(--error) 18%, var(--border)); }
 
-    .bar-blue   { border-left: 3.5px solid color-mix(in srgb, var(--primary) 60%, var(--border)); }
-    .bar-purple { border-left: 3.5px solid color-mix(in srgb, var(--chart-4) 58%, var(--border)); }
-    .bar-green  { border-left: 3.5px solid color-mix(in srgb, var(--success) 60%, var(--border)); }
-    .bar-amber  { border-left: 3.5px solid color-mix(in srgb, var(--warning) 62%, var(--border)); }
+    .bar-blue   { border-left: 3px solid color-mix(in srgb, var(--primary) 48%, var(--border)); }
+    .bar-purple { border-left: 3px solid color-mix(in srgb, var(--chart-4) 48%, var(--border)); }
+    .bar-green  { border-left: 3px solid color-mix(in srgb, var(--success) 48%, var(--border)); }
+    .bar-amber  { border-left: 3px solid color-mix(in srgb, var(--warning) 52%, var(--border)); }
 
-    /* Mildliner-Style Pastel Highlight (soft wash + clean readable charcoal text, never heavy/dark) */
-    .hl-blue   { background: color-mix(in srgb, var(--primary) 13%, transparent); color: var(--foreground); border-bottom: 2px solid color-mix(in srgb, var(--primary) 42%, transparent); padding: 0.02em 0.3em; border-radius: 0.32rem; }
-    .hl-purple { background: color-mix(in srgb, var(--chart-4) 13%, transparent); color: var(--foreground); border-bottom: 2px solid color-mix(in srgb, var(--chart-4) 40%, transparent); padding: 0.02em 0.3em; border-radius: 0.32rem; }
-    .hl-green  { background: color-mix(in srgb, var(--success) 13%, transparent); color: var(--foreground); border-bottom: 2px solid color-mix(in srgb, var(--success) 42%, transparent); padding: 0.02em 0.3em; border-radius: 0.32rem; }
-    .hl-amber  { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--foreground); border-bottom: 2px solid color-mix(in srgb, var(--warning) 48%, transparent); padding: 0.02em 0.3em; border-radius: 0.32rem; }
-    .hl-rose   { background: color-mix(in srgb, var(--error) 13%, transparent);   color: var(--foreground); border-bottom: 2px solid color-mix(in srgb, var(--error) 42%, transparent); padding: 0.02em 0.3em; border-radius: 0.32rem; }
+    /* Ultra-Gentle Mildliner Pastel Highlights (light wash + soft charcoal text) */
+    .hl-blue   { background: color-mix(in srgb, var(--primary) 11%, transparent); color: var(--foreground); border-bottom: 1.5px solid color-mix(in srgb, var(--primary) 34%, transparent); padding: 0.02em 0.3em; border-radius: 0.32rem; }
+    .hl-purple { background: color-mix(in srgb, var(--chart-4) 11%, transparent); color: var(--foreground); border-bottom: 1.5px solid color-mix(in srgb, var(--chart-4) 34%, transparent); padding: 0.02em 0.3em; border-radius: 0.32rem; }
+    .hl-green  { background: color-mix(in srgb, var(--success) 11%, transparent); color: var(--foreground); border-bottom: 1.5px solid color-mix(in srgb, var(--success) 34%, transparent); padding: 0.02em 0.3em; border-radius: 0.32rem; }
+    .hl-amber  { background: color-mix(in srgb, var(--warning) 13%, transparent); color: var(--foreground); border-bottom: 1.5px solid color-mix(in srgb, var(--warning) 38%, transparent); padding: 0.02em 0.3em; border-radius: 0.32rem; }
+    .hl-rose   { background: color-mix(in srgb, var(--error) 11%, transparent);   color: var(--foreground); border-bottom: 1.5px solid color-mix(in srgb, var(--error) 34%, transparent); padding: 0.02em 0.3em; border-radius: 0.32rem; }
 
-    /* Gentle Soft Badges */
-    .soft-blue   { background: color-mix(in srgb, var(--primary) 11%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent); }
-    .soft-purple { background: color-mix(in srgb, var(--chart-4) 11%, transparent); color: var(--chart-4); border: 1px solid color-mix(in srgb, var(--chart-4) 22%, transparent); }
-    .soft-green  { background: color-mix(in srgb, var(--success) 11%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 22%, transparent); }
-    .soft-amber  { background: color-mix(in srgb, var(--warning) 13%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent); }
-    .soft-rose   { background: color-mix(in srgb, var(--error) 11%, transparent);   color: var(--error);   border: 1px solid color-mix(in srgb, var(--error) 22%, transparent); }
+    /* Soft Pastel Badges */
+    .soft-blue   { background: color-mix(in srgb, var(--primary) 10%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent); }
+    .soft-purple { background: color-mix(in srgb, var(--chart-4) 10%, transparent); color: var(--chart-4); border: 1px solid color-mix(in srgb, var(--chart-4) 18%, transparent); }
+    .soft-green  { background: color-mix(in srgb, var(--success) 10%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 18%, transparent); }
+    .soft-amber  { background: color-mix(in srgb, var(--warning) 11%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 20%, transparent); }
+    .soft-rose   { background: color-mix(in srgb, var(--error) 10%, transparent);   color: var(--error);   border: 1px solid color-mix(in srgb, var(--error) 18%, transparent); }
+
+    /* Gentle Screenshot Daylight Lift (softens heavy dark banners & deep saturation so images feel breezy) */
+    img[data-shot], #lightbox-img {
+      filter: brightness(1.06) contrast(0.92) saturate(0.84);
+      transition: filter 0.2s ease;
+    }
+    img[data-shot="home"],
+    img[data-shot="welcome1"],
+    img[data-shot="welcome3"],
+    img[data-shot="footer"],
+    img[data-shot="templates"],
+    img[data-shot="template_detail"] {
+      filter: brightness(1.22) contrast(0.84) saturate(0.78);
+    }
 
     /* Unified Calm Primary Action Buttons */
     .btn-primary {
@@ -117,25 +137,25 @@
     .hotspot-pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 9999px;
       background: var(--primary);
       color: var(--primary-foreground);
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2.5px solid var(--card);
-      box-shadow: 0 4px 12px color-mix(in srgb, var(--foreground) 24%, transparent);
+      border: 2px solid var(--card);
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--foreground) 18%, transparent);
       cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       z-index: 10;
     }
     .hotspot-pin:hover, .hotspot-pin.is-active {
-      transform: translate(-50%, -50%) scale(1.18);
-      box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 24%, transparent);
+      transform: translate(-50%, -50%) scale(1.16);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 22%, transparent);
     }
 
     /* Slide Visibility & Transitions */
@@ -1488,7 +1508,7 @@
         document.querySelectorAll('#tpl-shot-tabs button').forEach(b => b.classList.remove('is-active'));
         btn.classList.add('is-active');
         const k = btn.dataset.tplshot;
-        document.getElementById('tpl-active-img').src = SHOTS[k];
+        const tImg = document.getElementById('tpl-active-img'); tImg.setAttribute('data-shot', k); tImg.src = SHOTS[k];
         document.getElementById('tpl-zoom-btn').setAttribute('data-zoom', k);
         document.getElementById('tpl-caption').innerHTML = tplCaps[k];
       });
@@ -1501,7 +1521,7 @@
         document.querySelectorAll('#jrn-shot-tabs button').forEach(b => b.classList.remove('is-active'));
         btn.classList.add('is-active');
         const k = btn.dataset.jrnshot;
-        document.getElementById('jrn-active-img').src = SHOTS[k];
+        const jImg = document.getElementById('jrn-active-img'); jImg.setAttribute('data-shot', k); jImg.src = SHOTS[k];
         document.getElementById('jrn-zoom-btn').setAttribute('data-zoom', k);
       });
     });
