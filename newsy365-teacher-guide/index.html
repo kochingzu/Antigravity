@@ -16,18 +16,18 @@
       --sidebar: #f6f9fc;
       --border: #e4ecf4;
       --card-border: #e4ecf4;
-      --foreground: #3e4c5e;
-      --muted-foreground: #768599;
-      --primary: #5b8fd9;
+      --foreground: #556478;
+      --muted-foreground: #8494a8;
+      --primary: #6b9be0;
       --primary-foreground: #ffffff;
       --secondary: #e8eff7;
-      --secondary-foreground: #3e4c5e;
+      --secondary-foreground: #556478;
       --accent: #63a4d8;
-      --link: #5b8fd9;
+      --link: #6b9be0;
       --success: #4d9e81;
       --warning: #cf974c;
       --error: #d48287;
-      --chart-1: #5b8fd9;
+      --chart-1: #6b9be0;
       --chart-2: #4d9e81;
       --chart-3: #cf974c;
       --chart-4: #8a83cf;
@@ -76,7 +76,8 @@
     /* Soften bold weights across the whole page so rounded type stays airy & light */
     h1, h2, h3, .font-bold { font-weight: 500 !important; }
     strong { font-weight: 500; color: var(--foreground); }
-    .slide-h1, .slide-h2 { font-weight: 700 !important; color: var(--foreground); }
+    .slide-h1, .slide-h2 { font-weight: 500 !important; color: #4c5c70; }
+    [data-theme="dark"] .slide-h1, [data-theme="dark"] .slide-h2 { color: var(--foreground); }
 
     /* Projection XL Font Mode */
     body.font-xl { font-size: 18px; }
@@ -158,6 +159,30 @@
       box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 22%, transparent);
     }
 
+    /* Balanced Full-Stage Slide Layout (eliminates empty bottom void on desktop) */
+    .stage-main {
+      min-height: calc(100svh - 112px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    body.mode-all .stage-main {
+      min-height: auto;
+      display: block;
+    }
+    @media (min-width: 1024px) {
+      .act-panel > div {
+        min-height: 600px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 2.25rem 2.75rem !important;
+      }
+      body.mode-all .act-panel > div {
+        min-height: auto;
+      }
+    }
+
     /* Slide Visibility & Transitions */
     .act-panel { display: none; animation: fadeUp 0.22s ease-out; }
     .act-panel.is-active { display: block; }
@@ -201,7 +226,7 @@
       <div id="progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 7.14%"></div>
     </div>
 
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg btn-primary font-bold text-base shrink-0">得</span>
         <div class="min-w-0 flex items-center gap-2">
@@ -244,7 +269,7 @@
   <!-- ======================================================================
        MAIN STAGE (Universal Edition: 國小・國中・高中教師與家長皆適用)
        ====================================================================== -->
-  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-24">
+  <main class="stage-main max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3 pb-16">
 
     <!-- ====================================================================
          ACT 01｜封面：認識《得報》平台（通用版）
@@ -1121,7 +1146,7 @@
 
   <!-- BOTTOM NAVIGATION BAR -->
   <footer id="slide-nav-footer" class="fixed bottom-0 inset-x-0 z-20 border-t border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
       <button id="btn-prev" type="button" class="inline-flex items-center gap-1 px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-sm font-bold disabled:opacity-40 cursor-pointer">
         ← <span class="hidden sm:inline">上一幕</span>
       </button>
