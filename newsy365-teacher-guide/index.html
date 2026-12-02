@@ -76,38 +76,45 @@
     body.font-xl .slide-h2 { font-size: clamp(1.75rem, 3.3vw, 2.75rem); }
     body.font-xl .slide-point { font-size: 1.35rem; }
 
-    /* Calm, Comfortable Color-Coded Palette (Version 1 restful aesthetic + 5-color clarity)
-       Blue   (--primary):                        方法策略・上下左右
-       Purple (--chart-4):                        第一個五・五大文本（島嶼）
-       Green  (--success / --chart-2):            第二個五・五大功能（日曆／互動）
-       Amber  (--warning):                        第三個五・五大支援（範本素材）
-       Rose   (warm coral blend of warn + error): 必看亮點・避雷提醒
-    */
-    .box-blue   { background: color-mix(in srgb, var(--primary) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border)); }
-    .box-purple { background: color-mix(in srgb, var(--chart-4) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--chart-4) 25%, var(--border)); }
-    .box-green  { background: color-mix(in srgb, var(--success) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--success) 26%, var(--border)); }
-    .box-amber  { background: color-mix(in srgb, var(--warning) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--warning) 28%, var(--border)); }
-    .box-rose   { background: color-mix(in srgb, var(--warning) 6%, color-mix(in srgb, var(--error) 6%, var(--card))); border: 1px solid color-mix(in srgb, var(--error) 24%, var(--border)); }
+    /* Unified Editorial Palette: Primary Blue (hero accent) + Warm Amber (sparingly for key tips) */
+    .box-primary { background: color-mix(in srgb, var(--primary) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border)); }
+    .box-amber   { background: color-mix(in srgb, var(--warning) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--warning) 28%, var(--border)); }
+    .box-neutral { background: var(--content); border: 1px solid var(--border); }
 
-    .bar-blue   { border-left: 4px solid color-mix(in srgb, var(--primary) 72%, var(--border)); }
-    .bar-purple { border-left: 4px solid color-mix(in srgb, var(--chart-4) 68%, var(--border)); }
-    .bar-green  { border-left: 4px solid color-mix(in srgb, var(--success) 70%, var(--border)); }
-    .bar-amber  { border-left: 4px solid color-mix(in srgb, var(--warning) 75%, var(--border)); }
-    .bar-rose   { border-left: 4px solid color-mix(in srgb, var(--error) 62%, var(--border)); }
+    .box-blue, .box-purple, .box-green { background: color-mix(in srgb, var(--primary) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border)); }
+    .box-rose { background: color-mix(in srgb, var(--warning) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--warning) 28%, var(--border)); }
 
-    /* Gentle Pastel Highlighter Spans (舒服耐看的螢光重點標註) */
-    .hl-blue   { background: color-mix(in srgb, var(--primary) 13%, transparent); color: var(--primary); padding: 0.05em 0.34em; border-radius: 0.38rem; font-weight: 800; }
-    .hl-purple { background: color-mix(in srgb, var(--chart-4) 13%, transparent); color: var(--chart-4); padding: 0.05em 0.34em; border-radius: 0.38rem; font-weight: 800; }
-    .hl-green  { background: color-mix(in srgb, var(--success) 13%, transparent); color: var(--success); padding: 0.05em 0.34em; border-radius: 0.38rem; font-weight: 800; }
-    .hl-amber  { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); padding: 0.05em 0.34em; border-radius: 0.38rem; font-weight: 800; }
-    .hl-rose   { background: color-mix(in srgb, var(--error) 12%, transparent); color: color-mix(in srgb, var(--error) 82%, var(--warning)); padding: 0.05em 0.34em; border-radius: 0.38rem; font-weight: 800; }
+    .bar-blue, .bar-purple, .bar-green, .bar-amber, .bar-rose {
+      border-left: 4px solid color-mix(in srgb, var(--primary) 68%, var(--border));
+    }
 
-    /* Calm Soft Badges for Spans (just like Version 1's restful badges) */
-    .tag-blue   { background: color-mix(in srgb, var(--primary) 13%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent); }
-    .tag-purple { background: color-mix(in srgb, var(--chart-4) 13%, transparent); color: var(--chart-4); border: 1px solid color-mix(in srgb, var(--chart-4) 26%, transparent); }
-    .tag-green  { background: color-mix(in srgb, var(--success) 13%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 26%, transparent); }
-    .tag-amber  { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent); }
-    .tag-rose   { background: color-mix(in srgb, var(--error) 12%, transparent); color: color-mix(in srgb, var(--error) 82%, var(--warning)); border: 1px solid color-mix(in srgb, var(--error) 25%, transparent); }
+    /* Clean Unified Inline Highlights: Primary Blue (main) & Warm Amber (sparingly) */
+    .hl-blue, .hl-purple, .hl-green {
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary);
+      padding: 0.05em 0.34em;
+      border-radius: 0.38rem;
+      font-weight: 700;
+    }
+    .hl-amber, .hl-rose {
+      background: color-mix(in srgb, var(--warning) 14%, transparent);
+      color: var(--warning);
+      padding: 0.05em 0.34em;
+      border-radius: 0.38rem;
+      font-weight: 700;
+    }
+
+    /* Unified Soft Badges */
+    .tag-blue, .tag-purple, .tag-green, .soft-blue, .soft-purple, .soft-green {
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+    }
+    .tag-amber, .tag-rose, .soft-amber, .soft-rose {
+      background: color-mix(in srgb, var(--warning) 14%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 28%, transparent);
+    }
 
     /* Unified Calm Primary Styling for Interactive CTA Buttons & Brand Icon */
     button.tag-blue, button.tag-rose, #brand-logo-badge {
@@ -115,41 +122,28 @@
       color: var(--primary-foreground);
       border: 1px solid var(--primary);
     }
-    button.tag-blue:hover, button.tag-rose:hover {
-      opacity: 0.92;
-    }
+    button.tag-blue:hover, button.tag-rose:hover { opacity: 0.92; }
 
-    /* Soft Pill Badges */
-    .soft-blue   { background: color-mix(in srgb, var(--primary) 13%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent); }
-    .soft-purple { background: color-mix(in srgb, var(--chart-4) 13%, transparent); color: var(--chart-4); border: 1px solid color-mix(in srgb, var(--chart-4) 26%, transparent); }
-    .soft-green  { background: color-mix(in srgb, var(--success) 13%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 26%, transparent); }
-    .soft-amber  { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent); }
-    .soft-rose   { background: color-mix(in srgb, var(--error) 12%, transparent); color: color-mix(in srgb, var(--error) 82%, var(--warning)); border: 1px solid color-mix(in srgb, var(--error) 25%, transparent); }
-
-    /* Crisp Screenshot Hotspot Pins (solid readable circles over screenshots) */
+    /* Unified Crisp Primary Hotspot Pins */
     .hotspot-pin {
       position: absolute;
       transform: translate(-50%, -50%);
       width: 32px;
       height: 32px;
       border-radius: 9999px;
-      background: var(--primary);
-      color: var(--primary-foreground);
+      background: var(--primary) !important;
+      color: var(--primary-foreground) !important;
       font-size: 14px;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2.5px solid var(--card);
-      box-shadow: 0 4px 12px color-mix(in srgb, var(--foreground) 28%, transparent);
+      border: 2.5px solid var(--card) !important;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--foreground) 26%, transparent);
       cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       z-index: 10;
     }
-    .hotspot-pin.tag-purple { background: color-mix(in srgb, var(--chart-4) 85%, var(--primary)); color: var(--primary-foreground); border-color: var(--card); }
-    .hotspot-pin.tag-green  { background: color-mix(in srgb, var(--success) 88%, var(--primary)); color: var(--primary-foreground); border-color: var(--card); }
-    .hotspot-pin.tag-amber  { background: color-mix(in srgb, var(--warning) 90%, var(--foreground)); color: var(--primary-foreground); border-color: var(--card); }
-    .hotspot-pin.tag-rose   { background: color-mix(in srgb, var(--error) 80%, var(--warning)); color: var(--primary-foreground); border-color: var(--card); }
     .hotspot-pin:hover, .hotspot-pin.is-active {
       transform: translate(-50%, -50%) scale(1.2);
       box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 26%, transparent);
@@ -260,23 +254,23 @@
               <span class="text-[var(--primary)]">三個五</span> × 閱讀教學與陪伴
             </h1>
 
-            <!-- Color-Coded 4-Step Route -->
+            <!-- Clean 4-Step Route -->
             <div class="grid grid-cols-2 gap-3">
-              <div class="p-3.5 rounded-xl box-blue">
-                <div class="text-xs font-black" style="color:var(--chart-1)">STEP 1｜藍色・方法</div>
-                <div class="slide-point text-lg sm:text-xl font-extrabold mt-0.5">無痕引導・上下左右</div>
+              <div class="p-3.5 rounded-xl box-neutral">
+                <div class="text-xs font-bold text-[var(--primary)]">STEP 1</div>
+                <div class="slide-point text-lg sm:text-xl font-bold mt-0.5">無痕引導・上下左右</div>
               </div>
-              <div class="p-3.5 rounded-xl box-amber">
-                <div class="text-xs font-black" style="color:var(--warning)">STEP 2｜橘色・第 3 個 5</div>
-                <div class="slide-point text-lg sm:text-xl font-extrabold mt-0.5">範本素材先切入</div>
+              <div class="p-3.5 rounded-xl box-neutral">
+                <div class="text-xs font-bold text-[var(--primary)]">STEP 2</div>
+                <div class="slide-point text-lg sm:text-xl font-bold mt-0.5">範本素材先切入</div>
               </div>
-              <div class="p-3.5 rounded-xl box-purple">
-                <div class="text-xs font-black" style="color:var(--chart-4)">STEP 3｜紫色・第 1 個 5</div>
-                <div class="slide-point text-lg sm:text-xl font-extrabold mt-0.5">期刊島・專欄・朗讀</div>
+              <div class="p-3.5 rounded-xl box-neutral">
+                <div class="text-xs font-bold text-[var(--primary)]">STEP 3</div>
+                <div class="slide-point text-lg sm:text-xl font-bold mt-0.5">期刊島・專欄・朗讀</div>
               </div>
-              <div class="p-3.5 rounded-xl box-green">
-                <div class="text-xs font-black" style="color:var(--success)">STEP 4｜綠色・第 2 個 5</div>
-                <div class="slide-point text-lg sm:text-xl font-extrabold mt-0.5">閱讀日曆・自由探索</div>
+              <div class="p-3.5 rounded-xl box-neutral">
+                <div class="text-xs font-bold text-[var(--primary)]">STEP 4</div>
+                <div class="slide-point text-lg sm:text-xl font-bold mt-0.5">閱讀日曆・自由探索</div>
               </div>
             </div>
           </div>
@@ -325,30 +319,30 @@
 
         <!-- 3 Big Color-Coded Pillar Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="pedagogy-cards">
-          <button type="button" data-toggle-card class="text-left p-5 rounded-2xl box-blue cursor-pointer space-y-2.5 transition">
+          <button type="button" data-toggle-card class="text-left p-5 rounded-2xl box-neutral hover:border-[var(--primary)] cursor-pointer space-y-2.5 transition">
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl tag-blue font-black text-lg">01</span>
             <h3 class="slide-point text-xl sm:text-2xl font-black">教瀏覽方法</h3>
-            <p class="text-base sm:text-lg font-bold">橫式書寫：<span class="hl-blue">左→右、上→下</span></p>
+            <p class="text-base sm:text-lg font-bold">橫式書寫：<strong>左→右、上→下</strong></p>
             <div class="card-detail hidden pt-2.5 border-t border-[var(--border)] text-sm space-y-1.5">
               <div><span class="hl-rose">地雷</span> 急著點功能，聽眾好慌亂</div>
               <div><span class="hl-green">解方</span> 先看整體結構，再進細節</div>
             </div>
           </button>
 
-          <button type="button" data-toggle-card class="text-left p-5 rounded-2xl box-amber cursor-pointer space-y-2.5 transition">
-            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl tag-amber font-black text-lg">02</span>
+          <button type="button" data-toggle-card class="text-left p-5 rounded-2xl box-neutral hover:border-[var(--primary)] cursor-pointer space-y-2.5 transition">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl tag-blue font-black text-lg">02</span>
             <h3 class="slide-point text-xl sm:text-2xl font-black">適時停頓回顧</h3>
-            <p class="text-base sm:text-lg font-bold">講完一段，<span class="hl-amber">停 1 分鐘重述</span></p>
+            <p class="text-base sm:text-lg font-bold">講完一段，<strong>停 1 分鐘重述</strong></p>
             <div class="card-detail hidden pt-2.5 border-t border-[var(--border)] text-sm space-y-1.5">
               <div><span class="hl-rose">地雷</span> 一路往下講，聽完就忘</div>
               <div><span class="hl-green">解方</span> 默念關鍵字，真正進腦袋</div>
             </div>
           </button>
 
-          <button type="button" data-toggle-card class="text-left p-5 rounded-2xl box-green cursor-pointer space-y-2.5 transition">
-            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl tag-green font-black text-lg">03</span>
+          <button type="button" data-toggle-card class="text-left p-5 rounded-2xl box-neutral hover:border-[var(--primary)] cursor-pointer space-y-2.5 transition">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl tag-blue font-black text-lg">03</span>
             <h3 class="slide-point text-xl sm:text-2xl font-black">自由探索交流</h3>
-            <p class="text-base sm:text-lg font-bold">留 <span class="hl-green">5 分鐘</span> 鎖定需求自己逛</p>
+            <p class="text-base sm:text-lg font-bold">留 <strong>5 分鐘</strong> 鎖定需求自己逛</p>
             <div class="card-detail hidden pt-2.5 border-t border-[var(--border)] text-sm space-y-1.5">
               <div><span class="hl-rose">地雷</span> 只聽不動手，回班用不上</div>
               <div><span class="hl-green">解方</span> 探索後回來分享收穫與疑惑</div>
@@ -370,14 +364,14 @@
             <button type="button" data-vote="1" class="vote-card p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--warning)] text-left cursor-pointer transition">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-lg sm:text-xl font-black">② 找重點</span>
-                <span class="vote-count text-sm font-mono font-bold px-2.5 py-0.5 rounded-full soft-amber">0 票</span>
+                <span class="vote-count text-sm font-mono font-bold px-2.5 py-0.5 rounded-full soft-blue">0 票</span>
               </div>
               <div class="text-sm text-[var(--muted-foreground)] mt-1">抓訊息、找文本證據</div>
             </button>
             <button type="button" data-vote="2" class="vote-card p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--success)] text-left cursor-pointer transition">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-lg sm:text-xl font-black">③ 說得出</span>
-                <span class="vote-count text-sm font-mono font-bold px-2.5 py-0.5 rounded-full soft-green">0 票</span>
+                <span class="vote-count text-sm font-mono font-bold px-2.5 py-0.5 rounded-full soft-blue">0 票</span>
               </div>
               <div class="text-sm text-[var(--muted-foreground)] mt-1">用自己的話摘要與表達</div>
             </button>
@@ -432,17 +426,17 @@
 
             <!-- Two Huge Color-Coded Deconstruction Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div class="p-5 rounded-2xl box-amber space-y-2">
+              <div class="p-5 rounded-2xl box-neutral space-y-2">
                 <div class="flex items-center gap-2.5">
-                  <span class="w-10 h-10 rounded-xl tag-amber font-black text-xl flex items-center justify-center">得</span>
+                  <span class="w-10 h-10 rounded-xl tag-blue font-black text-xl flex items-center justify-center">得</span>
                   <span class="text-xl font-black">得到知識・涵養品德</span>
                 </div>
                 <p class="text-base text-[var(--muted-foreground)] font-medium m-0">透過閱讀成長，成為良善的人</p>
               </div>
 
-              <div class="p-5 rounded-2xl box-purple space-y-2">
+              <div class="p-5 rounded-2xl box-neutral space-y-2">
                 <div class="flex items-center gap-2.5">
-                  <span class="w-10 h-10 rounded-xl tag-purple font-black text-xl flex items-center justify-center">報</span>
+                  <span class="w-10 h-10 rounded-xl tag-blue font-black text-xl flex items-center justify-center">報</span>
                   <span class="text-xl font-black">不只是報紙，是系統</span>
                 </div>
                 <p class="text-base text-[var(--muted-foreground)] font-medium m-0"><strong>N 個平台</strong>＝文本 × 任務 × 工具 × 支援</p>
@@ -472,7 +466,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div class="lg:col-span-7 space-y-3.5 min-w-0">
-            <div class="p-5 rounded-2xl box-green recall-item cursor-pointer flex items-center gap-4" data-recall="0">
+            <div class="p-5 rounded-2xl box-neutral recall-item cursor-pointer flex items-center gap-4" data-recall="0">
               <span class="w-12 h-12 rounded-2xl tag-green font-black text-2xl flex items-center justify-center shrink-0">1</span>
               <div class="min-w-0">
                 <h3 class="slide-point text-2xl sm:text-3xl font-black recall-title">不求一次全懂</h3>
@@ -491,7 +485,7 @@
               </div>
             </div>
 
-            <div class="p-5 rounded-2xl box-purple recall-item cursor-pointer flex items-center gap-4" data-recall="2">
+            <div class="p-5 rounded-2xl box-neutral recall-item cursor-pointer flex items-center gap-4" data-recall="2">
               <span class="w-12 h-12 rounded-2xl tag-purple font-black text-2xl flex items-center justify-center shrink-0">3</span>
               <div class="min-w-0">
                 <h3 class="slide-point text-2xl sm:text-3xl font-black recall-title">登入擁有更多</h3>
@@ -524,7 +518,7 @@
         <div>
           <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold tag-blue">先停住滑鼠・看結構</span>
           <h2 class="slide-h2 text-2xl sm:text-4xl font-black mt-1.5">
-            首頁實練 <span class="hl-blue">上下左右</span>，定位 <span class="hl-purple">5</span>-<span class="hl-green">5</span>-<span class="hl-amber">5</span>
+            首頁實練 <span class="hl-blue">上下左右</span>，定位三個五（5-5-5）
           </h2>
         </div>
 
@@ -545,7 +539,7 @@
           </div>
 
           <div class="lg:col-span-5 space-y-3.5 min-w-0">
-            <div class="p-4 rounded-2xl box-purple bar-purple">
+            <div class="p-4 rounded-2xl box-neutral bar-blue">
               <div class="flex items-center justify-between">
                 <span class="text-xl font-black">① 五大文本</span>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold tag-purple">找內容</span>
@@ -553,7 +547,7 @@
               <div class="text-base font-bold mt-1">期刊・經典・闖關・卡牌・課程</div>
             </div>
 
-            <div class="p-4 rounded-2xl box-green bar-green">
+            <div class="p-4 rounded-2xl box-neutral bar-blue">
               <div class="flex items-center justify-between">
                 <span class="text-xl font-black">② 五大功能</span>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold tag-green">串互動</span>
@@ -561,7 +555,7 @@
               <div class="text-base font-bold mt-1">日曆・作品・共學・學生／教師檔案</div>
             </div>
 
-            <div class="p-4 rounded-2xl box-amber bar-amber">
+            <div class="p-4 rounded-2xl box-neutral bar-blue">
               <div class="flex items-center justify-between">
                 <span class="text-xl font-black">③ 五大支援</span>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold tag-amber">找方法</span>
@@ -654,13 +648,13 @@
         <div>
           <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold tag-green">往下滑覽</span>
           <h2 class="slide-h2 text-2xl sm:text-4xl font-black mt-1.5">
-            <span class="hl-green">五大功能</span> × <span class="hl-amber">五大支援</span> × <span class="hl-rose">頁尾寶藏</span>
+            五大功能、五大支援與 <span class="hl-amber">頁尾寶藏</span>
           </h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="p-4 sm:p-5 rounded-2xl box-green space-y-2.5">
-            <div class="text-lg font-black" style="color:var(--success)">② 五大功能（互動歷程）</div>
+          <div class="p-4 sm:p-5 rounded-2xl box-neutral space-y-2.5">
+            <div class="text-lg font-black" class="text-[var(--primary)]">② 五大功能（互動歷程）</div>
             <div class="flex flex-wrap gap-2 text-base font-extrabold">
               <span class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">1. 閱讀日曆</span>
               <span class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">2. 多元作品回傳</span>
@@ -670,8 +664,8 @@
             </div>
           </div>
 
-          <div class="p-4 sm:p-5 rounded-2xl box-amber space-y-2.5">
-            <div class="text-lg font-black" style="color:var(--warning)">③ 五大支援（教學後盾）</div>
+          <div class="p-4 sm:p-5 rounded-2xl box-neutral space-y-2.5">
+            <div class="text-lg font-black" class="text-[var(--primary)]">③ 五大支援（教學後盾）</div>
             <div class="flex flex-wrap gap-2 text-base font-extrabold">
               <span class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">1. 系列研習</span>
               <span class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">2. 學習影片</span>
@@ -737,24 +731,24 @@
             <div class="p-4 sm:p-5 rounded-2xl border border-[var(--border)] bg-[var(--content)] space-y-3">
               <div class="text-lg font-black">《我不只自己閱讀，也能陪別人閱讀》</div>
               <div class="grid grid-cols-3 gap-2.5 text-center">
-                <div class="p-3 rounded-xl box-blue">
-                  <div class="text-3xl sm:text-4xl font-black" style="color:var(--chart-1)">5</div>
+                <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                  <div class="text-3xl sm:text-4xl font-black text-[var(--primary)]">5</div>
                   <div class="text-sm font-extrabold">看圖瀏覽</div>
                 </div>
-                <div class="p-3 rounded-xl box-amber">
-                  <div class="text-3xl sm:text-4xl font-black" style="color:var(--warning)">3</div>
+                <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                  <div class="text-3xl sm:text-4xl font-black text-[var(--primary)]">3</div>
                   <div class="text-sm font-extrabold">挑選細讀</div>
                 </div>
-                <div class="p-3 rounded-xl box-green">
-                  <div class="text-3xl sm:text-4xl font-black" style="color:var(--success)">1</div>
+                <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                  <div class="text-3xl sm:text-4xl font-black text-[var(--primary)]">1</div>
                   <div class="text-sm font-extrabold">練習分享</div>
                 </div>
               </div>
             </div>
 
             <div class="p-4 rounded-xl box-green text-base font-bold space-y-1.5">
-              <div><span class="hl-green">全齡活用</span> 國小陪學弟妹・國高中同儕推薦・親子共讀</div>
-              <div><span class="hl-rose">欣希金句</span> 形式相同、內容不同，<strong>做 3 次以上</strong>！</div>
+              <div><strong>全齡活用：</strong> 國小陪學弟妹・國高中同儕推薦・親子共讀</div>
+              <div><strong>教學心法：</strong> 形式相同、內容不同，<strong>做 3 次以上</strong>！</div>
             </div>
           </div>
         </div>
@@ -789,17 +783,17 @@
               </button>
             </div>
             <div class="grid grid-cols-3 gap-2.5 text-center">
-              <div class="p-3 rounded-xl box-blue font-extrabold text-sm sm:text-base">頂列：回總入口／切各島</div>
-              <div class="p-3 rounded-xl box-purple font-extrabold text-sm sm:text-base">次列：專欄列表（目次）</div>
-              <div class="p-3 rounded-xl box-amber font-extrabold text-sm sm:text-base">右側：1～5 星僅供參考</div>
+              <div class="p-3 rounded-xl box-neutral font-bold text-sm sm:text-base">頂列：回總入口／切各島</div>
+              <div class="p-3 rounded-xl box-neutral font-bold text-sm sm:text-base">次列：專欄列表（目次）</div>
+              <div class="p-3 rounded-xl box-neutral font-bold text-sm sm:text-base">右側：1～5 星僅供參考</div>
             </div>
           </div>
 
           <!-- Big Friday Riddle Flip Simulator -->
           <div class="lg:col-span-5 space-y-3.5 min-w-0">
-            <div class="p-5 rounded-2xl box-rose space-y-4">
+            <div class="p-5 rounded-2xl box-primary space-y-4">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-sm font-black" style="color:var(--chart-5)">每週五新刊・翻牌彩蛋</span>
+                <span class="text-sm font-black" class="text-[var(--primary)]">每週五新刊・翻牌彩蛋</span>
                 <div class="flex gap-1">
                   <button type="button" data-riddle="0" class="riddle-tab pill-btn is-active px-2.5 py-0.5 rounded-full text-xs font-bold cursor-pointer">第 82 期</button>
                   <button type="button" data-riddle="1" class="riddle-tab pill-btn px-2.5 py-0.5 rounded-full text-xs font-bold cursor-pointer">第 94 期</button>
@@ -831,7 +825,7 @@
           <div>
             <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold tag-purple">迷路就滑「專欄列表」</span>
             <h2 class="slide-h2 text-2xl sm:text-4xl font-black mt-1.5">
-              六大專欄 <span class="hl-purple">跨科找文</span> ＋ <span class="hl-amber">悅讀挑戰</span>
+              六大專欄找好文 ＋ <span class="hl-blue">悅讀挑戰</span>
             </h2>
           </div>
 
@@ -852,21 +846,21 @@
             <div class="text-sm font-semibold text-[var(--muted-foreground)] mt-1">當期核心主題深度文</div>
           </div>
 
-          <div class="col-card p-4 rounded-xl box-blue transition" data-tags="science,social,lang">
+          <div class="col-card p-4 rounded-xl box-neutral transition" data-tags="science,social,lang">
             <div class="text-lg font-black">② 學習啟航館</div>
             <div class="flex flex-wrap gap-1.5 mt-2 text-sm font-extrabold">
-              <span class="hl-green">自然旅程</span>
-              <span class="hl-blue">社會探尋</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">自然旅程</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">社會探尋</span>
               <span class="hl-amber">★ 悅讀挑戰</span>
             </div>
           </div>
 
-          <div class="col-card p-4 rounded-xl box-green transition" data-tags="parent,art,science,social">
+          <div class="col-card p-4 rounded-xl box-neutral transition" data-tags="parent,art,science,social">
             <div class="text-lg font-black">③ 創思研究院</div>
             <div class="flex flex-wrap gap-1.5 mt-2 text-sm font-extrabold">
-              <span class="hl-rose">教育祕方（家長）</span>
-              <span class="hl-purple">知識漫畫</span>
-              <span class="hl-green">SDGs</span>
+              <span class="px-2 py-0.5 rounded soft-blue">教育祕方（家長）</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">知識漫畫</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">SDGs</span>
             </div>
           </div>
 
@@ -887,10 +881,10 @@
         </div>
 
         <!-- Big Star-Level Differentiation Switcher (3 vs ? vs 7 Questions) -->
-        <div class="p-4 sm:p-5 rounded-2xl box-amber space-y-3">
+        <div class="p-4 sm:p-5 rounded-2xl box-primary space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="text-lg sm:text-xl font-black">
-              「悅讀挑戰」亮點：<span class="hl-amber">同篇名・不同星等・現成題目！</span>
+              「悅讀挑戰」亮點：同篇名・不同星等・附現成題目
             </div>
             <div class="flex gap-1.5" id="star-tabs">
               <button type="button" data-star="1" class="pill-btn is-active px-3.5 py-1 rounded-full text-sm font-extrabold cursor-pointer">★ 一星</button>
@@ -911,7 +905,7 @@
         <div>
           <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold tag-rose">文章工具亮點</span>
           <h2 class="slide-h2 text-2xl sm:text-4xl font-black mt-1.5">
-            文章工具箱：<span class="hl-blue">注音・詞典</span> ＋ <span class="hl-rose">雙聲道朗讀</span>
+            文章工具箱：注音、詞典與 <span class="hl-blue">雙聲道朗讀</span>
           </h2>
         </div>
 
@@ -933,7 +927,7 @@
 
           <div class="lg:col-span-5 space-y-4 min-w-0">
             <!-- Dual Voice Toggle -->
-            <div class="p-4 sm:p-5 rounded-2xl box-rose space-y-3">
+            <div class="p-4 sm:p-5 rounded-2xl box-primary space-y-3">
               <div class="text-lg font-black">點「播放設定」切換兩種聲音</div>
               <div class="grid grid-cols-2 gap-2.5" id="voice-tabs">
                 <button type="button" data-voice="ai" class="pill-btn is-active p-3 rounded-xl font-extrabold text-base cursor-pointer">🤖 系統 AI</button>
@@ -944,9 +938,9 @@
 
             <!-- 3 Bottom-of-Article Gems -->
             <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--content)] space-y-2 text-base font-bold">
-              <div><span class="hl-purple">文末標籤</span> 點一下→看所有相關文</div>
-              <div><span class="hl-blue">作者名字</span> 點一下→看同作者全集</div>
-              <div><span class="hl-green">護眼提醒</span> 20 分鐘起立動一動（優化中）</div>
+              <div><strong>文末標籤：</strong> 點一下→看所有相關文</div>
+              <div><strong>作者名字：</strong> 點一下→看同作者全集</div>
+              <div><strong>護眼提醒：</strong> 20 分鐘起立動一動（優化中）</div>
             </div>
           </div>
         </div>
@@ -986,8 +980,8 @@
 
           <div class="lg:col-span-5 space-y-4 min-w-0">
             <div id="cal-month-card" class="p-5 rounded-2xl box-green space-y-3"></div>
-            <div class="p-4 rounded-xl box-amber text-base font-bold">
-              <span class="hl-amber">省力一指令</span> 每月看閱讀日曆 1 篇，系統自動留瀏覽紀錄！
+            <div class="p-4 rounded-xl box-neutral text-base font-bold">
+              <strong>省力一指令：</strong> 每月看閱讀日曆 1 篇，系統自動留瀏覽紀錄！
             </div>
           </div>
         </div>
@@ -1026,7 +1020,7 @@
           </div>
 
           <div class="lg:col-span-7 flex flex-col justify-between gap-3.5 min-w-0">
-            <div class="p-5 rounded-2xl box-blue bar-blue flex items-center gap-4">
+            <div class="p-5 rounded-2xl box-neutral bar-blue flex items-center gap-4">
               <span class="w-11 h-11 rounded-xl tag-blue font-black text-xl flex items-center justify-center shrink-0">01</span>
               <div>
                 <div class="text-xl sm:text-2xl font-black">我找到的資源是……</div>
@@ -1034,7 +1028,7 @@
               </div>
             </div>
 
-            <div class="p-5 rounded-2xl box-green bar-green flex items-center gap-4">
+            <div class="p-5 rounded-2xl box-neutral bar-blue flex items-center gap-4">
               <span class="w-11 h-11 rounded-xl tag-green font-black text-xl flex items-center justify-center shrink-0">02</span>
               <div>
                 <div class="text-xl sm:text-2xl font-black">我準備讓學生……</div>
@@ -1042,8 +1036,8 @@
               </div>
             </div>
 
-            <div class="p-5 rounded-2xl box-amber bar-amber flex items-center gap-4">
-              <span class="w-11 h-11 rounded-xl tag-amber font-black text-xl flex items-center justify-center shrink-0">03</span>
+            <div class="p-5 rounded-2xl box-neutral bar-blue flex items-center gap-4">
+              <span class="w-11 h-11 rounded-xl tag-blue font-black text-xl flex items-center justify-center shrink-0">03</span>
               <div>
                 <div class="text-xl sm:text-2xl font-black">我還想釐清……</div>
                 <div class="text-base font-semibold text-[var(--muted-foreground)]">鄰座交流，回大場一起解惑</div>
@@ -1062,7 +1056,7 @@
         <div>
           <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold tag-green">四步帶回教室</span>
           <h2 class="slide-h2 text-2xl sm:text-4xl font-black mt-1.5">
-            <span class="hl-blue">看結構</span> → <span class="hl-amber">找入口</span> → <span class="hl-purple">選資源</span> → <span class="hl-green">實際用</span>
+            看結構 → 找入口 → 選資源 → <span class="hl-blue">實際開始用</span>
           </h2>
         </div>
 
@@ -1104,21 +1098,21 @@
           </div>
 
           <div class="lg:col-span-5 space-y-3 min-w-0">
-            <a href="https://newsy365.com/" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl box-blue no-underline text-[var(--foreground)]">
-              <div><div class="text-lg font-black">得報總平台</div><div class="font-mono text-sm font-bold" style="color:var(--chart-1)">newsy365.com/</div></div>
-              <span class="text-xl font-black">↗</span>
+            <a href="https://newsy365.com/" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl box-neutral hover:border-[var(--primary)] no-underline text-[var(--foreground)] transition">
+              <div><div class="text-lg font-bold">得報總平台</div><div class="font-mono text-sm font-bold text-[var(--primary)]">newsy365.com/</div></div>
+              <span class="text-xl font-bold text-[var(--primary)]">↗</span>
             </a>
-            <a href="https://newsy365.com/templates" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl box-amber no-underline text-[var(--foreground)]">
-              <div><div class="text-lg font-black">範本素材</div><div class="font-mono text-sm font-bold" style="color:var(--warning)">newsy365.com/templates</div></div>
-              <span class="text-xl font-black">↗</span>
+            <a href="https://newsy365.com/templates" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl box-neutral hover:border-[var(--primary)] no-underline text-[var(--foreground)] transition">
+              <div><div class="text-lg font-bold">範本素材</div><div class="font-mono text-sm font-bold text-[var(--primary)]">newsy365.com/templates</div></div>
+              <span class="text-xl font-bold text-[var(--primary)]">↗</span>
             </a>
-            <a href="https://articles.newsy365.com/" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl box-purple no-underline text-[var(--foreground)]">
-              <div><div class="text-lg font-black">期刊島</div><div class="font-mono text-sm font-bold" style="color:var(--chart-4)">articles.newsy365.com/</div></div>
-              <span class="text-xl font-black">↗</span>
+            <a href="https://articles.newsy365.com/" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl box-neutral hover:border-[var(--primary)] no-underline text-[var(--foreground)] transition">
+              <div><div class="text-lg font-bold">期刊島</div><div class="font-mono text-sm font-bold text-[var(--primary)]">articles.newsy365.com/</div></div>
+              <span class="text-xl font-bold text-[var(--primary)]">↗</span>
             </a>
-            <a href="https://newsy365.com/videos" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl box-green no-underline text-[var(--foreground)]">
-              <div><div class="text-lg font-black">學習影片</div><div class="font-mono text-sm font-bold" style="color:var(--success)">newsy365.com/videos</div></div>
-              <span class="text-xl font-black">↗</span>
+            <a href="https://newsy365.com/videos" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl box-neutral hover:border-[var(--primary)] no-underline text-[var(--foreground)] transition">
+              <div><div class="text-lg font-bold">學習影片</div><div class="font-mono text-sm font-bold text-[var(--primary)]">newsy365.com/videos</div></div>
+              <span class="text-xl font-bold text-[var(--primary)]">↗</span>
             </a>
           </div>
         </div>
@@ -1217,31 +1211,31 @@
 
     const PACING_DATA = {
       "20": [
-        { t: "0–4 分", title: "無痕＋歡迎引導", color: "box-blue" },
-        { t: "4–12 分", title: "5-5-5＋頁尾重播", color: "box-purple" },
-        { t: "12–16 分", title: "範本素材快覽", color: "box-amber" },
-        { t: "16–20 分", title: "4 分鐘自由探索", color: "box-green" }
+        { t: "0–4 分", title: "無痕＋歡迎引導", color: "box-neutral" },
+        { t: "4–12 分", title: "5-5-5＋頁尾重播", color: "box-neutral" },
+        { t: "12–16 分", title: "範本素材快覽", color: "box-neutral" },
+        { t: "16–20 分", title: "4 分鐘自由探索", color: "box-neutral" }
       ],
       "50": [
-        { t: "0–12 分", title: "引導＋5-5-5 總覽", color: "box-blue" },
-        { t: "12–22 分", title: "範本＋日曆入口", color: "box-amber" },
-        { t: "22–38 分", title: "期刊島＋文章實作", color: "box-purple" },
-        { t: "38–50 分", title: "探索＋行動宣言", color: "box-green" }
+        { t: "0–12 分", title: "引導＋5-5-5 總覽", color: "box-neutral" },
+        { t: "12–22 分", title: "範本＋日曆入口", color: "box-neutral" },
+        { t: "22–38 分", title: "期刊島＋文章實作", color: "box-neutral" },
+        { t: "38–50 分", title: "探索＋行動宣言", color: "box-neutral" }
       ],
       "60": [
-        { t: "0–15 分", title: "心法＋引導＋島配對", color: "box-blue" },
-        { t: "15–28 分", title: "頁尾→範本 5-3-1", color: "box-amber" },
-        { t: "28–48 分", title: "期刊島＋朗讀＋日曆", color: "box-purple" },
-        { t: "48–60+ 分", title: "5 分探索＋行動卡", color: "box-green" }
+        { t: "0–15 分", title: "心法＋引導＋島配對", color: "box-neutral" },
+        { t: "15–28 分", title: "頁尾→範本 5-3-1", color: "box-neutral" },
+        { t: "28–48 分", title: "期刊島＋朗讀＋日曆", color: "box-neutral" },
+        { t: "48–60+ 分", title: "5 分探索＋行動卡", color: "box-neutral" }
       ]
     };
 
     const HOTSPOTS = {
       home: [
         '<span class="hl-blue">① 左上角</span> 認明「得報 DewPost ReadLab」注音標誌',
-        '<span class="hl-purple">② 上方橫式選單（左→右）</span> 五大文本・五大功能・五大支援・閱讀日曆・登入',
-        '<span class="hl-amber">③ 中央船長貓</span> 確認核心定位：閱讀能力養成的學習系統',
-        '<span class="hl-green">④ 由上到下</span> 往下滑，先定位三個五區塊，暫不點進去！'
+        '<span class="hl-blue">② 上方橫式選單（左→右）</span> 五大文本・五大功能・五大支援・閱讀日曆・登入',
+        '<span class="hl-blue">③ 中央船長貓</span> 確認核心定位：閱讀能力養成的學習系統',
+        '<span class="hl-blue">④ 由上到下</span> 往下滑，先定位三個五區塊，暫不點進去！'
       ],
       footer: [
         '<span class="hl-rose">① ⭐ 重新觀看歡迎引導</span> 教學想重播引導畫面，滑到底點這裡！',
@@ -1251,9 +1245,9 @@
       ],
       article: [
         '<span class="hl-blue">① 閱讀工具列</span> 筆記・詞典・朗讀・注音開關・其它設定',
-        '<span class="hl-purple">② 匯出・分享・收藏</span> 分享免登入；收藏需登入綁個人帳號',
+        '<span class="hl-blue">② 匯出・分享・收藏</span> 分享免登入；收藏需登入綁個人帳號',
         '<span class="hl-rose">③ 底部朗讀＋播放設定</span> 切換「系統 AI 朗讀」與「真人共同朗讀」！',
-        '<span class="hl-green">④ 頂部投稿入口</span> 朗讀投稿開麥啦（聲音）・我是得報小創客（文字）'
+        '<span class="hl-blue">④ 頂部投稿入口</span> 朗讀投稿開麥啦（聲音）・我是得報小創客（文字）'
       ]
     };
 
@@ -1511,7 +1505,7 @@
 
     // Act 8 Template shots
     const tplCaps = {
-      templates: '<span class="hl-amber">4 大用途</span> 邀請推廣・教學帶領・<span class="hl-blue">學生學習用</span>・成果整理 → 依對象篩 <span class="hl-green">國小／國中／高中／通用</span>！',
+      templates: '<strong>4 大用途：</strong>邀請推廣・教學帶領・<span class="hl-blue">學生學習用</span>・成果整理 → 依對象篩選 <strong>國小／國中／高中／通用</strong>',
       template_detail: '<span class="hl-rose">右上角一鍵匯出</span> 下載 PDF ・ 下載 Word ・ 匯出 Google Docs（免登入先用！）'
     };
     document.querySelectorAll('#tpl-shot-tabs button').forEach(btn => {
@@ -1664,7 +1658,7 @@
       const p = document.getElementById('act-practice').value.trim() || '＿＿';
       const a = document.getElementById('act-artifact').value.trim() || '＿＿';
       document.getElementById('action-sentence').innerHTML =
-        `我想讓 <span class="hl-blue">${c}</span>，使用 <span class="hl-amber">${r}</span>，練習 <span class="hl-purple">${p}</span>，留下 <span class="hl-green">${a}</span>！`;
+        `我想陪 <span class="hl-blue">${c}</span>，使用 <strong class="text-[var(--primary)]">${r}</strong>，練習 ${p}，留下 ${a}！`;
     }
     ['act-class', 'act-resource', 'act-practice', 'act-artifact'].forEach(id => {
       document.getElementById(id).addEventListener('input', updateAction);
