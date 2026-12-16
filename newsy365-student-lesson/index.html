@@ -148,7 +148,8 @@
     .act-panel { display: none; animation: fadeUp 0.22s ease-out; }
     .act-panel.is-active { display: block; }
     body.mode-all .act-panel { display: block; margin-bottom: 2rem; }
-    body.mode-all #slide-nav-footer { display: none; }
+    body.mode-all .slide-pager { display: none; }
+    body.mode-all .mode-all-label { display: flex; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(6px); }
@@ -188,62 +189,16 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
 
   <!-- ======================================================================
-       COMPACT STICKY TOP BAR
+       SLIM TOP PROGRESS BAR
        ====================================================================== -->
-  <header id="top-chrome" class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
-    <div class="h-1.5 w-full bg-[var(--border)]">
-      <div id="progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 10%"></div>
-    </div>
-
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span id="brand-logo-badge" class="inline-flex items-center justify-center w-8 h-8 rounded-lg font-extrabold text-base shrink-0">得</span>
-        <div class="min-w-0 flex items-center gap-2">
-          <span class="font-extrabold text-sm sm:text-base truncate">得報課堂實戰｜國中閱讀課</span>
-          <span id="act-counter" class="text-xs font-mono font-bold tabular-nums px-2 py-0.5 rounded-full tag-primary shrink-0">01 / 10</span>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-theme" type="button" title="切換淺色／深色主題"
-          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">
-          <span id="theme-label">🌙</span>
-        </button>
-
-        <button id="btn-font" type="button" title="切換投影大字體"
-          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">
-          <span id="font-label">字體＋</span>
-        </button>
-
-        <button id="btn-outline" type="button" title="10 幕目錄 (G)"
-          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
-          <span class="hidden sm:inline">目錄</span>
-        </button>
-
-        <button id="btn-notes" type="button" title="教師口播備忘 (N)"
-          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          <span class="hidden sm:inline">教師備忘</span>
-        </button>
-
-        <button id="btn-mode" type="button" title="切換單頁簡報／全部總覽"
-          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">
-          <span id="mode-label">總覽</span>
-        </button>
-
-        <button id="btn-print" type="button" title="列印或匯出 PDF"
-          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">
-          <span>PDF</span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <div id="top-chrome" class="sticky top-0 z-30 h-1.5 w-full bg-[var(--border)]">
+    <div id="progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 10%"></div>
+  </div>
 
   <!-- ======================================================================
        MAIN STAGE (10 Acts · 45-Minute Junior High Class Version)
        ====================================================================== -->
-  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-24">
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-28 sm:pb-24">
 
     <!-- ====================================================================
          ACT 01｜開場（2 分｜0–2 分）
@@ -920,19 +875,65 @@
   </main>
 
   <!-- ======================================================================
-       BOTTOM NAVIGATION BAR
+       UNIFIED BOTTOM DOCK (Pager + Classroom Toolbar)
        ====================================================================== -->
-  <footer id="slide-nav-footer" class="fixed bottom-0 inset-x-0 z-20 border-t border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-      <button id="btn-prev" type="button" class="inline-flex items-center gap-1 px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-sm font-extrabold disabled:opacity-40 cursor-pointer">
-        ← <span class="hidden sm:inline">上一幕</span>
-      </button>
+  <footer id="slide-nav-footer" class="fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-2.5 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Slide Pager -->
+      <div class="slide-pager flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <span id="brand-logo-badge" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-lg font-extrabold text-sm shrink-0">得</span>
+        <button id="btn-prev" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs sm:text-sm font-extrabold disabled:opacity-40 cursor-pointer">
+          ← <span class="hidden sm:inline">上一幕</span>
+        </button>
 
-      <div id="nav-dots" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-1"></div>
+        <span id="act-counter" class="text-xs font-mono font-bold tabular-nums px-2 py-1 rounded-full tag-primary shrink-0">01 / 10</span>
+        <div id="nav-dots" class="hidden md:flex items-center gap-1.5 overflow-x-auto no-scrollbar px-1"></div>
 
-      <button id="btn-next" type="button" class="inline-flex items-center gap-1 px-4 py-2 rounded-xl btn-primary text-sm font-extrabold disabled:opacity-40 cursor-pointer">
-        <span class="hidden sm:inline">下一幕</span> →
-      </button>
+        <button id="btn-next" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-lg btn-primary text-xs sm:text-sm font-extrabold disabled:opacity-40 cursor-pointer">
+          <span class="hidden sm:inline">下一幕</span> →
+        </button>
+      </div>
+
+      <!-- Left (Overview Mode Only) -->
+      <div class="mode-all-label hidden items-center gap-2 text-xs sm:text-sm font-extrabold min-w-0">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg btn-primary font-extrabold text-xs shrink-0">得</span>
+        <span class="truncate">得報課堂實戰｜總覽模式</span>
+      </div>
+
+      <!-- Right: Classroom Toolbar -->
+      <div class="toolbar-actions flex flex-wrap items-center gap-1 sm:gap-1.5 shrink-0 max-w-full">
+        <button id="btn-theme" type="button" title="切換淺色／深色主題"
+          class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">
+          <span id="theme-label">🌙</span>
+        </button>
+
+        <button id="btn-font" type="button" title="切換投影大字體"
+          class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">
+          <span id="font-label">字體＋</span>
+        </button>
+
+        <button id="btn-outline" type="button" title="10 幕目錄 (G)"
+          class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span class="hidden sm:inline">目錄</span>
+        </button>
+
+        <button id="btn-notes" type="button" title="教師口播備忘 (N)"
+          class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="hidden sm:inline">教師備忘</span>
+        </button>
+
+        <button id="btn-mode" type="button" title="切換單頁簡報／全部總覽"
+          class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">
+          <span id="mode-label">總覽</span>
+        </button>
+
+        <button id="btn-print" type="button" title="列印或匯出 PDF"
+          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">
+          <span>PDF</span>
+        </button>
+      </div>
     </div>
   </footer>
 
