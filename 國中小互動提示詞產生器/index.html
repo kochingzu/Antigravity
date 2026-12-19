@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>國中小教學互動網頁提示詞產生器 | 原架構設計：陳佳釧老師（國中小雙階段改版）</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Zen Maru Gothic & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            morandi: {
+              rose: '#D8A49B',
+              'rose-light': '#F5EBE9',
+              sage: '#8E9E8C',
+              'sage-light': '#EBF0EA',
+              'sage-dark': '#697B67',
+              blue: '#8CA0B3',
+              'blue-light': '#E9EFF4',
+              'blue-dark': '#677C91',
+              oatmeal: '#F6F3EE',
+              sand: '#E3DAC9',
+              khaki: '#C2B69D',
+              slate: '#545E65',
+              dark: '#3C454B'
+            }
+          },
+          fontFamily: {
+            maru: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'cursive', 'sans-serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      background-color: #F8F6F2;
+      color: #3C454B;
+      touch-action: manipulation;
+    }
+    body.stage-junior {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #F4F6F8;
+    }
+    /* Custom clean scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1ECE4;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7BEAE;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A89F8F;
+    }
+    .morandi-shadow {
+      box-shadow: 0 10px 25px -5px rgba(84, 94, 101, 0.08), 0 8px 10px -6px rgba(84, 94, 101, 0.04);
+    }
+    .check-card input:checked + div {
+      border-color: #8E9E8C;
+      background-color: #F3F7F2;
+      box-shadow: 0 0 0 2px #8E9E8C;
+    }
+    .radio-card input:checked + div {
+      border-color: #D8A49B;
+      background-color: #FAF4F3;
+      box-shadow: 0 0 0 2px #D8A49B;
+    }
+    body.stage-junior .check-card input:checked + div {
+      border-color: #677C91;
+      background-color: #EDF2F6;
+      box-shadow: 0 0 0 2px #677C91;
+    }
+    body.stage-junior .radio-card input:checked + div {
+      border-color: #8CA0B3;
+      background-color: #E9EFF4;
+      box-shadow: 0 0 0 2px #8CA0B3;
+    }
+    .radio-card-junior input:checked + div {
+      border-color: #677C91;
+      background-color: #E9EFF4;
+      box-shadow: 0 0 0 2px #677C91;
+      color: #2F3E4E;
+    }
+    .quiz-chip input:checked + div {
+      border-color: #8E9E8C;
+      background-color: #F3F7F2;
+      box-shadow: 0 0 0 1.5px #8E9E8C;
+    }
+    body.stage-junior .quiz-chip input:checked + div {
+      border-color: #677C91;
+      background-color: #EDF2F6;
+      box-shadow: 0 0 0 1.5px #677C91;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-morandi-rose/30 overflow-x-hidden">
+
+  <!-- Header -->
+  <header class="bg-white/85 backdrop-blur-md border-b border-morandi-sand sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <div id="headerIconBox" class="w-10 h-10 rounded-2xl bg-morandi-sage text-white flex items-center justify-center shadow-md text-lg transition-colors">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-2xl font-black text-morandi-dark tracking-wide flex flex-wrap items-center gap-2">
+            國中小互動教材提示詞產生器
+            <span id="stageHeaderBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-morandi-sage-light text-morandi-sage-dark border border-morandi-sage/40 transition-colors">
+              國小模式 1～6 年級
+            </span>
+          </h1>
+          <p class="text-xs text-morandi-slate">一鍵選配學制、年級、分科、架構、視覺風格與互動工具，秒出對齊臺灣 108 課綱的高品質 AI 指令</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-3 py-1.5 rounded-xl bg-morandi-rose-light text-morandi-rose border border-morandi-rose/40 flex items-center gap-1.5 shadow-sm font-bold text-xs sm:text-sm">
+          <i class="fa-solid fa-pen-nib text-morandi-rose"></i> 原架構設計：陳佳釧老師
+        </span>
+        <span class="px-2.5 py-1.5 rounded-xl bg-morandi-blue-light text-morandi-blue-dark border border-morandi-blue/40 flex items-center gap-1 font-bold text-xs">
+          <i class="fa-solid fa-layer-group"></i> 國中小雙階段改版
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Presets -->
+  <div id="presetsBarContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2 w-full">
+    <div class="bg-white/80 border border-morandi-sand/80 rounded-2xl px-3.5 py-2.5 morandi-shadow flex flex-wrap items-center gap-2 text-sm">
+      <span id="presetBarLabel" class="font-bold text-morandi-dark flex items-center gap-1.5 text-xs sm:text-sm pl-1 shrink-0 whitespace-nowrap">
+        <i class="fa-solid fa-bolt text-amber-500"></i> 快速範本（國小）：
+      </span>
+      <div id="presetButtonsContainer" class="contents"></div>
+      <button type="button" onclick="resetForm()" class="ml-auto px-2.5 py-1.5 rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 text-xs transition flex items-center gap-1 shrink-0 whitespace-nowrap">
+        <i class="fa-solid fa-rotate-left"></i> 重設表單
+      </button>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full flex-grow">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: Teaching Configurations (Form) -->
+      <section class="lg:col-span-6 space-y-5">
+
+        <!-- 1. 學制、適用年級與學習領域／分科 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-morandi-sand morandi-shadow">
+          <div class="flex items-center gap-2 mb-4 border-b border-morandi-sand/60 pb-3">
+            <span class="w-7 h-7 rounded-xl bg-morandi-rose text-white text-xs font-black flex items-center justify-center">1</span>
+            <h2 class="text-lg font-bold text-morandi-dark">學制、適用年級與學習領域／分科</h2>
+          </div>
+
+          <!-- 學制雙段切換 -->
+          <div class="mb-5">
+            <label class="block text-xs font-bold text-morandi-slate uppercase tracking-wider mb-2">教學階段切換</label>
+            <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-morandi-oatmeal border border-morandi-sand/80">
+              <button type="button" id="btnStageElementary" onclick="switchStage('elementary', { applyStageDefaults: true })"
+                      class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-white text-morandi-sage-dark shadow-sm border border-morandi-sage/40">
+                <span>🎒</span> <span>國小階段（1～6 年級）</span>
+              </button>
+              <button type="button" id="btnStageJunior" onclick="switchStage('junior', { applyStageDefaults: true })"
+                      class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-morandi-slate hover:text-morandi-dark hover:bg-white/60 border border-transparent">
+                <span>🎓</span> <span>國中階段（7～9 年級）</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 動態年級勾選 -->
+          <div class="mb-5">
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-xs font-bold text-morandi-slate uppercase tracking-wider">適用年級（可複選，依單元適應度勾選）</label>
+              <button type="button" onclick="selectAllGrades()" class="text-[11px] text-morandi-sage hover:underline font-medium">全選 / 清除</button>
+            </div>
+            <div id="gradeOptionsContainer" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+          </div>
+
+          <!-- 動態學習領域／分科 -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label id="subjectSectionLabel" class="block text-xs font-bold text-morandi-slate uppercase tracking-wider">學習領域（單選）</label>
+              <span id="subjectSectionHint" class="text-[11px] text-morandi-slate">依課綱領域分類</span>
+            </div>
+            <div id="subjectOptionsContainer"></div>
+
+            <!-- 國中分科評量導向提示列 -->
+            <div id="subjectTrackBanner" class="hidden mt-3 p-3 rounded-2xl border text-xs flex flex-wrap items-center justify-between gap-2 transition-colors">
+              <div id="subjectTrackText" class="leading-relaxed"></div>
+              <button type="button" id="btnQuickWritingArch" onclick="applyWritingArchShortcut()"
+                      class="hidden px-2.5 py-1.5 rounded-xl bg-white hover:bg-morandi-blue-light text-morandi-blue-dark border border-morandi-blue/50 text-[11px] font-bold transition shrink-0 flex items-center gap-1 shadow-sm">
+                <i class="fa-solid fa-feather-pointed"></i> 一鍵套用五關寫作架構
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 網站類型與視覺風格選擇 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-morandi-sand morandi-shadow">
+          <div class="flex items-center gap-2 mb-4 border-b border-morandi-sand/60 pb-3">
+            <span class="w-7 h-7 rounded-xl bg-purple-500 text-white text-xs font-black flex items-center justify-center">2</span>
+            <h2 class="text-lg font-bold text-morandi-dark">網站架構類型與視覺風格</h2>
+          </div>
+
+          <!-- 網站類型（使用短識別碼避免長字串比對錯誤） -->
+          <div class="mb-5">
+            <label class="block text-xs font-bold text-morandi-slate uppercase tracking-wider mb-2">網站類型架構（單選）</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="webType" value="one_page" class="hidden" checked onchange="toggleCustomArch(); updateTrackBanner(); updatePrompt();">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                  <div class="text-xs font-bold text-morandi-dark flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrows-up-down text-indigo-500"></i> 一站式長滾動（One-Page）
+                  </div>
+                  <div class="text-[11px] text-morandi-slate mt-0.5">情境引導 ➔ 操作體驗 ➔ 課堂評量，一頁到底</div>
+                </div>
+              </label>
+
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="webType" value="quest" class="hidden" onchange="toggleCustomArch(); updateTrackBanner(); updatePrompt();">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                  <div class="text-xs font-bold text-morandi-dark flex items-center gap-1.5">
+                    <i class="fa-solid fa-map-location-dot text-emerald-600"></i> 闖關冒險關卡式（Quest Mode）
+                  </div>
+                  <div class="text-[11px] text-morandi-slate mt-0.5">具備關卡進度條、循序解鎖與階段里程碑</div>
+                </div>
+              </label>
+
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="webType" value="tabs" class="hidden" onchange="toggleCustomArch(); updateTrackBanner(); updatePrompt();">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                  <div class="text-xs font-bold text-morandi-dark flex items-center gap-1.5">
+                    <i class="fa-solid fa-folder-tree text-amber-600"></i> 分頁標籤導航式（Tabs Layout）
+                  </div>
+                  <div class="text-[11px] text-morandi-slate mt-0.5">頂部或側邊頁籤切換，畫面乾淨清爽無負擔</div>
+                </div>
+              </label>
+
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="webType" value="story" class="hidden" onchange="toggleCustomArch(); updateTrackBanner(); updatePrompt();">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                  <div class="text-xs font-bold text-morandi-dark flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-open-reader text-rose-500"></i>
+                    <span id="archStoryTitle">互動故事繪本式（Storybook）</span>
+                  </div>
+                  <div id="archStoryDesc" class="text-[11px] text-morandi-slate mt-0.5">繪本翻頁感、角色情境對話，低中年級最愛</div>
+                </div>
+              </label>
+
+              <label class="radio-card cursor-pointer sm:col-span-2">
+                <input type="radio" name="webType" value="dashboard" class="hidden" onchange="toggleCustomArch(); updateTrackBanner(); updatePrompt();">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition">
+                  <div class="text-xs font-bold text-morandi-dark flex items-center gap-1.5">
+                    <i class="fa-solid fa-chalkboard text-teal-600"></i> 單一聚焦操作台（Dashboard Canvas）
+                  </div>
+                  <div class="text-[11px] text-morandi-slate mt-0.5">適合智慧大螢幕投影，16:9 主操作區與儀表板緊湊集中，不需上下滾動</div>
+                </div>
+              </label>
+
+              <!-- 寫作教學引導網頁 -->
+              <label class="radio-card cursor-pointer sm:col-span-2">
+                <input type="radio" name="webType" value="writing_guided" class="hidden" onchange="toggleCustomArch(); updateTrackBanner(); updatePrompt();">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition">
+                  <div class="text-xs font-bold text-morandi-dark flex items-center gap-1.5">
+                    <i class="fa-solid fa-feather-pointed text-purple-600"></i>
+                    <span id="archWritingTitle">寫作教學引導網頁（五關階梯式引導寫作架構）</span>
+                  </div>
+                  <div id="archWritingDesc" class="text-[11px] text-morandi-slate mt-0.5">包含：審題放大鏡 ➔ 靈感九宮格 ➔ 結構建築師 ➔ 寫作魔法師 ➔ 我是小作家（一鍵組裝與輸出）</div>
+                </div>
+              </label>
+
+              <!-- 自己寫架構 -->
+              <label class="radio-card cursor-pointer sm:col-span-2">
+                <input type="radio" name="webType" value="custom" class="hidden" onchange="toggleCustomArch(); updateTrackBanner(); updatePrompt();">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition">
+                  <div class="text-xs font-bold text-morandi-dark flex items-center gap-1.5">
+                    <i class="fa-solid fa-pen-to-square text-morandi-rose"></i> 自訂頁面架構（自己寫架構）
+                  </div>
+                  <div class="text-[11px] text-morandi-slate mt-0.5">由老師自由填寫架構規劃，完全掌控章節與互動流程</div>
+                </div>
+              </label>
+            </div>
+
+            <!-- 自訂架構輸入區塊 -->
+            <div id="customArchContainer" class="hidden mt-3 p-3.5 rounded-2xl bg-morandi-oatmeal/70 border border-morandi-sand/80">
+              <label for="customArchText" class="block text-xs font-bold text-morandi-dark mb-1">
+                請輸入您自訂的網頁架構與流程說明：
+              </label>
+              <textarea id="customArchText" rows="3" oninput="updatePrompt()" placeholder="例：第一區塊先展示核心概念圖解，第二區塊為互動實驗模擬，第三區塊為情境檢核與錯題解析..." class="w-full px-3 py-2 rounded-xl border border-morandi-sand text-xs bg-white text-morandi-dark focus:outline-none focus:ring-2 focus:ring-morandi-sage/40"></textarea>
+            </div>
+
+            <!-- 標籤列縮小收合功能 -->
+            <div class="mt-3 p-3 rounded-2xl bg-morandi-oatmeal/60 border border-morandi-sand/80 flex items-center justify-between gap-3">
+              <div>
+                <label for="collapsibleNav" class="text-xs font-bold text-morandi-dark flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-compress text-indigo-500"></i> 標籤列／導航欄支援「一鍵縮小收合」模式
+                </label>
+                <p class="text-[10px] text-morandi-slate mt-0.5">提供展開／收折切換鍵，收起頂部標籤列以騰出更多垂直操作視野給電子白板投影</p>
+              </div>
+              <input type="checkbox" id="collapsibleNav" checked onchange="updatePrompt()" class="w-4 h-4 shrink-0 text-morandi-sage rounded border-morandi-sand focus:ring-morandi-sage">
+            </div>
+          </div>
+
+          <!-- 視覺風格選擇（六種風格，使用短識別碼） -->
+          <div>
+            <label class="block text-xs font-bold text-morandi-slate uppercase tracking-wider mb-2">視覺設計風格（單選，預設莫蘭迪）</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="webStyle" value="morandi" class="hidden" checked onchange="updatePrompt()">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-morandi-dark">
+                    <span class="w-3 h-3 rounded-full bg-[#8E9E8C] shrink-0"></span> 溫潤莫蘭迪風
+                  </div>
+                  <div class="text-[10px] text-morandi-slate mt-1">柔和低飽和、專注護眼</div>
+                </div>
+              </label>
+
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="webStyle" value="cartoon" class="hidden" onchange="updatePrompt()">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-morandi-dark">
+                    <span class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></span> 活潑插畫風
+                  </div>
+                  <div class="text-[10px] text-morandi-slate mt-1">明亮色彩、活潑微動態</div>
+                </div>
+              </label>
+
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="webStyle" value="minimal" class="hidden" onchange="updatePrompt()">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-morandi-dark">
+                    <span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span> 清新簡約風
+                  </div>
+                  <div class="text-[10px] text-morandi-slate mt-1">清爽白底、排版俐落專注</div>
+                </div>
+              </label>
+
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="webStyle" value="pixel" class="hidden" onchange="updatePrompt()">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-morandi-dark">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span> 像素冒險風
+                  </div>
+                  <div class="text-[10px] text-morandi-slate mt-1">RPG 遊戲感、任務與關卡</div>
+                </div>
+              </label>
+
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="webStyle" value="storybook" class="hidden" onchange="updatePrompt()">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-morandi-dark">
+                    <span class="w-3 h-3 rounded-full bg-amber-600 shrink-0"></span> 敘事紙質風
+                  </div>
+                  <div class="text-[10px] text-morandi-slate mt-1">溫暖大地色、手札沉浸感</div>
+                </div>
+              </label>
+
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="webStyle" value="scitech" class="hidden" onchange="updatePrompt()">
+                <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-morandi-dark">
+                    <span class="w-3 h-3 rounded-full bg-indigo-500 shrink-0"></span> 科技探索風
+                  </div>
+                  <div class="text-[10px] text-morandi-slate mt-1">實驗室儀表、現代感高亮</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 標題與內文字體及字級自訂 -->
+          <div class="mt-5 pt-4 border-t border-morandi-sand/60">
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-2.5">
+              <label class="text-xs font-bold text-morandi-dark uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-font text-morandi-sage"></i> 標題與內文字體／字級自訂
+              </label>
+              <span class="text-[11px] text-morandi-slate font-normal">依學制自動推薦，亦可自由微調</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- 標題字體與字級 -->
+              <div class="p-3.5 rounded-2xl bg-morandi-oatmeal/50 border border-morandi-sand/80 space-y-3">
+                <div class="flex items-center justify-between border-b border-morandi-sand/40 pb-2">
+                  <span class="text-xs font-bold text-morandi-dark flex items-center gap-1.5">
+                    <i class="fa-solid fa-heading text-morandi-rose text-xs"></i> 標題（Heading）
+                  </span>
+                  <span class="text-[10px] text-morandi-slate">頁面大標題與單元主標</span>
+                </div>
+                <div>
+                  <label for="titleFontSelect" class="block text-[11px] text-morandi-slate font-medium mb-1">標題字體家族</label>
+                  <select id="titleFontSelect" onchange="updatePrompt()" class="w-full px-2.5 py-1.5 rounded-xl border border-morandi-sand text-xs bg-white text-morandi-dark focus:outline-none focus:ring-2 focus:ring-morandi-sage/40">
+                    <option value="親和圓潤圓體（如 'Zen Maru Gothic', '圓體', sans-serif）" selected>親和圓潤圓體（Zen Maru Gothic / 圓體）</option>
+                    <option value="芫荽手寫楷書體（如 '芫荽', 'Iansui', '標楷體', serif）">芫荽手寫楷書體（芫荽 / 楷體）</option>
+                    <option value="現代清晰黑體（如 'Noto Sans TC', '微軟正黑體', sans-serif）">現代清晰黑體（Noto Sans TC / 黑體）</option>
+                    <option value="童趣活潑字體（如 'Comic Sans MS', 'Balsamiq Sans', cursive）">童趣活潑字體（Comic Sans / 活潑體）</option>
+                    <option value="由 AI 依選定視覺風格最佳化自動配置適合標題字型">由 AI 依風格最佳化自動搭配</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label for="titleFontSize" class="text-[11px] text-morandi-slate font-medium">標題字級大小</label>
+                    <span id="titleSizeDisplay" class="text-xs font-bold text-morandi-rose font-mono">44px</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="titleFontSize" type="range" min="28" max="64" step="2" value="44"
+                           oninput="syncFontSize('title', this.value)"
+                           class="w-full accent-morandi-rose h-1.5 bg-morandi-sand/60 rounded-lg cursor-pointer">
+                    <select id="titleSizePreset"
+                            onchange="syncFontSize('title', this.value)"
+                            class="text-xs px-2 py-1 rounded-xl border border-morandi-sand bg-white text-morandi-dark font-mono">
+                      <option value="32">32px</option>
+                      <option value="36">36px</option>
+                      <option value="38">38px</option>
+                      <option value="40">40px</option>
+                      <option value="44" selected>44px</option>
+                      <option value="48">48px</option>
+                      <option value="56">56px</option>
+                      <option value="custom" disabled hidden>自訂</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 內文字體與字級 -->
+              <div class="p-3.5 rounded-2xl bg-morandi-oatmeal/50 border border-morandi-sand/80 space-y-3">
+                <div class="flex items-center justify-between border-b border-morandi-sand/40 pb-2">
+                  <span class="text-xs font-bold text-morandi-dark flex items-center gap-1.5">
+                    <i class="fa-solid fa-paragraph text-morandi-blue text-xs"></i> 內文（Body Text）
+                  </span>
+                  <span class="text-[10px] text-morandi-slate">題目、選項、說明與卡片</span>
+                </div>
+                <div>
+                  <label for="bodyFontSelect" class="block text-[11px] text-morandi-slate font-medium mb-1">內文字體家族</label>
+                  <select id="bodyFontSelect" onchange="updatePrompt()" class="w-full px-2.5 py-1.5 rounded-xl border border-morandi-sand text-xs bg-white text-morandi-dark focus:outline-none focus:ring-2 focus:ring-morandi-sage/40">
+                    <option value="現代高易讀黑體（如 'Noto Sans TC', '微軟正黑體', 'PingFang TC', sans-serif）" selected>現代高易讀黑體（Noto Sans TC，高辨識度）</option>
+                    <option value="親和圓潤圓體（如 'Zen Maru Gothic', '圓體', sans-serif）">親和圓潤圓體（Zen Maru Gothic / 圓體）</option>
+                    <option value="芫荽教育楷書體（如 '芫荽', 'Iansui', '標楷體', serif）">芫荽教育楷書體（適合識字與筆畫學習）</option>
+                    <option value="由 AI 依選定視覺風格最佳化自動配置適合內文字型">由 AI 依風格最佳化自動搭配</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label for="bodyFontSize" class="text-[11px] text-morandi-slate font-medium">內文字級大小</label>
+                    <span id="bodySizeDisplay" class="text-xs font-bold text-morandi-blue font-mono">20px</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="bodyFontSize" type="range" min="14" max="32" step="1" value="20"
+                           oninput="syncFontSize('body', this.value)"
+                           class="w-full accent-morandi-blue h-1.5 bg-morandi-sand/60 rounded-lg cursor-pointer">
+                    <select id="bodySizePreset"
+                            onchange="syncFontSize('body', this.value)"
+                            class="text-xs px-2 py-1 rounded-xl border border-morandi-sand bg-white text-morandi-dark font-mono">
+                      <option value="16">16px</option>
+                      <option value="18">18px</option>
+                      <option value="20" selected>20px</option>
+                      <option value="22">22px</option>
+                      <option value="24">24px</option>
+                      <option value="custom" disabled hidden>自訂</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 單元資訊 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-morandi-sand morandi-shadow">
+          <div class="flex items-center gap-2 mb-4 border-b border-morandi-sand/60 pb-3">
+            <span class="w-7 h-7 rounded-xl bg-morandi-sage text-white text-xs font-black flex items-center justify-center">3</span>
+            <h2 class="text-lg font-bold text-morandi-dark">單元內容資訊</h2>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="unitName" class="block text-xs font-bold text-morandi-slate uppercase tracking-wider mb-1.5">
+                單元名稱 <span class="text-rose-500">*</span>
+              </label>
+              <input id="unitName" type="text" value="認識鐘面與時間（幾點與幾點半）"
+                     placeholder="例：乘法與除法 / 認識部首 / 水的三態"
+                     oninput="updatePrompt()"
+                     class="w-full px-4 py-2.5 rounded-2xl border border-morandi-sand focus:outline-none focus:ring-2 focus:ring-morandi-sage/50 text-sm bg-morandi-oatmeal/30">
+            </div>
+
+            <div>
+              <label for="unitFocus" class="block text-xs font-bold text-morandi-slate uppercase tracking-wider mb-1.5 flex flex-wrap justify-between gap-1">
+                <span>核心教學重點（選填，若無可留空由 AI 發揮）</span>
+                <span class="text-[11px] text-gray-400 font-normal">詳細重點有助於 AI 生成精準題目</span>
+              </label>
+              <textarea id="unitFocus" rows="3"
+                        placeholder="例：1. 能分辨長針（分針）與短針（時針）。2. 當分針指在 12 代表整點，指在 6 代表半點。3. 連結生活作息（例如 7:30 上學、12:00 吃午餐）。"
+                        oninput="updatePrompt()"
+                        class="w-full px-4 py-2.5 rounded-2xl border border-morandi-sand focus:outline-none focus:ring-2 focus:ring-morandi-sage/50 text-sm bg-morandi-oatmeal/30 leading-relaxed"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 互動模式（可複選，使用短識別碼） -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-morandi-sand morandi-shadow">
+          <div class="flex items-center justify-between gap-2 mb-4 border-b border-morandi-sand/60 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-morandi-blue text-white text-xs font-black flex items-center justify-center">4</span>
+              <h2 class="text-lg font-bold text-morandi-dark">互動模式（可複選組合）</h2>
+            </div>
+            <span class="text-xs text-morandi-slate bg-morandi-oatmeal px-2 py-0.5 rounded-lg border border-morandi-sand">建議選 1～3 項</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="interactionModesContainer">
+            <label class="check-card cursor-pointer block">
+              <input type="checkbox" name="interaction" value="drag_drop" class="hidden" onchange="updatePrompt()">
+              <div class="p-3 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                <div class="flex items-center gap-2 font-bold text-sm text-morandi-dark">
+                  <i class="fa-solid fa-hand-pointer text-morandi-sage"></i> 拖拉配對
+                </div>
+                <div class="text-[11px] text-morandi-slate mt-1 leading-snug">支援觸控拖曳到指定目標區</div>
+              </div>
+            </label>
+
+            <label class="check-card cursor-pointer block">
+              <input type="checkbox" name="interaction" value="sorting" class="hidden" onchange="updatePrompt()">
+              <div class="p-3 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                <div class="flex items-center gap-2 font-bold text-sm text-morandi-dark">
+                  <i class="fa-solid fa-arrow-down-1-9 text-morandi-blue"></i> 順序排列
+                </div>
+                <div class="text-[11px] text-morandi-slate mt-1 leading-snug">流程、時間或數值前後排定</div>
+              </div>
+            </label>
+
+            <label class="check-card cursor-pointer block">
+              <input type="checkbox" name="interaction" value="simulation" class="hidden" checked onchange="updatePrompt()">
+              <div class="p-3 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                <div class="flex items-center gap-2 font-bold text-sm text-morandi-dark">
+                  <i class="fa-solid fa-sliders text-amber-600"></i> 動態操作 / 探索
+                </div>
+                <div class="text-[11px] text-morandi-slate mt-1 leading-snug">推滑桿、調參數、觀察即時圖形連動</div>
+              </div>
+            </label>
+
+            <label class="check-card cursor-pointer block">
+              <input type="checkbox" name="interaction" value="memory" class="hidden" onchange="updatePrompt()">
+              <div class="p-3 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                <div class="flex items-center gap-2 font-bold text-sm text-morandi-dark">
+                  <i class="fa-regular fa-clone text-morandi-rose"></i> 記憶對對碰
+                </div>
+                <div class="text-[11px] text-morandi-slate mt-1 leading-snug">點擊翻牌，尋找配對概念</div>
+              </div>
+            </label>
+
+            <label class="check-card cursor-pointer block">
+              <input type="checkbox" name="interaction" value="flashcards" class="hidden" onchange="updatePrompt()">
+              <div class="p-3 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                <div class="flex items-center gap-2 font-bold text-sm text-morandi-dark">
+                  <i class="fa-solid fa-layer-group text-purple-400"></i> 閃示卡 / 翻轉卡
+                </div>
+                <div class="text-[11px] text-morandi-slate mt-1 leading-snug">雙面翻轉速記重要詞彙觀念</div>
+              </div>
+            </label>
+
+            <label class="check-card cursor-pointer block">
+              <input type="checkbox" name="interaction" value="categorization" class="hidden" onchange="updatePrompt()">
+              <div class="p-3 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition h-full">
+                <div class="flex items-center gap-2 font-bold text-sm text-morandi-dark">
+                  <i class="fa-solid fa-boxes-stacked text-teal-600"></i> 概念分類桶
+                </div>
+                <div class="text-[11px] text-morandi-slate mt-1 leading-snug">依屬性投遞到不同分類箱</div>
+              </div>
+            </label>
+
+            <label class="check-card cursor-pointer block sm:col-span-2">
+              <input type="checkbox" name="interaction" value="quiz" class="hidden" checked onchange="updatePrompt()">
+              <div class="p-3 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition">
+                <div class="flex items-center gap-2 font-bold text-sm text-morandi-dark">
+                  <i class="fa-solid fa-circle-question text-emerald-600"></i> 即時測驗 / 互動點選
+                </div>
+                <div class="text-[11px] text-morandi-slate mt-1 leading-snug">動態判斷、即時回饋與錯題引導解析</div>
+              </div>
+            </label>
+
+            <label class="check-card cursor-pointer block sm:col-span-2">
+              <input type="checkbox" name="interaction" value="creative_game" class="hidden" onchange="updatePrompt()">
+              <div class="p-3 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 transition">
+                <div class="flex items-center gap-2 font-bold text-sm text-morandi-dark">
+                  <i class="fa-solid fa-gamepad text-indigo-500"></i> 其他創意互動（由 AI 自由發揮）
+                </div>
+                <div class="text-[11px] text-morandi-slate mt-1 leading-snug">交由 AI 依學制成熟度與單元主題，設計專屬的趣味或情境任務</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 5. 外站嵌入、測驗題型與學習工具 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-morandi-sand morandi-shadow">
+          <div class="flex items-center gap-2 mb-4 border-b border-morandi-sand/60 pb-3">
+            <span class="w-7 h-7 rounded-xl bg-morandi-khaki text-white text-xs font-black flex items-center justify-center">5</span>
+            <h2 class="text-lg font-bold text-morandi-dark">外站嵌入、測驗題型與學習工具</h2>
+          </div>
+
+          <!-- 嵌入外站 -->
+          <div class="mb-5 pb-5 border-b border-morandi-sand/50">
+            <label class="flex items-center justify-between cursor-pointer mb-2">
+              <span class="text-xs font-bold text-morandi-slate uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-paperclip"></i> 是否內嵌外部學習資源 / 網站？
+              </span>
+              <input type="checkbox" id="enableEmbed" onchange="toggleEmbedSection(); updatePrompt();" class="w-4 h-4 text-morandi-sage rounded border-morandi-sand focus:ring-morandi-sage">
+            </label>
+
+            <div id="embedInputContainer" class="hidden space-y-2.5 mt-3 pt-2">
+              <input id="embedUrl" type="text" placeholder="嵌入網址（如 GeoGebra、PhET、YouTube 嵌入網址）" oninput="updatePrompt()"
+                     class="w-full px-4 py-2 rounded-2xl border border-morandi-sand text-xs bg-morandi-oatmeal/30 focus:outline-none focus:ring-2 focus:ring-morandi-sage/40">
+              <input id="embedNotes" type="text" placeholder="嵌入說明（例：請在互動區上方以 iframe 嵌入此模擬器，高度 400px）" oninput="updatePrompt()"
+                     class="w-full px-4 py-2 rounded-2xl border border-morandi-sand text-xs bg-morandi-oatmeal/30 focus:outline-none focus:ring-2 focus:ring-morandi-sage/40">
+            </div>
+          </div>
+
+          <!-- 十題測驗題型勾選（8 格 2×4） -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+              <label class="text-xs font-bold text-morandi-slate uppercase tracking-wider flex items-center gap-1">
+                <i class="fa-solid fa-list-check text-morandi-rose"></i> 10 題小測驗題型組合（複選）
+              </label>
+              <span id="quizHintBadge" class="text-[11px] text-morandi-rose font-medium">必含 10 題與即時解析</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <label class="quiz-chip cursor-pointer block">
+                <input type="checkbox" name="quizType" value="選擇題" checked onchange="updatePrompt()" class="hidden">
+                <div class="p-2.5 rounded-xl bg-morandi-oatmeal/50 border border-morandi-sand/70 transition h-full flex flex-col justify-center">
+                  <span class="font-bold text-morandi-dark">選擇題</span>
+                  <span class="text-[10px] text-morandi-slate mt-0.5">單選核心檢核</span>
+                </div>
+              </label>
+
+              <label class="quiz-chip cursor-pointer block">
+                <input type="checkbox" name="quizType" value="生活情境題" checked onchange="updatePrompt()" class="hidden">
+                <div class="p-2.5 rounded-xl bg-morandi-oatmeal/50 border border-morandi-sand/70 transition h-full flex flex-col justify-center">
+                  <span class="font-bold text-morandi-dark">生活情境題</span>
+                  <span class="text-[10px] text-morandi-slate mt-0.5">貼近日常脈絡</span>
+                </div>
+              </label>
+
+              <label class="quiz-chip cursor-pointer block">
+                <input type="checkbox" name="quizType" value="應用題" checked onchange="updatePrompt()" class="hidden">
+                <div class="p-2.5 rounded-xl bg-morandi-oatmeal/50 border border-morandi-sand/70 transition h-full flex flex-col justify-center">
+                  <span class="font-bold text-morandi-dark">應用題</span>
+                  <span class="text-[10px] text-morandi-slate mt-0.5">概念遷移實作</span>
+                </div>
+              </label>
+
+              <label class="quiz-chip cursor-pointer block">
+                <input type="checkbox" name="quizType" value="填空題" onchange="updatePrompt()" class="hidden">
+                <div class="p-2.5 rounded-xl bg-morandi-oatmeal/50 border border-morandi-sand/70 transition h-full flex flex-col justify-center">
+                  <span class="font-bold text-morandi-dark">填空題</span>
+                  <span class="text-[10px] text-morandi-slate mt-0.5">關鍵詞與容錯</span>
+                </div>
+              </label>
+
+              <label class="quiz-chip cursor-pointer block">
+                <input type="checkbox" name="quizType" value="計算題" onchange="updatePrompt()" class="hidden">
+                <div class="p-2.5 rounded-xl bg-morandi-oatmeal/50 border border-morandi-sand/70 transition h-full flex flex-col justify-center">
+                  <span class="font-bold text-morandi-dark">計算題</span>
+                  <span class="text-[10px] text-morandi-slate mt-0.5">數值與單位驗算</span>
+                </div>
+              </label>
+
+              <label class="quiz-chip cursor-pointer block">
+                <input type="checkbox" name="quizType" value="概念判斷/是非題" onchange="updatePrompt()" class="hidden">
+                <div class="p-2.5 rounded-xl bg-morandi-oatmeal/50 border border-morandi-sand/70 transition h-full flex flex-col justify-center">
+                  <span class="font-bold text-morandi-dark">概念判斷題</span>
+                  <span class="text-[10px] text-morandi-slate mt-0.5">是非辨析除迷思</span>
+                </div>
+              </label>
+
+              <label class="quiz-chip cursor-pointer block">
+                <input type="checkbox" name="quizType" value="圖表判讀題" onchange="updatePrompt()" class="hidden">
+                <div class="p-2.5 rounded-xl bg-morandi-oatmeal/50 border border-morandi-sand/70 transition h-full flex flex-col justify-center">
+                  <span class="font-bold text-morandi-dark">圖表判讀題</span>
+                  <span class="text-[10px] text-morandi-slate mt-0.5">座標／統計／實驗表</span>
+                </div>
+              </label>
+
+              <label class="quiz-chip cursor-pointer block">
+                <input type="checkbox" name="quizType" value="素養題組" onchange="updatePrompt()" class="hidden">
+                <div class="p-2.5 rounded-xl bg-morandi-oatmeal/50 border border-morandi-sand/70 transition h-full flex flex-col justify-center">
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <span class="font-bold text-morandi-dark">素養題組</span>
+                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-morandi-blue-light text-morandi-blue-dark border border-morandi-blue/30 font-bold">會考題組</span>
+                  </div>
+                  <span class="text-[10px] text-morandi-slate mt-0.5">共用文本連續小題</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- 懸浮草稿計算紙選項 -->
+            <div class="mt-3.5 p-3 rounded-2xl bg-morandi-oatmeal/60 border border-morandi-sand/80 flex items-center justify-between gap-3">
+              <div>
+                <label for="enableScratchpad" class="text-xs font-bold text-morandi-dark flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-pen-ruler text-amber-600"></i> 提供「懸浮草稿計算紙」（手寫 Canvas 計算板）
+                </label>
+                <p class="text-[10px] text-morandi-slate mt-0.5">於畫面角落提供懸浮筆記按鈕，點擊可滑出半透明手寫白板，支援塗鴉、橡皮擦與一鍵清除</p>
+              </div>
+              <input type="checkbox" id="enableScratchpad" checked onchange="updatePrompt()" class="w-4 h-4 shrink-0 text-morandi-sage rounded border-morandi-sand focus:ring-morandi-sage">
+            </div>
+
+            <!-- 閱讀小工具選項 -->
+            <div class="mt-2.5 p-3 rounded-2xl bg-morandi-oatmeal/60 border border-morandi-sand/80 flex items-center justify-between gap-3">
+              <div>
+                <label for="enableReadingTools" class="text-xs font-bold text-morandi-dark flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-highlighter text-purple-600"></i> 提供「閱讀輔助工具」（螢光筆、畫底線、便利貼與存圖）
+                </label>
+                <p class="text-[10px] text-morandi-slate mt-0.5">包含重點螢光筆、畫底線、橡皮擦、筆記便利貼，並支援一鍵將標註成果存檔為 PNG（學習紀錄／筆記截圖）</p>
+              </div>
+              <input type="checkbox" id="enableReadingTools" checked onchange="updatePrompt()" class="w-4 h-4 shrink-0 text-morandi-sage rounded border-morandi-sand focus:ring-morandi-sage">
+            </div>
+          </div>
+
+          <!-- 頁面專屬署名（老師自由填寫） -->
+          <div class="mt-4 pt-3 border-t border-morandi-sand/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div>
+              <label for="teacherName" class="font-bold text-morandi-dark">頁面專屬署名（供老師自由填寫）：</label>
+              <p class="text-[11px] text-morandi-slate">可填入您的大名、學校或任教班級；若留空提示詞內則不加入署名</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="teacherName" type="text" value="三年二班 林老師" placeholder="例如：三年二班 林老師（可留空）" oninput="updatePrompt()"
+                     class="w-full sm:w-56 px-3 py-1.5 rounded-xl border border-morandi-sand text-xs bg-morandi-oatmeal/50 font-medium text-morandi-dark focus:outline-none focus:ring-2 focus:ring-morandi-sage/40">
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT COLUMN: Generated Prompt Output & Copy Tools -->
+      <section class="lg:col-span-6 lg:sticky lg:top-24 space-y-4">
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-morandi-sand morandi-shadow">
+          <!-- Header of output box -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3 border-b border-morandi-sand/60 pb-3">
+            <div>
+              <h2 class="text-lg font-bold text-morandi-dark flex items-center gap-2">
+                <i class="fa-solid fa-file-code text-morandi-rose"></i> 已組合完成之 AI 提示詞
+              </h2>
+              <p id="outputSubDesc" class="text-xs text-morandi-slate">已同步整合學制、年級、網站架構、風格規範與單一 HTML 輸出指令</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="charCountBadge" class="text-xs bg-morandi-oatmeal text-morandi-slate px-2.5 py-1 rounded-lg border border-morandi-sand font-mono">
+                0 字
+              </span>
+            </div>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="space-y-2 mb-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="copyGeneratedPrompt()" id="copyBtn" class="w-full py-3 px-4 rounded-2xl bg-morandi-sage hover:bg-morandi-sage-dark text-white font-bold text-sm shadow-md transition duration-150 flex items-center justify-center gap-2 active:scale-95">
+                <i class="fa-regular fa-copy text-base"></i> 一鍵複製完整提示詞
+              </button>
+              <button type="button" onclick="downloadPromptText()" class="w-full py-3 px-4 rounded-2xl bg-morandi-oatmeal hover:bg-morandi-sand/60 text-morandi-dark font-bold text-sm border border-morandi-sand transition duration-150 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-download"></i> 下載為文字檔 (.txt)
+              </button>
+            </div>
+
+            <!-- 快捷跳轉按鈕 (Gemini & ChatGPT) -->
+            <div class="grid grid-cols-2 gap-2">
+              <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer"
+                 class="py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200 transition flex items-center justify-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-sparkles text-blue-500"></i> 開啟 Gemini 貼上
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-blue-400"></i>
+              </a>
+              <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"
+                 class="py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold border border-emerald-200 transition flex items-center justify-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-robot text-emerald-600"></i> 開啟 ChatGPT 貼上
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-emerald-400"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Live Output Pre block -->
+          <div class="relative group">
+            <pre id="promptOutput" class="w-full h-[540px] overflow-y-auto p-4 rounded-2xl bg-[#2D3338] text-gray-200 text-xs sm:text-[13px] font-mono leading-relaxed whitespace-pre-wrap select-all border border-gray-700 shadow-inner"></pre>
+            <div class="absolute top-3 right-3 opacity-80 group-hover:opacity-100 transition">
+              <button type="button" onclick="copyGeneratedPrompt()" title="快速複製" class="p-2 rounded-xl bg-gray-700/80 hover:bg-morandi-sage text-white text-xs transition backdrop-blur-sm">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Usage Tips Box -->
+          <div class="mt-4 p-3.5 rounded-2xl bg-morandi-rose-light/50 border border-morandi-rose/30 text-xs text-morandi-dark space-y-1">
+            <div class="font-bold flex items-center gap-1.5 text-morandi-rose">
+              <i class="fa-solid fa-lightbulb"></i> 老師使用小撇步：
+            </div>
+            <p class="text-morandi-slate leading-normal">
+              1. 點擊「一鍵複製」按鈕後，直接開啟 <b>Gemini</b> 或 <b>ChatGPT</b>。<br>
+              2. 直接貼上送出，AI 將會輸出一份可直接存為 <code class="bg-white/80 px-1 py-0.5 rounded border border-morandi-rose/30 text-morandi-dark">index.html</code> 的單一網頁檔案。<br>
+              3. 雙擊該 HTML 檔案即可在 Chrome/Edge/Safari 或智慧大螢幕投影即開即用，不需任何伺服器或登入帳號！
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-morandi-dark text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 border border-morandi-sand/30">
+      <div class="w-7 h-7 rounded-xl bg-morandi-sage text-white flex items-center justify-center text-sm">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <div>
+        <div id="toastTitle" class="font-bold text-sm">提示詞已成功複製到剪貼簿！</div>
+        <div id="toastSub" class="text-xs text-gray-300">請直接貼到 Gemini 或 ChatGPT 生成互動網頁</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-8 border-t border-morandi-sand/80 bg-white/70 py-4 text-center text-xs text-morandi-slate">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>國中小教學互動網頁提示詞標準化產生工具・對齊臺灣 108 課綱與雙階段課堂需求</div>
+      <div class="font-semibold text-morandi-dark flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <span class="text-morandi-rose font-bold">原架構設計：陳佳釧老師</span>
+        <span class="text-morandi-slate font-normal">・</span>
+        <span class="text-morandi-blue-dark font-bold">國中小雙階段改版</span>
+        <span class="text-morandi-slate font-normal">・開放教育夥伴自由應用</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 雙階段核心組態與資料表（資料驅動渲染 + 短識別碼映射）
+    // =========================================================================
+    let currentStage = 'elementary';
+    let toastTimer = null;
+
+    const STAGE_CONFIG = {
+      elementary: {
+        label: '國小',
+        headerBadge: '國小模式 1～6 年級',
+        presetLabel: '快速範本（國小）：',
+        defaultFileName: '國小教學網頁',
+        defaultTeacher: '三年二班 林老師',
+        teacherPlaceholder: '例如：三年二班 林老師（可留空）',
+        unitPlaceholder: '例：乘法與除法 / 認識部首 / 水的三態',
+        focusPlaceholder: '例：1. 能分辨長針（分針）與短針（時針）。2. 當分針指在 12 代表整點，指在 6 代表半點。3. 連結生活作息（例如 7:30 上學、12:00 吃午餐）。',
+        defaultGrades: ['一年級', '二年級'],
+        defaultSubject: '數學',
+        defaultQuizTypes: ['選擇題', '生活情境題', '應用題'],
+        defaultTypography: {
+          titleFontIndex: 0,
+          titleSize: '44',
+          bodyFontIndex: 0,
+          bodySize: '20'
+        },
+        grades: [
+          { value: '一年級', label: '一年級', sub: '低年級' },
+          { value: '二年級', label: '二年級', sub: '低年級' },
+          { value: '三年級', label: '三年級', sub: '中年級' },
+          { value: '四年級', label: '四年級', sub: '中年級' },
+          { value: '五年級', label: '五年級', sub: '高年級' },
+          { value: '六年級', label: '六年級', sub: '高年級' }
+        ],
+        subjects: [
+          { value: '數學', label: '數學', icon: 'fa-calculator', iconColor: 'text-morandi-sage' },
+          { value: '國語文', label: '國語文', icon: 'fa-book-open', iconColor: 'text-morandi-rose' },
+          { value: '自然科學', label: '自然科學', icon: 'fa-flask-vial', iconColor: 'text-morandi-blue' },
+          { value: '社會', label: '社會', icon: 'fa-earth-americas', iconColor: 'text-morandi-khaki' },
+          { value: '英語文', label: '英語文', icon: 'fa-language', iconColor: 'text-purple-400' },
+          { value: '綜合/生活課程', label: '綜合/生活', icon: 'fa-shapes', iconColor: 'text-amber-500' }
+        ]
+      },
+      junior: {
+        label: '國中',
+        headerBadge: '國中模式 7～9 年級',
+        presetLabel: '快速範本（國中）：',
+        defaultFileName: '國中互動教材網頁',
+        defaultTeacher: '八年三班 林老師',
+        teacherPlaceholder: '例如：八年三班 林老師（可留空）',
+        unitPlaceholder: '例：歐姆定律與串並聯電路 / 二次函數圖形 / 季風氣候與雨量圖判讀',
+        focusPlaceholder: '例：1. 掌握關鍵定義、公式推導或因果脈絡。2. 透過變因操縱觀察數據與圖形連動。3. 針對會考常見誘答迷思與單位換算加強演練。',
+        defaultGrades: ['八年級'],
+        defaultSubject: '國文',
+        defaultQuizTypes: ['選擇題', '圖表判讀題', '素養題組'],
+        defaultTypography: {
+          titleFontIndex: 2,
+          titleSize: '38',
+          bodyFontIndex: 0,
+          bodySize: '18'
+        },
+        grades: [
+          { value: '七年級', label: '七年級', sub: '國一' },
+          { value: '八年級', label: '八年級', sub: '國二' },
+          { value: '九年級', label: '九年級', sub: '國三／會考' }
+        ],
+        // 臺灣 108 課綱國中 8 大領域 × 21 分科（含寫作、本土語文）
+        subjectGroups: [
+          {
+            domain: '語文領域',
+            spanClass: 'col-span-12 sm:col-span-8',
+            badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+            dotColor: 'bg-morandi-rose',
+            items: [
+              { value: '國文', label: '國文', icon: 'fa-book-open', track: 'cap' },
+              { value: '寫作', label: '寫作', icon: 'fa-feather-pointed', track: 'cap' },
+              { value: '英語', label: '英語', icon: 'fa-language', track: 'cap' },
+              { value: '本土語文', label: '本土語文', icon: 'fa-comments', track: 'practice' }
+            ]
+          },
+          {
+            domain: '數學領域',
+            spanClass: 'col-span-12 sm:col-span-4',
+            badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            dotColor: 'bg-morandi-sage',
+            items: [
+              { value: '數學', label: '數學', icon: 'fa-calculator', track: 'cap' }
+            ]
+          },
+          {
+            domain: '自然科學領域',
+            spanClass: 'col-span-12 sm:col-span-6',
+            badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+            dotColor: 'bg-sky-500',
+            items: [
+              { value: '生物', label: '生物', icon: 'fa-dna', track: 'cap' },
+              { value: '理化', label: '理化', icon: 'fa-atom', track: 'cap' },
+              { value: '地球科學', label: '地球科學', icon: 'fa-globe-asia', track: 'cap' }
+            ]
+          },
+          {
+            domain: '社會領域',
+            spanClass: 'col-span-12 sm:col-span-6',
+            badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+            dotColor: 'bg-amber-500',
+            items: [
+              { value: '歷史', label: '歷史', icon: 'fa-landmark', track: 'cap' },
+              { value: '地理', label: '地理', icon: 'fa-map-location-dot', track: 'cap' },
+              { value: '公民', label: '公民', icon: 'fa-scale-balanced', track: 'cap' }
+            ]
+          },
+          {
+            domain: '科技領域',
+            spanClass: 'col-span-12 sm:col-span-6',
+            badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+            dotColor: 'bg-indigo-500',
+            items: [
+              { value: '資訊科技', label: '資訊科技', icon: 'fa-laptop-code', track: 'practice' },
+              { value: '生活科技', label: '生活科技', icon: 'fa-screwdriver-wrench', track: 'practice' }
+            ]
+          },
+          {
+            domain: '藝術領域',
+            spanClass: 'col-span-12 sm:col-span-6',
+            badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
+            dotColor: 'bg-purple-500',
+            items: [
+              { value: '音樂', label: '音樂', icon: 'fa-music', track: 'practice' },
+              { value: '美術', label: '美術', icon: 'fa-palette', track: 'practice' },
+              { value: '表演藝術', label: '表演藝術', icon: 'fa-masks-theater', track: 'practice' }
+            ]
+          },
+          {
+            domain: '綜合活動領域',
+            spanClass: 'col-span-12 sm:col-span-6',
+            badgeClass: 'bg-teal-50 text-teal-700 border-teal-200',
+            dotColor: 'bg-teal-500',
+            items: [
+              { value: '童軍', label: '童軍', icon: 'fa-compass', track: 'practice' },
+              { value: '家政', label: '家政', icon: 'fa-utensils', track: 'practice' },
+              { value: '輔導', label: '輔導', icon: 'fa-heart-circle-check', track: 'counseling' }
+            ]
+          },
+          {
+            domain: '健康與體育領域',
+            spanClass: 'col-span-12 sm:col-span-6',
+            badgeClass: 'bg-orange-50 text-orange-700 border-orange-200',
+            dotColor: 'bg-orange-500',
+            items: [
+              { value: '健康教育', label: '健康教育', icon: 'fa-briefcase-medical', track: 'practice' },
+              { value: '體育', label: '體育', icon: 'fa-person-running', track: 'practice' }
+            ]
+          }
+        ]
+      }
+    };
+
+    // 國中分科中繼資料（建立課綱正式名稱與評量軌道索引）
+    const JUNIOR_SUBJECT_META = {
+      '國文': { track: 'cap', promptLabel: '國文（108 課綱第四學習階段）' },
+      '寫作': { track: 'cap', promptLabel: '國文寫作（對齊國中教育會考寫作測驗六級分規準：立意取材、結構組織、遣詞造句、錯別字格式及標點符號）' },
+      '英語': { track: 'cap', promptLabel: '英語（108 課綱第四學習階段）' },
+      '本土語文': { track: 'practice', promptLabel: '本土語文（108 課綱國中必修：臺語／客語／原住民族語／臺灣手語）' },
+      '數學': { track: 'cap', promptLabel: '數學（108 課綱第四學習階段）' },
+      '生物': { track: 'cap', promptLabel: '生物（自然科學領域：108 課綱第四學習階段）' },
+      '理化': { track: 'cap', promptLabel: '理化（自然科學領域：108 課綱第四學習階段）' },
+      '地球科學': { track: 'cap', promptLabel: '地球科學（自然科學領域：108 課綱第四學習階段）' },
+      '歷史': { track: 'cap', promptLabel: '歷史（社會領域：108 課綱第四學習階段）' },
+      '地理': { track: 'cap', promptLabel: '地理（社會領域：108 課綱第四學習階段）' },
+      '公民': { track: 'cap', promptLabel: '公民（108 課綱：公民與社會）' },
+      '資訊科技': { track: 'practice', promptLabel: '資訊科技（科技領域：108 課綱第四學習階段）' },
+      '生活科技': { track: 'practice', promptLabel: '生活科技（科技領域：108 課綱第四學習階段）' },
+      '音樂': { track: 'practice', promptLabel: '音樂（藝術領域：108 課綱第四學習階段）' },
+      '美術': { track: 'practice', promptLabel: '美術（108 課綱：視覺藝術）' },
+      '表演藝術': { track: 'practice', promptLabel: '表演藝術（藝術領域：108 課綱第四學習階段）' },
+      '童軍': { track: 'practice', promptLabel: '童軍（綜合活動領域：108 課綱第四學習階段）' },
+      '家政': { track: 'practice', promptLabel: '家政（綜合活動領域：108 課綱第四學習階段）' },
+      '輔導': { track: 'counseling', promptLabel: '輔導（綜合活動領域：108 課綱第四學習階段）' },
+      '健康教育': { track: 'practice', promptLabel: '健康教育（健康與體育領域：108 課綱第四學習階段）' },
+      '體育': { track: 'practice', promptLabel: '體育（健康與體育領域：108 課綱第四學習階段）' }
+    };
+
+    // 國中 21 科專屬教學與互動微提示
+    const SUBJECT_PROMPT_HINTS = {
+      '國文': '強化文本段落對照、文言／白話關鍵字詞釋義懸浮提示（或雙欄對譯）、修辭辨析與文意推論，避免將文意理解流於死背注釋。',
+      '寫作': '聚焦審題立意、多維度取材、段落謀篇布局（記敘／抒情／論說）、修辭煉字前後對比示範，並內建「會考寫作六級分自評量尺」與即時字數統計。',
+      '英語': '著重語境理解、關鍵句型結構高亮拆解、易混淆時態或文法比較表；若含詞彙／對話練習可搭配瀏覽器內建 SpeechSynthesis 發音按鈕（免外連音檔）。',
+      '本土語文': '尊重語言文化脈絡，標註臺灣教育部官方推薦用字與拼音對照（如臺羅拼音／客語拼音／族語書寫系統），並設計生活化對話情境、詞義配對與文化典故互動；若有音讀按鈕可用 SpeechSynthesis 或文字節拍提示（嚴禁自行杜撰錯誤拼音，不確定處明確標示待教師核對）。',
+      '數學': '強調代數／幾何的「數形結合」，提供動態座標系、滑桿參數連動圖形與可逐步展開的推導步驟；計算與化簡題務必驗證數值與等價格式容錯。',
+      '生物': '落實「探究與實作」精神，優先以清晰標註的原生 SVG 構造圖、循環路徑或顯微尺度對照呈現，並引導學生辨析實驗組／對照組與操作變因／控制變因。',
+      '理化': '落實「探究與實作（發現問題、規劃與研究、論證與建模、表達與分享）」，提供滑桿調控變因（如電壓、電阻、濃度、力臂）、即時數據表／關係圖連動，並強調 SI 單位換算與化學式下標規範。',
+      '地球科學': '擅用原生 SVG 剖面圖、天體相對運動示意、氣壓風帶與地層事件時序模型，強化空間尺度感與「現象 ➔ 機制 ➔ 影響」的系統推理。',
+      '歷史': '建構可互動的時間軸（Timeline）與因果網絡，強調多角度史料判讀、時空背景脈絡與變遷比較，避免簡化為單一年代背誦。',
+      '地理': '必備可判讀之原生 SVG 氣溫雨量複合圖、等高線／地形剖面、區域比較表或空間分布示意，強調「位置／條件 ➔ 自然環境 ➔ 人文活動」的邏輯推演。',
+      '公民': '以貼近臺灣青少年生活的社會議題、法規情境或經濟選擇成本圖表為素材，引導權衡不同立場、辨析事實與價值判斷，避免刻板說教。',
+      '資訊科技': '強調運算思維、流程圖／演算法步驟單步追蹤（Step-by-step trace）、資料表示法（如二進位轉換器）與資訊倫理／資安情境決策。',
+      '生活科技': '強調工程設計流程（界定問題 ➔ 發想 ➔ 實作測試 ➔ 修正優化）、機構傳動／電控原理 SVG 動態圖解與材料工具安全規範。',
+      '音樂': '優先運用 Web Audio API 程式化合成音高、音程、和弦或節奏打拍器（完全離線、免外連音檔即可發聲），搭配五線譜／鋼琴鍵盤或曲式段落視覺化賞析。',
+      '美術': '內建色相／明度／彩度互動調色盤、色彩配比即時預覽、構圖與透視輔助線切換，以及藝術風格／媒材比較賞析。',
+      '表演藝術': '強調戲劇衝突拆解、角色動機分析、簡易舞台走位平面圖（SVG）、聲音表情／肢體情境設計與劇本片段改寫互動。',
+      '童軍': '採步驟化實作拆解，如繩結步驟圖解切換、方位角與指北針互動判讀、露營裝備輕重／風險評估及戶外安全決策情境。',
+      '家政': '強調生活實務模擬，如營養素／熱量均衡配比試算、飲食衛生辨析、織品洗標判讀互動、居家動線或青少年理財規劃情境。',
+      '輔導': '全程採用溫暖接納、具心理安全感的自我覺察語氣，設計情緒辨識、人際溝通（「我訊息」句型轉換演練）、生涯興趣探索卡或壓力調適策略工具，避免批判式打分。',
+      '健康教育': '結合臺灣科學衛教實證與青少年真實情境（如均衡飲食、睡眠與視力保健、網路沉迷與物質濫用防制、CPR/AED 急救流程演練），強調健康決策能力。',
+      '體育': '提供動作要領階段分解（原生 SVG 火柴人／軌跡示意）、球類競賽規則與場地站位判讀、運動傷害防護（PEACE & LOVE／RICE 等原則）與體適能指標試算。'
+    };
+
+    // 網站架構描述對照表（依學制自動分流）
+    const ARCH_DESCRIPTIONS = {
+      elementary: {
+        one_page: '一站式長滾動架構（Single Page Scroll）：引導、互動區與測驗直覺向下滾動，流暢自然',
+        quest: '闖關式冒險架構（Gamified Quest / Stages）：循序解鎖關卡（第1關觀念 ➔ 第2關實作 ➔ 第3關測驗）',
+        tabs: '分頁標籤導航架構（Tabbed Navigation）：頂部切換「概念探索」、「互動實驗」、「即時挑戰」三大頁籤',
+        story: '互動故事繪本式（Interactive Storybook）：以生活故事為引線，翻頁推進情境並穿插互動',
+        dashboard: '單一聚焦操作台（Dashboard / Focus Canvas）：將 16:9 主操作台置中，操作工具與即時儀表在側邊',
+        writing_guided: `寫作教學引導網頁（五關階梯式引導寫作架構）：
+  1. 關卡一：審題放大鏡（拆解題目）
+     - 設計 2～3 張翻牌/點擊卡片，拆解題目關鍵字（如：主體是誰、動作是什麼、時間或情感要求）。
+     - 提供自訂主題輸入框，附帶 4～6 個靈感點選標籤（晶片按鈕）。
+  2. 關卡二：靈感九宮格（發想取材）
+     - 提供動態問題選單或表格（人、事、時、地、物、五感細節、心理轉折）。
+     - 學生點選或輸入關鍵詞後，即時組裝成寫作素材庫。
+  3. 關卡三：結構建築師
+     - 視覺化呈現段落骨架，依文本結構選擇適當形式（背景、起因、經過、結果 / 總、分、分、總 / 論點、論據1、論據2、重申論點）。
+     - 示範如何套用文本的「寫作技巧」，並提供前中後對比範例。
+  4. 關卡四：寫作魔法師（引導與擴寫）
+     - 將各段分解為填空引導與常用好詞佳句庫，可點選後加入文章中。
+     - 學生依序填寫，支援即時字數統計與暫存。
+  5. 關卡五：我是小作家（合成全文）
+     - 一鍵將前幾關內容拼裝成完整文章，提供複製全文與列印成圖片功能。
+     - 附帶小精靈的個人化鼓勵評語與自我檢查清單（錯別字、標點符號、段落分明）。`
+      },
+      junior: {
+        one_page: '一站式長滾動探究架構（Single Page Inquiry Flow）：依序串聯「核心情境引導 ➔ 動態概念推導 ➔ 10 題評量與錯題診斷」，動線流暢',
+        quest: '任務階段解鎖架構（Stage-Based Inquiry）：以學習進度條推進「階段一：概念建構 ➔ 階段二：變因探究 ➔ 階段三：綜合實戰」並顯示精熟度',
+        tabs: '分頁標籤導航架構（Tabbed Navigation）：頂部提供「概念推導」、「互動實驗／演練」、「綜合評量」三大頁籤，各區聚焦清爽',
+        story: '情境案例敘事式（Case Study / Scenario Flow）：以真實生活議題、歷史事件或科學探究案例為脈絡，分步推進劇情並穿插分析決策互動',
+        dashboard: '單一聚焦操作台（Dashboard / Focus Canvas）：16:9 主操作台與即時數據／圖表儀表板並排集中，最適合教室大螢幕投影與同步講解',
+        writing_guided: `國中會考寫作思辨引導網頁（五關六級分架構）：
+  1. 關卡一：審題立意與破題策略
+     - 拆解題目主旨、隱含立場與寫作範圍；提供「常見離題／平淡立意 vs. 深化立意」對照卡與破題開頭句型提示。
+  2. 關卡二：多維取材與思辨九宮格
+     - 依文體引導取材（記敘抒情：事件細節、衝突轉折、心理變化；論說思辨：核心論點、正反例證、個人觀察與反思）。
+     - 支援點選素材標籤或自行補充，即時匯整為寫作素材庫。
+  3. 關卡三：謀篇布局與段落轉折
+     - 提供視覺化段落骨架（如起承轉合深化版、鳳頭豬肚豹尾、論點／論據／駁論／總結），強化段落銜接與首尾呼應示範。
+  4. 關卡四：修辭煉字與具體描摹
+     - 提供「平鋪直敘句 vs. 細節描寫／修辭升級句」即時對照與精準詞彙庫，協助學生逐段撰寫，內建即時字數統計與 localStorage 自動暫存。
+  5. 關卡五：成文組裝與會考六級分自評量尺
+     - 一鍵彙整前幾關段落成完整文章，支援複製全文與下載 PNG／TXT 學習紀錄。
+     - 內建對齊臺灣國中教育會考寫作測驗之「六級分自評檢核表」（立意取材、結構組織、遣詞造句、錯別字格式及標點符號），協助學生自我診斷與修訂。`
+      }
+    };
+
+    // 視覺風格描述對照表
+    const STYLE_DESCRIPTIONS = {
+      elementary: {
+        morandi: '溫潤莫蘭迪風（Morandi Palette）：低飽和、灰粉紅、鼠尾草綠、灰霧藍與燕麥白，耐看護眼且氣質沉靜',
+        cartoon: '活潑可愛卡通風（Playful & Cartoon）：明亮粉嫩馬卡龍色、飽滿圓角、活潑微動態、童趣可愛插畫風格圖示',
+        minimal: '清新簡約現代風（Minimal & Clean）：充足留白、精緻微陰影、乾淨俐落卡片排版、高可讀性現代無襯線與圓體',
+        pixel: '復古像素冒險風（Pixel Art & RPG）：經典 8-bit / 16-bit 像素邊框、RPG 勇者對話框風格、金幣與愛心生命值',
+        storybook: '奇幻童話繪本風（Storybook Fantasy）：羊皮紙質手感底色、溫暖手繪筆觸、柔美大地色系、繪本故事感邊框',
+        scitech: '未來科技探索風（Sci-Tech & Cyber）：深邃太空藍紫漸層、霓虹高亮點綴按鈕、科技實驗室儀表板與酷炫光暈'
+      },
+      junior: {
+        morandi: '溫潤莫蘭迪風（Morandi Palette）：低飽和灰粉、鼠尾草綠、灰霧藍與燕麥白，沉穩知性且護眼耐看',
+        cartoon: '活潑插畫現代風（Vibrant Flat Illustration）：採俐落扁平幾何插畫與清爽撞色（非幼兒卡通貼紙），維持青少年可接受的明快感',
+        minimal: '清新簡約現代風（Minimal & Clean EdTech）：充足留白、細緻邊框與現代無襯線排版，資訊層級極度清晰',
+        pixel: '復古像素任務風（Retro Pixel / Gamified UI）：採簡潔的 8-bit／16-bit 邊框與任務進度條語彙（克制裝飾、不遮蔽題幹閱讀）',
+        storybook: '敘事手札紙質風（Editorial Notebook / Archival）：溫潤紙質底色、細緻格線與雜誌排版感，適合人文與寫作閱讀',
+        scitech: '現代科技實驗室風（Modern Sci-Tech Lab）：深邃藍灰或清爽冷色儀表板、清晰數據圖表與精準高亮重點（避免過度刺眼霓虹）'
+      }
+    };
+
+    // 互動模式描述對照表
+    const INTERACTION_DESCRIPTIONS = {
+      elementary: {
+        drag_drop: '拖拉配對（Drag and Drop）：物件拖曳至指定區域（支援 Touch Event 觸控操作）',
+        sorting: '順序排列（Sorting / Ordering）：事件、步驟或數值前後順序排列',
+        simulation: '動態操作/探索（Interactive Simulation）：撥動鐘面、調整數線、天平稱重或觀察動態變化',
+        memory: '記憶對對碰（Memory Flip Cards）：點擊翻牌，尋找配對概念（如字詞與解釋、算式與答案）',
+        flashcards: '閃示卡/翻轉卡（Flashcards）：單字、概念速記，點擊可翻面看答案',
+        categorization: '概念分類桶（Categorization）：將多個選項依屬性拖入或點選至不同分類框',
+        quiz: '即時測驗/互動點擊（Quiz / Multiple Choice）：即時回饋選擇題或判斷題',
+        creative_game: '其他創意小遊戲（由 AI 依單元自由發揮設計專屬趣味互動遊戲，如輪盤轉轉樂、勇者闖關地圖、迷宮探險、接金幣或彈珠挑戰等）'
+      },
+      junior: {
+        drag_drop: '拖拉配對（Drag and Drop）：概念、名詞、公式或條件對應拖曳配對（需同時支援滑鼠與觸控／點擊選取配對，避免平板拖曳失靈）',
+        sorting: '順序排列（Sorting / Ordering）：推導步驟、歷史時序、實驗流程或數值大小排序',
+        simulation: '動態操作/探索（Interactive Simulation）：透過滑桿／開關即時操縱變因，連動原生 SVG/Canvas 圖形與數值變化並觀察規律',
+        memory: '記憶配對挑戰（Memory Match）：點擊翻牌完成概念與定義／例證配對，適合術語與詞彙複習',
+        flashcards: '雙面閃示卡（Flashcards）：正反面翻轉速記核心名詞、公式意義、英語句型或易混淆概念，附「已熟記／待複習」標記',
+        categorization: '概念分類歸納（Categorization）：依屬性、判別條件或正反論點將選項歸類至對應欄位並顯示即時理由',
+        quiz: '即時互動檢測（Interactive Quiz）：結合選項級迷思診斷、兩階段提示與結構化詳解的即時回饋題型',
+        creative_game: '創意情境任務（由 AI 依單元自由設計貼合青少年審美之任務型互動，如推理偵探解謎、實驗室參數挑戰、限時策略決策或情境模擬）'
+      }
+    };
+
+    // 快速範本庫（國小 3 組 + 國中 4 組，全部使用短識別碼）
+    const PRESETS = {
+      // === 國小範本（3 組） ===
+      math_clock: {
+        stage: 'elementary',
+        btnLabel: '⏰ 低年級數學：認識鐘面與時間',
+        btnClass: 'bg-morandi-sage-light text-morandi-sage-dark hover:bg-morandi-sage/20 border-morandi-sage/30',
+        grades: ['一年級', '二年級'],
+        subject: '數學',
+        webType: 'one_page',
+        webStyle: 'morandi',
+        unitName: '認識鐘面與時間（整點與半點）',
+        unitFocus: '1. 分辨長針（分針）與短針（時針）。\n2. 理解分針指在 12 是整點（例如 8:00 上學）；指在 6 是半點（例如 11:30 吃午餐）。\n3. 具備撥鐘面的互動功能，學生可直接拉動時針與分針體會時針轉動一圈與一小時的關聯。',
+        interactions: ['simulation', 'quiz'],
+        embed: false,
+        embedUrl: '',
+        embedNotes: '',
+        quizTypes: ['選擇題', '生活情境題', '應用題'],
+        scratchpad: true,
+        readingTools: true
+      },
+      chinese_radicals: {
+        stage: 'elementary',
+        btnLabel: '✍️ 中年級國語：形近字與部首拆解',
+        btnClass: 'bg-morandi-rose-light text-morandi-rose hover:bg-morandi-rose/20 border-morandi-rose/30',
+        grades: ['三年級', '四年級'],
+        subject: '國語文',
+        webType: 'quest',
+        webStyle: 'cartoon',
+        unitName: '形近字與趣味部首大拆解',
+        unitFocus: '1. 辨別常見易混淆部首（如：「氵」水部與「冫」兩點水、「衤」衣部與「礻」示部）。\n2. 形近字比一比（如：撥與拔、辯與辨、晴與睛）。\n3. 透過拖拉與拆解部件，組合成正確國字。',
+        interactions: ['drag_drop', 'memory', 'categorization'],
+        embed: false,
+        embedUrl: '',
+        embedNotes: '',
+        quizTypes: ['選擇題', '填空題', '生活情境題'],
+        scratchpad: false,
+        readingTools: true
+      },
+      writing_guide: {
+        stage: 'elementary',
+        btnLabel: '📝 階梯式寫作：五關引導小作家',
+        btnClass: 'bg-purple-50 text-purple-700 hover:bg-purple-100 border-purple-200',
+        grades: ['四年級', '五年級', '六年級'],
+        subject: '國語文',
+        webType: 'writing_guided',
+        webStyle: 'storybook',
+        unitName: '記敘文引導寫作：那一刻，我懂事了',
+        unitFocus: '1. 審題重點：聚焦於「關鍵事件的轉折點」與「前後心理感受的改變」。\n2. 結構安排：採用「起（事情背景）➔ 承（遭遇難關）➔ 轉（領悟觸動）➔ 合（啟發反思）」。\n3. 修辭引導：融入視覺、聽覺等感官描寫與對話刻畫。',
+        interactions: ['sorting', 'flashcards'],
+        embed: false,
+        embedUrl: '',
+        embedNotes: '',
+        quizTypes: ['選擇題', '生活情境題', '概念判斷/是非題'],
+        scratchpad: false,
+        readingTools: true
+      },
+
+      // === 國中範本（4 組） ===
+      jr_physics_ohm: {
+        stage: 'junior',
+        btnLabel: '⚡ 八年級理化：歐姆定律與電路',
+        btnTitle: '八年級理化：歐姆定律與串並聯電路模擬',
+        btnClass: 'bg-sky-50 text-sky-800 hover:bg-sky-100 border-sky-200',
+        grades: ['八年級'],
+        subject: '理化',
+        webType: 'dashboard',
+        webStyle: 'scitech',
+        unitName: '歐姆定律與串並聯電路分析',
+        unitFocus: '1. 操控電壓（V）與可變電阻（R）滑桿，即時觀察電流（I）讀數、燈泡亮度與 V-I 關係圖斜率變化，歸納 R = V / I。\n2. 比較串聯與並聯電路中電壓、電流與總電阻的差異（強調控制變因法）。\n3. 釐清常見迷思：歐姆式導體電阻不隨電壓改變、V-I 圖軸向互換時的斜率意義、毫安培（mA）與安培（A）單位換算。',
+        interactions: ['simulation', 'quiz'],
+        embed: false,
+        embedUrl: '',
+        embedNotes: '',
+        quizTypes: ['選擇題', '計算題', '圖表判讀題', '素養題組'],
+        scratchpad: true,
+        readingTools: true
+      },
+      jr_math_quadratic: {
+        stage: 'junior',
+        btnLabel: '📐 九年級數學：二次函數平移',
+        btnTitle: '九年級數學：二次函數圖形平移與配方法',
+        btnClass: 'bg-morandi-blue-light text-morandi-blue-dark hover:bg-morandi-blue/25 border-morandi-blue/40',
+        grades: ['九年級'],
+        subject: '數學',
+        webType: 'tabs',
+        webStyle: 'minimal',
+        unitName: '二次函數圖形平移與配方法探究',
+        unitFocus: '1. 透過滑桿即時改變 y = a(x - h)² + k 的係數 a、h、k，觀察拋物線開口方向、寬窄、對稱軸與頂點位移規律。\n2. 視覺化呈現由一般式 y = ax² + bx + c 配方為頂點式的逐步推導。\n3. 判別開口方向、頂點座標與 x 軸交點個數的關係，並連結噴水池／拋射軌跡等會考生活情境，破除平移正負號混淆迷思。',
+        interactions: ['simulation', 'categorization', 'quiz'],
+        embed: false,
+        embedUrl: '',
+        embedNotes: '',
+        quizTypes: ['選擇題', '計算題', '圖表判讀題', '素養題組'],
+        scratchpad: true,
+        readingTools: true
+      },
+      jr_geo_climate: {
+        stage: 'junior',
+        btnLabel: '🌍 國中地理：氣候圖與變遷',
+        btnTitle: '國中地理：氣候圖判讀與全球變遷探究',
+        btnClass: 'bg-morandi-sage-light text-morandi-sage-dark hover:bg-morandi-sage/20 border-morandi-sage/30',
+        grades: ['七年級', '八年級'],
+        subject: '地理',
+        webType: 'one_page',
+        webStyle: 'morandi',
+        unitName: '氣候圖判讀與全球變遷探究',
+        unitFocus: '1. 判讀原生 SVG 氣溫折線＋雨量長條複合圖（含左右雙座標軸單位）：依最冷／最熱月均溫判別南北半球、熱溫寒帶與乾濕季分布。\n2. 分類辨識熱帶雨林、熱帶莽原、乾燥沙漠、溫帶地中海型與溫帶季風氣候的特徵。\n3. 推理緯度、地形、海陸位置與洋流對氣候的成因影響，並結合臺灣與全球氣候變遷新聞／數據設計素養題組。',
+        interactions: ['categorization', 'sorting', 'simulation'],
+        embed: false,
+        embedUrl: '',
+        embedNotes: '',
+        quizTypes: ['選擇題', '生活情境題', '圖表判讀題', '素養題組'],
+        scratchpad: false,
+        readingTools: true
+      },
+      jr_chinese_writing: {
+        stage: 'junior',
+        btnLabel: '✒️ 國中寫作：會考六級分引導',
+        btnTitle: '國中寫作：會考六級分引導寫作（立意與思辨）',
+        btnClass: 'bg-morandi-rose-light text-morandi-rose hover:bg-morandi-rose/20 border-morandi-rose/30',
+        grades: ['八年級', '九年級'],
+        subject: '寫作',
+        webType: 'writing_guided',
+        webStyle: 'morandi',
+        unitName: '會考引導寫作：在限制中看見自由（立意取材與思辨）',
+        unitFocus: '1. 對齊臺灣國中教育會考寫作測驗六級分規準：立意取材、結構組織、遣詞造句、錯別字格式及標點符號。\n2. 示範如何從個人日常經驗出發深化思考，比較「流於口號／四平八穩的四級分」與「具洞察轉折的五～六級分」段落差異。\n3. 引導運用記敘抒情或論說交織的結構轉折與修辭煉字，完成全文組裝與自評檢核。',
+        interactions: ['categorization', 'sorting'],
+        embed: false,
+        embedUrl: '',
+        embedNotes: '',
+        quizTypes: ['選擇題', '概念判斷/是非題', '素養題組'],
+        scratchpad: false,
+        readingTools: true
+      }
+    };
+
+    const INITIAL_DEFAULT_UNIT_NAME = '認識鐘面與時間（幾點與幾點半）';
+
+    // =========================================================================
+    // 2. 介面動態渲染與狀態切換函式
+    // =========================================================================
+    function getKnownPresetUnitNames(stage) {
+      const names = new Set();
+      if (stage === 'elementary') names.add(INITIAL_DEFAULT_UNIT_NAME);
+      Object.values(PRESETS).forEach(p => {
+        if (!stage || p.stage === stage) names.add(p.unitName);
+      });
+      return names;
+    }
+
+    function getCurrentJuniorSubjectMeta() {
+      const subj = document.querySelector('input[name="subject"]:checked')?.value || '國文';
+      return JUNIOR_SUBJECT_META[subj] || { track: 'cap', promptLabel: subj };
+    }
+
+    function renderPresetsBar(stage) {
+      const label = document.getElementById('presetBarLabel');
+      const container = document.getElementById('presetButtonsContainer');
+      label.innerHTML = `<i class="fa-solid fa-bolt text-amber-500"></i> ${STAGE_CONFIG[stage].presetLabel}`;
+
+      const entries = Object.entries(PRESETS).filter(([, p]) => p.stage === stage);
+      container.innerHTML = entries.map(([key, p]) => `
+        <button type="button" onclick="applyPreset('${key}')" title="${p.btnTitle || p.btnLabel}"
+                class="px-2.5 py-1.5 rounded-xl border transition text-xs font-medium flex items-center gap-1 shrink-0 whitespace-nowrap ${p.btnClass}">
+          ${p.btnLabel}
+        </button>
+      `).join('');
+    }
+
+    function renderStageOptions(stage) {
+      const cfg = STAGE_CONFIG[stage];
+      const gradeBox = document.getElementById('gradeOptionsContainer');
+      const subjectBox = document.getElementById('subjectOptionsContainer');
+      const subjectLabel = document.getElementById('subjectSectionLabel');
+      const subjectHint = document.getElementById('subjectSectionHint');
+
+      // 渲染年級
+      if (stage === 'elementary') {
+        gradeBox.className = 'grid grid-cols-3 sm:grid-cols-6 gap-2';
+        gradeBox.innerHTML = cfg.grades.map(g => {
+          const checked = cfg.defaultGrades.includes(g.value) ? 'checked' : '';
+          return `
+            <label class="check-card cursor-pointer">
+              <input type="checkbox" name="grade" value="${g.value}" class="hidden" ${checked} onchange="updatePrompt()">
+              <div class="p-2.5 text-center rounded-2xl border border-morandi-sand bg-morandi-oatmeal/60 transition duration-150">
+                <div class="text-sm font-bold text-morandi-dark">${g.label}</div>
+                <div class="text-[10px] text-morandi-slate">${g.sub}</div>
+              </div>
+            </label>`;
+        }).join('');
+
+        subjectLabel.textContent = '學習領域（單選）';
+        subjectHint.textContent = '國小 6 大領域';
+        subjectBox.className = 'grid grid-cols-2 sm:grid-cols-3 gap-2';
+        subjectBox.innerHTML = cfg.subjects.map(s => {
+          const checked = s.value === cfg.defaultSubject ? 'checked' : '';
+          return `
+            <label class="radio-card cursor-pointer">
+              <input type="radio" name="subject" value="${s.value}" class="hidden" ${checked} onchange="updatePrompt()">
+              <div class="p-2.5 rounded-2xl border border-morandi-sand bg-morandi-oatmeal/40 flex items-center gap-2 transition">
+                <i class="fa-solid ${s.icon} ${s.iconColor} text-sm"></i>
+                <span class="text-sm font-bold text-morandi-dark">${s.label}</span>
+              </div>
+            </label>`;
+        }).join('');
+      } else {
+        gradeBox.className = 'grid grid-cols-3 gap-2';
+        gradeBox.innerHTML = cfg.grades.map(g => {
+          const checked = cfg.defaultGrades.includes(g.value) ? 'checked' : '';
+          return `
+            <label class="check-card cursor-pointer">
+              <input type="checkbox" name="grade" value="${g.value}" class="hidden" ${checked} onchange="updatePrompt()">
+              <div class="p-2.5 text-center rounded-2xl border border-morandi-sand bg-morandi-oatmeal/60 transition duration-150">
+                <div class="text-sm font-bold text-morandi-dark">${g.label}</div>
+                <div class="text-[10px] text-morandi-slate">${g.sub}</div>
+              </div>
+            </label>`;
+        }).join('');
+
+        subjectLabel.textContent = '分科選擇（單選，依 108 課綱 8 大領域）';
+        subjectHint.textContent = '共 21 分科・含寫作與本土語文';
+        subjectBox.className = 'grid grid-cols-12 gap-2';
+        subjectBox.innerHTML = cfg.subjectGroups.map(group => `
+          <div class="${group.spanClass || 'col-span-12 sm:col-span-6'} p-2 rounded-2xl border border-morandi-sand/80 bg-morandi-oatmeal/35">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-bold text-morandi-dark flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full ${group.dotColor}"></span>
+                ${group.domain}
+              </span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-md border ${group.badgeClass} font-medium">${group.items.length} 科</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${group.items.map(s => {
+                const checked = s.value === cfg.defaultSubject ? 'checked' : '';
+                return `
+                  <label class="radio-card-junior cursor-pointer">
+                    <input type="radio" name="subject" value="${s.value}" class="hidden" ${checked} onchange="updateTrackBanner(); updatePrompt();">
+                    <div class="px-2 py-1 rounded-xl border border-morandi-sand bg-white text-xs font-bold text-morandi-dark flex items-center gap-1 transition hover:border-morandi-blue/60 whitespace-nowrap">
+                      <i class="fa-solid ${s.icon} text-morandi-blue-dark text-[11px]"></i>
+                      <span>${s.label}</span>
+                    </div>
+                  </label>`;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function updateStageVisuals(stage) {
+      const cfg = STAGE_CONFIG[stage];
+      const body = document.body;
+      const badge = document.getElementById('stageHeaderBadge');
+      const iconBox = document.getElementById('headerIconBox');
+      const btnElem = document.getElementById('btnStageElementary');
+      const btnJun = document.getElementById('btnStageJunior');
+      const storyTitle = document.getElementById('archStoryTitle');
+      const storyDesc = document.getElementById('archStoryDesc');
+      const writingTitle = document.getElementById('archWritingTitle');
+      const writingDesc = document.getElementById('archWritingDesc');
+      const quizHintBadge = document.getElementById('quizHintBadge');
+      const outputSubDesc = document.getElementById('outputSubDesc');
+
+      if (stage === 'elementary') {
+        body.classList.remove('stage-junior');
+        badge.textContent = cfg.headerBadge;
+        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-morandi-sage-light text-morandi-sage-dark border border-morandi-sage/40 transition-colors';
+        iconBox.className = 'w-10 h-10 rounded-2xl bg-morandi-sage text-white flex items-center justify-center shadow-md text-lg transition-colors';
+
+        btnElem.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-white text-morandi-sage-dark shadow-sm border border-morandi-sage/50';
+        btnJun.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-morandi-slate hover:text-morandi-dark hover:bg-white/60 border border-transparent';
+
+        storyTitle.textContent = '互動故事繪本式（Storybook）';
+        storyDesc.textContent = '繪本翻頁感、角色情境對話，低中年級最愛';
+        writingTitle.textContent = '寫作教學引導網頁（五關階梯式引導寫作架構）';
+        writingDesc.textContent = '包含：審題放大鏡 ➔ 靈感九宮格 ➔ 結構建築師 ➔ 寫作魔法師 ➔ 我是小作家（一鍵組裝與輸出）';
+        quizHintBadge.textContent = '必含 10 題與即時解析';
+        outputSubDesc.textContent = '已同步整合國小年級、網站架構、風格規範與單一 HTML 輸出指令';
+      } else {
+        body.classList.add('stage-junior');
+        badge.textContent = cfg.headerBadge;
+        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-morandi-blue-light text-morandi-blue-dark border border-morandi-blue/50 transition-colors';
+        iconBox.className = 'w-10 h-10 rounded-2xl bg-morandi-blue-dark text-white flex items-center justify-center shadow-md text-lg transition-colors';
+
+        btnElem.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-morandi-slate hover:text-morandi-dark hover:bg-white/60 border border-transparent';
+        btnJun.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-white text-morandi-blue-dark shadow-sm border border-morandi-blue/60';
+
+        storyTitle.textContent = '情境案例敘事式（Case Study Flow）';
+        storyDesc.textContent = '以歷史事件、社會議題或實驗探究故事分步推進並穿插思辨互動';
+        writingTitle.textContent = '國中會考寫作思辨引導網頁（五關六級分架構）';
+        writingDesc.textContent = '包含：審題立意破題 ➔ 多維取材思辨 ➔ 謀篇布局轉折 ➔ 修辭煉字描摹 ➔ 成文與會考六級分自評量尺';
+        quizHintBadge.textContent = '含 10 題・迷思診斷與錯題重練';
+        outputSubDesc.textContent = '已啟用國中 108 課綱鎖定、三段式探究閉環與迷思回饋引擎';
+      }
+
+      document.getElementById('unitName').placeholder = cfg.unitPlaceholder;
+      document.getElementById('unitFocus').placeholder = cfg.focusPlaceholder;
+      document.getElementById('teacherName').placeholder = cfg.teacherPlaceholder;
+    }
+
+    function updateTrackBanner() {
+      const banner = document.getElementById('subjectTrackBanner');
+      const textEl = document.getElementById('subjectTrackText');
+      const quickBtn = document.getElementById('btnQuickWritingArch');
+
+      if (currentStage !== 'junior') {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      banner.classList.remove('hidden');
+      const selectedSubj = document.querySelector('input[name="subject"]:checked')?.value || '國文';
+      const meta = getCurrentJuniorSubjectMeta();
+      const webType = document.querySelector('input[name="webType"]:checked')?.value;
+
+      if (meta.track === 'cap') {
+        banner.className = 'mt-3 px-3 py-2 rounded-2xl border border-morandi-blue/40 bg-morandi-blue-light/60 text-xs text-morandi-dark flex flex-wrap items-center justify-between gap-2';
+        textEl.innerHTML = `<span class="font-bold text-morandi-blue-dark"><i class="fa-solid fa-bullseye mr-1"></i>會考素養子軌｜${selectedSubj}：</span>將套用會考三層次配題梯度、選項級迷思診斷與「僅重練錯題」閉環。`;
+      } else if (meta.track === 'counseling') {
+        banner.className = 'mt-3 px-3 py-2 rounded-2xl border border-teal-200 bg-teal-50/80 text-xs text-teal-900 flex flex-wrap items-center justify-between gap-2';
+        textEl.innerHTML = `<span class="font-bold text-teal-700"><i class="fa-solid fa-heart mr-1"></i>輔導探索子軌｜${selectedSubj}：</span>將改採溫暖、非批判性的情境抉擇與自我覺察回饋，避免冷硬紅叉打擊感。`;
+      } else {
+        banner.className = 'mt-3 px-3 py-2 rounded-2xl border border-amber-200 bg-amber-50/70 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2';
+        textEl.innerHTML = `<span class="font-bold text-amber-800"><i class="fa-solid fa-screwdriver-wrench mr-1"></i>實作探究子軌｜${selectedSubj}：</span>對齊 108 課綱實作探究與生活應用，不硬套會考刷題口吻，並附加分科專屬互動指引。`;
+      }
+
+      if (selectedSubj === '寫作' && webType !== 'writing_guided') {
+        quickBtn.classList.remove('hidden');
+      } else {
+        quickBtn.classList.add('hidden');
+      }
+    }
+
+    function applyWritingArchShortcut() {
+      const targetRadio = document.querySelector('input[name="webType"][value="writing_guided"]');
+      if (targetRadio) {
+        targetRadio.checked = true;
+        toggleCustomArch();
+        updateTrackBanner();
+        updatePrompt();
+        showToast('已套用國中寫作五關架構', '已切換為「會考六級分思辨引導流程」');
+      }
+    }
+
+    function syncFontSize(kind, rawValue) {
+      const val = String(rawValue);
+      if (val === 'custom') return;
+      const sliderId = kind === 'title' ? 'titleFontSize' : 'bodyFontSize';
+      const displayId = kind === 'title' ? 'titleSizeDisplay' : 'bodySizeDisplay';
+      const presetId = kind === 'title' ? 'titleSizePreset' : 'bodySizePreset';
+
+      document.getElementById(sliderId).value = val;
+      document.getElementById(displayId).textContent = val + 'px';
+
+      const selectEl = document.getElementById(presetId);
+      const hasOption = Array.from(selectEl.options).some(opt => opt.value === val && !opt.disabled);
+      selectEl.value = hasOption ? val : 'custom';
+      updatePrompt();
+    }
+
+    function setTypographyValues(titleFontIdx, titleSize, bodyFontIdx, bodySize) {
+      document.getElementById('titleFontSelect').selectedIndex = titleFontIdx;
+      document.getElementById('bodyFontSelect').selectedIndex = bodyFontIdx;
+      document.getElementById('titleFontSize').value = titleSize;
+      document.getElementById('titleSizeDisplay').textContent = titleSize + 'px';
+      const tSel = document.getElementById('titleSizePreset');
+      tSel.value = Array.from(tSel.options).some(o => o.value === String(titleSize) && !o.disabled) ? String(titleSize) : 'custom';
+
+      document.getElementById('bodyFontSize').value = bodySize;
+      document.getElementById('bodySizeDisplay').textContent = bodySize + 'px';
+      const bSel = document.getElementById('bodySizePreset');
+      bSel.value = Array.from(bSel.options).some(o => o.value === String(bodySize) && !o.disabled) ? String(bodySize) : 'custom';
+    }
+
+    function switchStage(stage, options = {}) {
+      const { applyStageDefaults = false, silent = false } = options;
+      const prevStage = currentStage;
+      const cfg = STAGE_CONFIG[stage];
+      if (!cfg) return;
+
+      currentStage = stage;
+
+      // 動態切換外觀與選項 DOM
+      updateStageVisuals(stage);
+      renderPresetsBar(stage);
+      renderStageOptions(stage);
+
+      if (applyStageDefaults) {
+        // 1. 連動該學制預設測驗題型
+        const quizChecks = document.querySelectorAll('input[name="quizType"]');
+        quizChecks.forEach(cb => {
+          cb.checked = cfg.defaultQuizTypes.includes(cb.value);
+        });
+
+        // 2. 連動該學制推薦字體與字級
+        const typo = cfg.defaultTypography;
+        setTypographyValues(typo.titleFontIndex, typo.titleSize, typo.bodyFontIndex, typo.bodySize);
+
+        // 3. 若單元名稱仍為前一學制預設／範本值則清空（保留使用者自訂內容）
+        const unitInput = document.getElementById('unitName');
+        const focusInput = document.getElementById('unitFocus');
+        const prevDefaults = getKnownPresetUnitNames(prevStage);
+        if (prevStage !== stage && prevDefaults.has(unitInput.value.trim())) {
+          unitInput.value = '';
+          focusInput.value = '';
+        }
+
+        // 4. 若署名仍為預設範例則同步切換（保留使用者自訂署名）
+        const teacherInput = document.getElementById('teacherName');
+        const currentTeacher = teacherInput.value.trim();
+        if (currentTeacher === STAGE_CONFIG.elementary.defaultTeacher || currentTeacher === STAGE_CONFIG.junior.defaultTeacher) {
+          teacherInput.value = cfg.defaultTeacher;
+        }
+      }
+
+      updateTrackBanner();
+      updatePrompt();
+
+      if (!silent && prevStage !== stage && applyStageDefaults) {
+        showToast(
+          stage === 'junior' ? '已切換至「國中階段（7～9 年級）」' : '已切換至「國小階段（1～6 年級）」',
+          stage === 'junior' ? '已自動套用 21 分科、圖表／素養題組與黑體 38/18px' : '已還原國小 6 大領域、預設題型與圓體 44/20px'
+        );
+      }
+    }
+
+    // Toggle embed section display
+    function toggleEmbedSection() {
+      const isChecked = document.getElementById('enableEmbed').checked;
+      const container = document.getElementById('embedInputContainer');
+      if (isChecked) {
+        container.classList.remove('hidden');
+      } else {
+        container.classList.add('hidden');
+      }
+    }
+
+    // Toggle custom architecture input display
+    function toggleCustomArch() {
+      const selected = document.querySelector('input[name="webType"]:checked')?.value;
+      const customContainer = document.getElementById('customArchContainer');
+      if (selected === 'custom') {
+        customContainer.classList.remove('hidden');
+      } else {
+        customContainer.classList.add('hidden');
+      }
+    }
+
+    // Toggle select all grades
+    function selectAllGrades() {
+      const gradeChecks = document.querySelectorAll('input[name="grade"]');
+      const allChecked = Array.from(gradeChecks).every(c => c.checked);
+      gradeChecks.forEach(c => c.checked = !allChecked);
+      updatePrompt();
+    }
+
+    // Apply preset logic
+    function applyPreset(presetKey) {
+      const data = PRESETS[presetKey];
+      if (!data) return;
+
+      // 必須先切換學制並重繪年級／科目 DOM，再進行勾選
+      switchStage(data.stage, { applyStageDefaults: false, silent: true });
+
+      const typo = STAGE_CONFIG[data.stage].defaultTypography;
+      setTypographyValues(typo.titleFontIndex, typo.titleSize, typo.bodyFontIndex, typo.bodySize);
+
+      // Grade checkboxes
+      document.querySelectorAll('input[name="grade"]').forEach(cb => {
+        cb.checked = data.grades.includes(cb.value);
+      });
+
+      // Subject radio
+      document.querySelectorAll('input[name="subject"]').forEach(r => {
+        r.checked = (r.value === data.subject);
+      });
+
+      // Web Type radio (短識別碼精準比對)
+      document.querySelectorAll('input[name="webType"]').forEach(r => {
+        r.checked = (r.value === data.webType);
+      });
+
+      // Web Style radio (短識別碼精準比對)
+      document.querySelectorAll('input[name="webStyle"]').forEach(r => {
+        r.checked = (r.value === data.webStyle);
+      });
+
+      // Unit name & focus
+      document.getElementById('unitName').value = data.unitName;
+      document.getElementById('unitFocus').value = data.unitFocus;
+
+      // Interactions
+      document.querySelectorAll('input[name="interaction"]').forEach(cb => {
+        cb.checked = data.interactions.includes(cb.value);
+      });
+
+      // Embed
+      document.getElementById('enableEmbed').checked = data.embed;
+      document.getElementById('embedUrl').value = data.embedUrl;
+      document.getElementById('embedNotes').value = data.embedNotes;
+      toggleEmbedSection();
+      toggleCustomArch();
+
+      // Quiz Types
+      document.querySelectorAll('input[name="quizType"]').forEach(cb => {
+        cb.checked = data.quizTypes.includes(cb.value);
+      });
+
+      // Tools
+      if (typeof data.scratchpad === 'boolean') {
+        document.getElementById('enableScratchpad').checked = data.scratchpad;
+      }
+      if (typeof data.readingTools === 'boolean') {
+        document.getElementById('enableReadingTools').checked = data.readingTools;
+      }
+
+      // 若教師署名仍為另一學制預設值則同步轉換
+      const teacherInput = document.getElementById('teacherName');
+      const curT = teacherInput.value.trim();
+      if (curT === STAGE_CONFIG.elementary.defaultTeacher || curT === STAGE_CONFIG.junior.defaultTeacher) {
+        teacherInput.value = STAGE_CONFIG[data.stage].defaultTeacher;
+      }
+
+      updateTrackBanner();
+      updatePrompt();
+      showToast('已載入「' + data.unitName.substring(0, 12) + '」範本！', '請檢視右側已組合的提示詞');
+    }
+
+    // Reset Form (維持當前學制，完整重設各欄位至預設安全狀態)
+    function resetForm() {
+      const cfg = STAGE_CONFIG[currentStage];
+      document.querySelectorAll('input[name="grade"]').forEach(c => c.checked = false);
+      const defaultSubjectRadio = document.querySelector(`input[name="subject"][value="${cfg.defaultSubject}"]`);
+      if (defaultSubjectRadio) defaultSubjectRadio.checked = true;
+
+      const defaultArch = document.querySelector('input[name="webType"][value="one_page"]');
+      if (defaultArch) defaultArch.checked = true;
+      const defaultStyle = document.querySelector('input[name="webStyle"][value="morandi"]');
+      if (defaultStyle) defaultStyle.checked = true;
+
+      document.querySelectorAll('input[name="interaction"]').forEach(cb => {
+        cb.checked = (cb.value === 'simulation' || cb.value === 'quiz');
+      });
+
+      document.querySelectorAll('input[name="quizType"]').forEach(cb => {
+        cb.checked = cfg.defaultQuizTypes.includes(cb.value);
+      });
+
+      document.getElementById('unitName').value = '';
+      document.getElementById('unitFocus').value = '';
+      document.getElementById('enableEmbed').checked = false;
+      document.getElementById('embedUrl').value = '';
+      document.getElementById('embedNotes').value = '';
+      document.getElementById('collapsibleNav').checked = true;
+      document.getElementById('enableScratchpad').checked = true;
+      document.getElementById('enableReadingTools').checked = true;
+      document.getElementById('customArchText').value = '';
+      toggleEmbedSection();
+      toggleCustomArch();
+
+      const typo = cfg.defaultTypography;
+      setTypographyValues(typo.titleFontIndex, typo.titleSize, typo.bodyFontIndex, typo.bodySize);
+
+      updateTrackBanner();
+      updatePrompt();
+      showToast('表單已重設', `已恢復${cfg.label}模式預設空白狀態`);
+    }
+
+    // =========================================================================
+    // 3. 雙軌提示詞核心組裝引擎
+    // =========================================================================
+    function buildSpecialQuizAddons(selectedQuizTypes, stage) {
+      const addons = [];
+      const isJunior = stage === 'junior';
+
+      if (selectedQuizTypes.includes('圖表判讀題')) {
+        addons.push(
+`- **圖表判讀題硬性實作規範（SVG / Canvas 原生繪圖）**：
+  - 凡涉及圖表判讀之題目，**必須以響應式原生 \`<svg viewBox="...">\` 或高解析度 \`<canvas>\` 實際繪製**清晰圖表（折線圖、長條圖、氣溫雨量複合圖、實驗關係圖、統計圓餅圖或示意構造圖）。
+  - 須完整標示座標軸名稱、物理／統計單位、刻度、圖例與必要輔助線；**嚴禁使用外連圖片網址、破圖連結或以純文字 ASCII 假表格敷衍**。
+  - 圖表中所有座標數值、趨勢與極值必須與題幹描述及標準答案 **100% 數值吻合**。`
+        );
+      }
+
+      if (selectedQuizTypes.includes('素養題組')) {
+        addons.push(
+`- **素養題組結構規範（共用文本／雙文本題組）**：
+  - 10 題中須規劃 **1～2 組情境素養題組（每組 2～3 小題）**，共用一篇真實生活／實驗紀錄／社會議題文本或雙資料對照（文字＋圖表）。
+  - ${isJunior
+    ? '版面須採「桌機版左文右題並排、兩側各自獨立捲動；手機版可折疊吸頂閱讀卡」，作答時無需反覆上下滑動對照文本。'
+    : '請將共用文本置於清晰圓角閱讀框中，下方緊接連續小題並支援搭配螢光筆標註重點。'}
+  - 小題須涵蓋「擷取訊息 ➔ 推論分析 ➔ 跨段統整／情境判斷」層次。`
+        );
+      }
+
+      return addons.length > 0 ? '\n' + addons.join('\n') : '';
+    }
+
+    function updatePrompt() {
+      const isJunior = currentStage === 'junior';
+      const cfg = STAGE_CONFIG[currentStage];
+
+      // 1. Grades
+      const selectedGrades = Array.from(document.querySelectorAll('input[name="grade"]:checked'))
+                                  .map(cb => cb.value);
+      const gradeText = selectedGrades.length > 0 ? selectedGrades.join('、') : (isJunior ? '國中全學年（七～九年級）適用' : '國小全學年適用');
+
+      // 2. Subject & junior sub-track
+      const selectedSubject = document.querySelector('input[name="subject"]:checked')?.value || cfg.defaultSubject;
+      const juniorMeta = isJunior ? (JUNIOR_SUBJECT_META[selectedSubject] || { track: 'cap', promptLabel: selectedSubject }) : null;
+      const track = isJunior ? juniorMeta.track : 'elementary';
+      const subjectDisplay = isJunior ? juniorMeta.promptLabel : selectedSubject;
+      const subjectHint = isJunior ? (SUBJECT_PROMPT_HINTS[selectedSubject] || '') : '';
+
+      // 3. Web Type
+      const rawWebType = document.querySelector('input[name="webType"]:checked')?.value || 'one_page';
+      let selectedWebType = '';
+      if (rawWebType === 'custom') {
+        const customDetail = document.getElementById('customArchText')?.value.trim();
+        selectedWebType = `自訂架構（由老師指定規劃）：\n${customDetail || '請根據單元設計最流暢的自訂結構，並清楚劃分各互動區塊。'}`;
+      } else {
+        selectedWebType = ARCH_DESCRIPTIONS[currentStage][rawWebType] || ARCH_DESCRIPTIONS[currentStage].one_page;
+      }
+
+      // 4. Web Style & collapsible nav
+      const rawWebStyle = document.querySelector('input[name="webStyle"]:checked')?.value || 'morandi';
+      const selectedWebStyle = STYLE_DESCRIPTIONS[currentStage][rawWebStyle] || STYLE_DESCRIPTIONS[currentStage].morandi;
+      const collapsibleNav = document.getElementById('collapsibleNav')?.checked;
+
+      // 5. Typography
+      const titleFont = document.getElementById('titleFontSelect')?.value;
+      const titleFontSize = (document.getElementById('titleFontSize')?.value || cfg.defaultTypography.titleSize) + 'px';
+      const bodyFont = document.getElementById('bodyFontSelect')?.value;
+      const bodyFontSize = (document.getElementById('bodyFontSize')?.value || cfg.defaultTypography.bodySize) + 'px';
+
+      // 6. Unit Name & Focus
+      const unitName = document.getElementById('unitName').value.trim() || '（請輸入單元名稱）';
+      const unitFocus = document.getElementById('unitFocus').value.trim();
+
+      // 7. Interactions
+      const selectedInteractions = Array.from(document.querySelectorAll('input[name="interaction"]:checked'))
+                                        .map(cb => INTERACTION_DESCRIPTIONS[currentStage][cb.value])
+                                        .filter(Boolean);
+
+      // 8. Embed
+      const hasEmbed = document.getElementById('enableEmbed').checked;
+      const embedUrl = document.getElementById('embedUrl').value.trim();
+      const embedNotes = document.getElementById('embedNotes').value.trim();
+
+      // 9. Quiz types & tools
+      const selectedQuizTypes = Array.from(document.querySelectorAll('input[name="quizType"]:checked'))
+                                     .map(cb => cb.value);
+      const enableScratchpad = document.getElementById('enableScratchpad')?.checked;
+      const enableReadingTools = document.getElementById('enableReadingTools')?.checked;
+      const specialQuizAddons = buildSpecialQuizAddons(selectedQuizTypes, currentStage);
+
+      // 10. Teacher Name
+      const customTeacher = document.getElementById('teacherName').value.trim();
+
+      const embedSection = hasEmbed ? `
+### 5. 外部學習資源內嵌需求：
+- **嵌入狀態**：需要內嵌外站或模擬器元件。
+- **網址/資源連結**：${embedUrl ? embedUrl : '（由 AI 依單元主題在頁面合適位置規劃 iframe 嵌入區）'}
+- **配置說明**：${embedNotes ? embedNotes : '請於核心操作區或引導區設置響應式 16:9 iframe 嵌入容器，並保持與整體介面風格一致的圓角外框。'}` : `
+### 5. 外部學習資源內嵌需求：
+- 無需外嵌，純以網頁原生 HTML5 / CSS3 / JavaScript 原生實現所有互動動畫與元件。`;
+
+      let prompt = '';
+
+      if (!isJunior) {
+        // =====================================================================
+        // 國小軌（Elementary Track）：保留親切活潑教學語氣 + 擴充圖表與題組規範
+        // =====================================================================
+        prompt = `請擔任頂尖的「國小教育互動網頁設計專家兼前端工程師」，為國小課堂量身設計並開發一個開箱即用、富有趣味性與教學互動效果的單元學習網頁。請嚴格依據以下教學內容規格、架構類型、響應式原則與視覺規範，輸出完整、無 bug 的單一 HTML 檔案。
+
+---
+
+## 【教學內容設定】
+
+### 1. 適用對象與領域
+- **適用年級**：${gradeText}
+- **學習領域**：${subjectDisplay}
+
+### 2. 網站架構類型
+- **採用架構**：${selectedWebType}
+${collapsibleNav ? '- **標籤列／導航收合機制**：頂部標籤列或導航列必須具備「縮小／收合模式（Compact / Collapsible Toggle）」切換按鈕，可一鍵將標籤列收攏折疊，把更多垂直空間留給主操作台與題目投影。' : '- **標籤列配置**：維持固定式標準導航列，保持直覺切換。'}
+
+### 3. 單元核心資訊
+- **單元名稱**：${unitName}
+- **核心教學重點**：
+${unitFocus ? unitFocus : '請根據上述單元名稱與適用年級，自動歸納 2～3 項符合教育部 108 課綱之核心學習重點，由淺入深設計教學內容。'}
+
+### 4. 核心互動模式（必須完整實作於操作區）：
+${selectedInteractions.length > 0 ? selectedInteractions.map(item => `- ${item}`).join('\n') : '- 動態操作/探索與即時反饋互動'}
+${embedSection}
+
+### 6. 終點成效檢核：10 題互動小測驗（嚴格要求）
+- **題目總數**：必須精準實作 **完整 10 題** 題目（不可偷工減料或僅寫 2～3 題範例）。
+- **題型規劃**：${selectedQuizTypes.length > 0 ? selectedQuizTypes.join('、') : '選擇題、生活情境題、應用題'}。
+- **全面覆蓋**：10 題必須完整涵蓋本單元所有核心教學概念，難度循序漸進。${specialQuizAddons}
+${enableScratchpad ? `- **課堂必備功能：懸浮草稿計算紙（Canvas Scratchpad）**：
+  - 必須在畫面角落（右下角或測驗題側邊）設置明顯的「草稿紙 / 計算板」懸浮圖示按鈕。
+  - 點擊後以半透明彈出層或側邊滑出面板形式展開手寫畫板（使用 HTML5 \`<canvas>\` 實作）。
+  - 支援觸控塗鴉、筆刷粗細切換、橡皮擦以及「一鍵清空」按鈕，讓學生在平板或白板上作答時可直接手寫列式、畫草圖與計算，不需另備紙筆。` : ''}
+${enableReadingTools ? `- **必備課堂工具：閱讀輔助小工具（Reading & Annotation Tools）**：
+  - 必須提供懸浮或置頂的閱讀輔助工具箱，包含：螢光筆畫重點、文字下方底線標記、筆刷橡皮擦。
+  - 提供可拖曳或彈出的「心得便利貼（Sticky Notes）」，讓學生能隨時打字或手寫記錄閱讀心得。
+  - 支援「存檔輸出為圖片」功能：運用 HTML5 Canvas 或截圖方式將帶有重點標註與心得便利貼的畫面一鍵下載保存為 PNG 圖片，方便留存學習紀錄／筆記截圖。` : ''}
+- **即時回饋與詳解機制**：
+  1. 學生作答後立即給予視覺與音效反饋（答對出現柔和特效或動態徽章，答錯顯示親切的引導提示）。
+  2. 每題答完後皆需附上親切易懂的「觀念解析小叮嚀」，讓學生當場釐清盲點。
+  3. 10 題完成後，呈現總結算成績看板、獎勵稱號評語，並提供「再挑戰一次（重置測驗）」按鈕。
+
+---
+
+## 【設計風格、響應式規範與視覺要求】（請務必嚴格落實）
+
+1. **核心原則：全方位自適應響應式設計（Responsive Design - 必備守則）**：
+   - **裝置全相容**：網頁必須在各類尺寸裝置上完美呈現，包含：大尺寸電子白板（1080p / 4K）、桌上型電腦、筆電、iPad/平板（橫向與直向）以及智慧型手機。
+   - **流體寬度與防破版**：所有排版容器一律使用百分比或彈性佈局（如 Tailwind \`w-full\`、\`flex\`、\`grid\`、\`max-w-*\`），禁止使用寫死超寬固定像素造成橫向破版。
+   - **嚴格杜絕橫向捲軸**：在任何行動裝置或縮小視窗中，頁面內容必須自動折行（Wrap），**絕對不能出現水平橫向滾動條（No Horizontal Scrolling）**。
+   - **觸控目標尺寸（Touch Target）**：按鈕、選項與互動元件需具備充足的點擊範圍（至少 48px 以上），元件間距適中（例如 \`p-3\`、\`gap-2\`），避免誤觸，並加上 \`touch-action: manipulation;\` 防止雙擊誤放大。
+
+2. **畫面比例與空間最大化（16:9 核心舞台）**：
+   - **黃金 16:9 操作舞台**：核心互動區與主要操作台容器優先採用 **16:9**（例如 CSS \`aspect-ratio: 16/9;\` 或響應式最大比例寬高容器），專為課堂投影與智慧大螢幕量身定做，**不浪費任何螢幕空間**。
+   - 在小型裝置（手機或直向平板）上，此 16:9 容器應自動流暢切換為彈性自適應高度（\`h-auto\`），內部物件垂直堆疊，保證操作依然舒適直覺。
+
+3. **視覺風格設定**：
+   - **選定風格**：${selectedWebStyle}
+   - **視覺一致性**：背景色、卡片邊框、按鈕懸停狀態與反饋徽章需統一貫徹此風格，色彩搭配護眼耐看，避免高對比刺眼色彩。
+
+4. **排版與字體家族／字級嚴格規範**：
+   - **標題規範**：
+     - 字體指定：${titleFont}
+     - 字級大小：固定為 **${titleFontSize}**（\`font-size: ${titleFontSize};\`），確保大螢幕遠距投影醒目易讀。
+   - **內文規範**：
+     - 字體指定：${bodyFont}
+     - 字級大小：固定為 **${bodyFontSize}**（\`font-size: ${bodyFontSize};\`），確保題目、選項、卡片文字與解析清楚易讀。
+
+5. **音效與動態獎勵體驗**：
+   - 採用 Web Audio API 程式化合成清脆短促的音效（例如答對的和弦音、點擊的啵啵音），不使用外部音檔連結以確保離線與任何瀏覽器穩定發聲。
+   - 答對時具備柔和紙花（Confetti）或彈跳特效，營造正向學習自信。
+${customTeacher ? `
+6. **頁面專屬署名**：
+   - 請在網頁角落（頁首右上角或頁尾處）以精緻徽章標示：\`${customTeacher}\`。` : ''}
+
+---
+
+## 【技術輸出要求】
+1. **單一檔案格式**：請將所有 HTML、CSS（可引用 Tailwind CDN 或使用原生樣式）與 JavaScript 代碼**完整合併在單一個 \`index.html\` 檔案中輸出**。
+2. **開箱即用**：不依賴任何後端伺服器或資料庫，不用登入，直接雙擊 HTML 檔案在瀏覽器即可 100% 順暢運作。
+3. **無省略代碼**：代碼中禁止出現 \`// ...請自行補全\` 等縮減佔位符，所有 10 題題目、互動運算與工具功能皆須完整撰寫完成。`;
+      } else {
+        // =====================================================================
+        // 國中軌（Junior High Track）：108 課綱鎖定 + 三段式探究 + 三子軌評量
+        // =====================================================================
+        const roleDesc = track === 'cap'
+          ? '國中學科數位教材架構師兼資深前端工程師（精通臺灣 108 課綱第四學習階段與國中教育會考命題趨勢）'
+          : '國中學科數位教材架構師兼資深前端工程師（精通臺灣 108 課綱第四學習階段探究實作與生活素養課程設計）';
+
+        let evalTrackBlock = '';
+        if (track === 'cap') {
+          evalTrackBlock = `- **配題梯度（會考素養導向）**：10 題須明確標記難度與概念標籤（\`conceptTag\`），依循 **基礎概念 3 題 ➔ 應用推理 4 題 ➔ 會考精熟／跨概念素養 3 題** 配置，貼近真實生活或科學探究情境。
+- **選項級迷思診斷與兩階段鷹架回饋（必備）**：
+  1. **選項級誘答解析（\`optionFeedback\`）**：題庫資料結構中，請為每個主要誘答選項撰寫專屬的「誤判原因點破」（例如：單位未換算、移項忘記變號、以今義解古義、因果倒置或軸向看反），讓學生一選錯就能直接看到「針對他所選選項」的迷思診斷。
+  2. **兩階段作答鷹架（先提示、再解惑）**：答錯時先顯示不爆雷的 **「破題線索提示（\`hint\`）」**，讓學生選擇「再思考一次」或「查看完整解析」，避免無腦亂猜。
+  3. **三段式結構化解析卡**：展開詳解固定呈現 ① **解題關鍵步驟／圖表判讀依據**、② **常見易錯迷思破解（避坑提醒）**、③ **課綱核心觀念連結**。
+- **計算題／填空題防誤判容錯**：對文字／數值輸入做正規化處理（自動去除前後空白、全形轉半形、英文依題意忽略大小寫、接受等價數值格式並在輸入框旁明確提示作答格式與單位），避免學生算對卻被嚴格字串比對判錯。
+- **結算儀表板與「僅重練錯題」精熟閉環**：
+  1. 依每題 \`conceptTag\` 統計各觀念向度正確率，明確標出「已精熟強項」與「待加強盲點」。
+  2. 集中條列本次答錯（或依賴提示才答對）之錯題清單，並列「我的作答 vs. 正確答案 vs. 迷思重點」。
+  3. 提供 **「僅重練錯題（消滅盲點）」** 與 **「全卷洗牌重測」** 雙按鈕。`;
+        } else if (track === 'practice') {
+          evalTrackBlock = `- **配題梯度（108 課綱實作探究與生活應用導向）**：10 題採 **核心觀念理解 3 題 ➔ 實務操作／情境決策 4 題 ➔ 整合與反思應用 3 題** 配置；**不硬套會考刷題口吻**，強調真實情境判斷、實作步驟與生活素養遷移。
+- **選項級迷思診斷與兩階段鷹架回饋（必備）**：
+  1. 每個主要誘答選項需附專屬 \`optionFeedback\`，具體點出實務操作或觀念上的常見誤區。
+  2. 答錯時先提供不直接揭曉答案的 **「線索提示（\`hint\`）」**，提供「再試一次」或「查看完整解析」按鈕。
+  3. 展開詳解採三段式卡片：① **判斷依據與操作要領**、② **常見實務誤區提醒**、③ **生活應用與課綱核心連結**。
+- **填空／數值題容錯**：自動正規化空白與全形半形字元，並在輸入框旁標示單位或格式說明。
+- **結算分析與「僅重練錯題」**：依 \`conceptTag\` 呈現觀念掌握度與錯題彙整表，提供 **「僅重練錯題」** 與 **「全卷洗牌重測」** 雙按鈕。`;
+        } else {
+          // counseling (輔導)
+          evalTrackBlock = `- **評量理念（輔導探索專屬・非批判性回饋）**：本單元聚焦情緒覺察、人際互動與自我探索，**避免使用冷硬的「答錯紅叉／扣分排行」**。10 題請設計為情境覺察與溝通抉擇任務（涵蓋自我理解、觀點取替、溝通演練與行動反思）。
+- **同理式選項回饋（必備）**：每個選項皆須提供對應的 \`optionFeedback\`，以 **溫暖、接納、非批判性的語氣** 分析該選擇背後可能的需求、對彼此關係的可能影響，並提供具體可行的「更貼近『我訊息』或自我照顧」之建議策略。
+- **兩階段引導反思**：可提供「換個角度想想看」提示，鼓勵學生嘗試不同對話或因應方式並觀察結果差異。
+- **自我探索摘要小卡（取代分數看板）**：完成 10 題後，依 \`conceptTag\` 彙整「本次探索看見的強項／慣用因應風格」、值得帶走的一句自我提醒與 **「重新探索／回顧各情境筆記」** 按鈕。`;
+        }
+
+        const quizHeaderTitle = track === 'counseling'
+          ? '### 6. 情境覺察與自我探索任務（嚴格要求 10 題）'
+          : '### 6. 成效檢核與錯題診斷系統（嚴格要求完整 10 題）';
+
+        prompt = `請擔任頂尖的「${roleDesc}」，為臺灣國中課堂量身開發一個開箱即用、邏輯嚴謹、具備高品質探究互動與回饋體驗的單元學習網頁。請嚴格依據以下規格輸出完整、無 bug 的單一 HTML 檔案。
+
+> **【臺灣 108 課綱與在地用語強制鎖定】**
+> 全程必須使用 **臺灣繁體中文**，嚴格對齊教育部 108 課綱（第四學習階段：國民中學 7～9 年級）與臺灣常見教科書（康軒／翰林／南一）慣用專有名詞及國中教育會考（CAP）風格（例如：七～九年級、國文、公民與社會、資訊科技、壓力、可變電阻、質量百分濃度、歐姆式導體等）。**嚴禁混入中國大陸初中／中考術語**（如：初一／初二／初三、中考、語文科、道德與法治、壓強、滑動變阻器、信息技術等）。
+
+---
+
+## 【教學內容與探究架構設定】
+
+### 1. 適用對象與分科
+- **適用年級**：${gradeText}
+- **科目／領域**：${subjectDisplay}
+${subjectHint ? `- **分科教學與互動特化指引**：${subjectHint}` : ''}
+
+### 2. 網站架構類型
+- **採用架構**：${selectedWebType}
+${collapsibleNav ? '- **標籤列／導航收合機制**：頂部標籤列或導航列必須具備「縮小／收合模式（Compact / Collapsible Toggle）」切換按鈕，可一鍵將導航列收攏折疊，釋放更多垂直視野給大螢幕投影與題組閱讀。' : '- **標籤列配置**：維持固定式標準導航列，保持直覺切換。'}
+
+### 3. 單元核心資訊
+- **單元名稱**：${unitName}
+- **核心教學重點**：
+${unitFocus ? unitFocus : '請根據上述單元名稱與適用年級，自動歸納 2～3 項符合臺灣 108 課綱第四學習階段之核心學習重點與常見迷思概念，由淺入深規劃內容。'}
+
+### 4. 核心互動模式與「三段式探究閉環」（杜絕假互動）
+${selectedInteractions.length > 0 ? selectedInteractions.map(item => `- ${item}`).join('\n') : '- 動態操作/探索與即時數據回饋互動'}
+- **強制探究閉環規範**：互動操作區**禁止只做「點按鈕切換靜態文字」的假互動**，必須落實三段式探究流程：
+  1. **可操控變因**：提供明確的滑桿、拖曳元件或參數開關，讓學生能主動改變條件。
+  2. **即時視覺化反饋**：操縱時同步驅動原生 SVG 圖形、Canvas 曲線、流程步驟或即時數據儀表變化。
+  3. **引導式觀察任務**：附帶 1～2 題簡短觀察／預測提問，待學生操作驗證或點擊揭曉後，再展開完整的原理歸納與概念推導步驟。
+${embedSection}
+
+${quizHeaderTitle}
+- **題目總數**：必須精準實作 **完整 10 題**（嚴禁僅寫 2～3 題範例或以註解省略）。
+- **題型組合**：${selectedQuizTypes.length > 0 ? selectedQuizTypes.join('、') : '選擇題、圖表判讀題、素養題組'}。${specialQuizAddons}
+${evalTrackBlock}
+${enableScratchpad ? `- **課堂必備工具：懸浮草稿計算紙（Canvas Scratchpad）**：
+  - 畫面角落設置懸浮「草稿計算板」按鈕，點擊展開半透明 HTML5 \`<canvas>\` 手寫白板。
+  - 支援滑鼠與觸控塗鴉、筆刷粗細切換、橡皮擦與「一鍵清空」，方便學生進行列式、畫示意圖或推導驗算。` : ''}
+${enableReadingTools ? `- **課堂必備工具：閱讀輔助工具（Reading & Annotation Tools）**：
+  - 提供精巧可收合的閱讀輔助工具箱（螢光筆畫重點、底線標記、橡皮擦）。
+  - 提供可移動或彈出的「學習筆記便利貼（Sticky Notes）」，支援記錄關鍵線索與個人反思。
+  - 支援一鍵將標註成果與筆記匯出保存為 PNG 圖片，方便建立個人學習紀錄／筆記截圖。` : ''}
+
+---
+
+## 【設計風格、青少年成熟度與技術規範】
+
+1. **介面成熟度與青少年語氣（反幼齡化守則）**：
+   - 採 **現代 EdTech 成熟俐落質感**（清晰資訊層級、精緻微陰影、線性專業圖示、支援雙欄對照閱讀）。
+   - **明確禁止過度幼齡化元素**：即使選用活潑或冒險風格，也嚴禁出現兒童貼紙、繪本娃娃體、疊字／哄小孩口吻（如「小朋友你好棒喔」）。
+   - **對話語氣**：全程使用 **尊重、平等、具啟發性的青少年探究語氣**（如「試著改變參數並推論兩者的變化關係」），並將內文稱呼統一為「學生」而非「學童」。
+
+2. **全方位響應式設計與 16:9 投影舞台**：
+   - 完美相容大尺寸教室電子白板（1080p / 4K）、桌機、筆電、iPad／平板與手機；所有容器採用彈性佈局（\`w-full\`、\`flex\`、\`grid\`），**嚴禁產生任何水平橫向捲軸**。
+   - 核心操作台優先採用 **16:9 響應式比例**（\`aspect-ratio: 16/9;\`）方便課堂投影，在手機或直向平板上自動切換為 \`h-auto\` 垂直堆疊。
+   - 觸控按鈕目標至少 44～48px，加上 \`touch-action: manipulation;\` 防止雙擊誤縮放。
+
+3. **視覺風格與字體／字級規範**：
+   - **選定風格**：${selectedWebStyle}
+   - **標題字體與字級**：${titleFont}，基準大小 **${titleFontSize}**（\`font-size: ${titleFontSize};\`）。
+   - **內文字體與字級**：${bodyFont}，基準大小 **${bodyFontSize}**（\`font-size: ${bodyFontSize};\`），確保長文本與數據清晰易讀。
+
+4. **數理與專業符號離線排版規範**：
+   - 數學公式、次方與化學式必須使用 **原生 HTML 語意標籤與標準 Unicode 符號**（如 \`<sup>\`、\`<sub>\`、CSS 上下分數線排版，以及 \`× ÷ ± ≤ ≥ ≠ √ ° π Δ → ⇌\`）清晰呈現，**禁止輸出粗糙純文字 \`x^2\`、\`CO2\`，亦勿依賴可能遭校園網路封鎖的外部數學公式外掛**。
+
+5. **低干擾音效與質感回饋**：
+   - 使用 Web Audio API 程式化合成清爽、低干擾的狀態提示音（免外部音檔），並於頁首或角落提供 **「一鍵靜音」切換按鈕**。
+   - 答題回饋以俐落的狀態色框、進度條與精熟度百分比呈現，**避免滿屏撒花紙花特效或幼稚稱號**。
+${customTeacher ? `
+6. **頁面專屬署名**：
+   - 請於頁首右上角或頁尾以低調精緻的徽章標示：\`${customTeacher}\`。` : ''}
+
+---
+
+## 【單一檔案輸出與 AI 輸出前自我檢核清單】
+
+1. **技術交付格式**：將所有 HTML、CSS（可引用 Tailwind CDN 或原生樣式）與 JavaScript **完整合併在單一個 \`index.html\` 檔案中輸出**，免後端、免登入，雙擊即可 100% 離線順暢執行。
+2. **嚴禁省略代碼**：禁止出現 \`// ...其餘題目略\` 或未完成佔位符。
+3. **輸出前 Self-Check（請在產生程式碼前自行逐項核對）**：
+   - [ ] 題庫陣列是否**嚴格滿 10 題**，且每題皆完整包含題幹、選項、正解、\`hint\`、\`optionFeedback\`（誘答迷思／同理回饋）、結構化解析與 \`conceptTag\`？
+   - [ ] 所有計算題、公式與 SVG/Canvas 圖表座標數據是否已逐題驗算，確保**標準答案索引與解析推導 100% 一致**？
+   - [ ] 是否確認全程採用**臺灣 108 課綱慣用術語**、無大陸初中用語混入？
+   - [ ] 「重練錯題／全卷洗牌／分頁切換／草稿紙／閱讀工具／靜音開關」的事件監聽是否皆無重複綁定或狀態殘留 Bug？`;
+      }
+
+      document.getElementById('promptOutput').textContent = prompt;
+      document.getElementById('charCountBadge').textContent = prompt.length.toLocaleString() + ' 字';
+    }
+
+    // Copy prompt function (優先 Clipboard API，備援 execCommand)
+    function copyGeneratedPrompt() {
+      const text = document.getElementById('promptOutput').textContent;
+      if (!text) return;
+
+      const onSuccess = () => {
+        showToast('提示詞已成功複製到剪貼簿！', '請點擊上方按鈕前往 Gemini 或 ChatGPT 貼上');
+        const copyBtn = document.getElementById('copyBtn');
+        const originalHtml = '<i class="fa-regular fa-copy text-base"></i> 一鍵複製完整提示詞';
+        copyBtn.innerHTML = '<i class="fa-solid fa-check text-base"></i> 已成功複製！';
+        copyBtn.classList.remove('bg-morandi-sage', 'hover:bg-morandi-sage-dark');
+        copyBtn.classList.add('bg-emerald-600');
+        setTimeout(() => {
+          copyBtn.innerHTML = originalHtml;
+          copyBtn.classList.remove('bg-emerald-600');
+          copyBtn.classList.add('bg-morandi-sage', 'hover:bg-morandi-sage-dark');
+        }, 2000);
+      };
+
+      const fallbackCopy = () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          const ok = document.execCommand('copy');
+          if (ok) {
+            onSuccess();
+          } else {
+            showToast('複製失敗，請手動全選複製', '可使用鍵盤 Ctrl+A, Ctrl+C');
+          }
+        } catch (err) {
+          showToast('複製失敗，請手動全選複製', '可使用鍵盤 Ctrl+A, Ctrl+C');
+        }
+        document.body.removeChild(textarea);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    // Download txt
+    function downloadPromptText() {
+      const text = document.getElementById('promptOutput').textContent;
+      const defaultName = STAGE_CONFIG[currentStage].defaultFileName;
+      const rawUnit = document.getElementById('unitName').value.trim();
+      const unitName = (rawUnit || defaultName).replace(/[\\/:*?"<>|]/g, '_');
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${unitName}_AI提示詞.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('文字檔已開始下載！', `${unitName}_AI提示詞.txt`);
+    }
+
+    // Toast notification
+    function showToast(title, subtitle) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastSub').textContent = subtitle || '';
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      switchStage('elementary', { applyStageDefaults: false, silent: true });
+    });
+  </script>
+</body>
+</html>
